@@ -5284,11 +5284,12 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
     55.24,
     -6.51
    ],
-   "name": "Giant’s Causeway, Northern Ireland",
+   "name": "Giant’s Causeway, County Antrim",
    "themes": [
     "outcrop",
     "uk",
-    "view:-11;3;49.5;59.5"
+    "view:-11;3;49.5;59.5",
+    "noflag"
    ]
   },
   {
@@ -5375,12 +5376,12 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
    "name": "Burgess Shale, British Columbia",
    "themes": [
     "fossils",
-    "view:-140;-100;38;64"
+    "view:-170;-50;12;75"
    ]
   },
   {
    "id": "m13",
-   "map": "americas",
+   "map": "world",
    "q": "Drop a pin on Mount St Helens, which erupted in 1980.",
    "ll": [
     46.2,
@@ -5389,7 +5390,7 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
    "name": "Mount St Helens, Washington",
    "themes": [
     "volcano",
-    "view:-128;-100;30;52"
+    "view:-140;-80;20;62"
    ]
   },
   {
@@ -5431,7 +5432,7 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
    "name": "Mount Fuji, Japan",
    "themes": [
     "volcano",
-    "view:120;150;22;46"
+    "view:105;155;12;55"
    ]
   },
   {
@@ -5445,7 +5446,7 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
    "name": "Krakatoa, Indonesia",
    "themes": [
     "volcano",
-    "view:92;128;-14;10"
+    "view:88;145;-22;24"
    ]
   },
   {
@@ -5459,7 +5460,7 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
    "name": "Tambora, Indonesia",
    "themes": [
     "volcano",
-    "view:100;130;-14;6"
+    "view:88;145;-22;24"
    ]
   },
   {
@@ -5473,7 +5474,7 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
    "name": "Mount Pinatubo, Philippines",
    "themes": [
     "volcano",
-    "view:100;135;0;30"
+    "view:95;145;-12;40"
    ]
   },
   {
@@ -5572,7 +5573,7 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
    "name": "Sudbury Basin, Ontario",
    "themes": [
     "impact",
-    "view:-100;-60;30;52"
+    "view:-110;-55;24;52"
    ],
    "countries": null
   },
@@ -5587,7 +5588,7 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
    "name": "Yellowstone, Wyoming",
    "themes": [
     "volcano",
-    "view:-125;-95;29;52"
+    "view:-125;-65;22;52"
    ],
    "countries": null
   },
@@ -5602,7 +5603,7 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
    "name": "Kīlauea, Hawaiʻi",
    "themes": [
     "volcano",
-    "view:-170;-105;5;40"
+    "view:-170;-100;0;45"
    ],
    "countries": null
   },
@@ -5617,7 +5618,7 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
    "name": "Dead Sea",
    "themes": [
     "structure",
-    "view:20;50;20;42"
+    "view:0;60;8;48"
    ],
    "countries": null
   },
@@ -5632,7 +5633,7 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
    "name": "Lake Baikal, Siberia",
    "themes": [
     "structure",
-    "view:85;135;35;62"
+    "view:50;150;18;75"
    ],
    "countries": null
   },
@@ -5647,7 +5648,7 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
    "name": "Vredefort Dome, South Africa",
    "themes": [
     "impact",
-    "view:10;42;-36;-16"
+    "view:5;55;-38;0"
    ],
    "countries": null
   },
@@ -5662,7 +5663,7 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
    "name": "Kilimanjaro, Tanzania",
    "themes": [
     "volcano",
-    "view:22;52;-14;8"
+    "view:5;55;-28;20"
    ],
    "countries": null
   },
@@ -6407,7 +6408,7 @@ const API_ON=/^https:\/\/script\.google\.com\//.test(API_URL);
 let TEXT=[],MAPQS=[],RIDERS=[],SCHEDULE=[],PEOPLE=[];
 function apply(bank){
 TEXT=bank.prompts.map(p=>({q:p.q,themes:p.themes||[],a:p.a}));
-MAPQS=bank.maps.map(m=>{const v=(m.themes||[]).find(t=>/^view:/.test(t));return {map:m.map,q:m.q,ll:m.ll||null,name:m.name||null,countries:m.countries||null,themes:(m.themes||[]).filter(t=>!/^view:/.test(t)),view:v?v.slice(5).split(';').map(Number):null}});
+MAPQS=bank.maps.map(m=>{const v=(m.themes||[]).find(t=>/^view:/.test(t));return {map:m.map,q:m.q,ll:m.ll||null,name:m.name||null,countries:m.countries||null,noflag:(m.themes||[]).includes('noflag'),themes:(m.themes||[]).filter(t=>!/^view:/.test(t)&&t!=='noflag'),view:v?v.slice(5).split(';').map(Number):null}});
 RIDERS=bank.riders.map(r=>({name:r.name,al:r.al||[],clues:r.clues}));
 // Every name a player might type for the mystery rider gets the full spelling back.
 const seen=new Map();
@@ -6627,7 +6628,7 @@ lock({qi:S.i,a:c?`Pinned ${c}`:'Pinned the sea',p,c},`<span class="tier">${t[2]}
 return revealMap(cur,def,c);
 }
 // Score falls away smoothly with distance; landing in the right country adds a small bonus.
-const d=Math.round(hav(S.guess,cur.ll)),same=c&&c===(countryAt(def,cur.ll)||nearestCountry(def,...proj(def,cur.ll[0],cur.ll[1])));
+const d=Math.round(hav(S.guess,cur.ll)),same=!cur.noflag&&c&&c===(countryAt(def,cur.ll)||nearestCountry(def,...proj(def,cur.ll[0],cur.ll[1])));
 const p=Math.round(80*Math.exp(-d/def.D)/5)*5+(same?5:0);const t=tierOf(p);
 lock({qi:S.i,a:`${d.toLocaleString('en-GB')} km off`,p},`<span class="tier">${t[2]} ${t[1]}</span> · ${d.toLocaleString('en-GB')} km off${same?' · right country +5':''} · +${p}`);
 revealMap(cur,def,same?c:null);
