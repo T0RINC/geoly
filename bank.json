@@ -5424,21 +5424,6 @@
    "countries": null
   },
   {
-   "id": "m28",
-   "map": "world",
-   "q": "Drop a pin on the Dead Sea, the lowest exposed land on Earth.",
-   "ll": [
-    31.5,
-    35.5
-   ],
-   "name": "Dead Sea",
-   "themes": [
-    "structure",
-    "view:0;60;8;48"
-   ],
-   "countries": null
-  },
-  {
    "id": "m29",
    "map": "world",
    "q": "Drop a pin on Lake Baikal, the deepest lake, in a continental rift.",

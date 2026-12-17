@@ -183,6 +183,10 @@ if(best&&bd<(r*B)**2)break}
 return best;
 }
 for(const def of Object.values(MAPDEF)){def.B=24;def.bk=new Map();for(const p of def.pts){const k=Math.floor(p[0]/24)*4096+Math.floor(p[1]/24);if(!def.bk.has(k))def.bk.set(k,[]);def.bk.get(k).push(p)}}
+// Contested areas: a pin here never shows a flag, a country name or a country bonus.
+const DISPUTED_NAMES=['Israel','Taiwan','Western Sahara'];
+const DISPUTED_BOXES=[[54.0,55.35,-8.2,-5.4],[44.3,46.2,32.4,36.7],[46.5,50.1,36.8,40.3],[32.3,37.1,73.0,80.5],[26.6,29.5,91.5,97.5],[41.85,43.25,20.0,21.8],[35.1,35.75,32.5,34.65],[42.0,43.6,40.0,44.6],[39.2,40.3,46.2,47.3],[46.5,48.2,28.9,30.2],[8.0,11.5,42.6,49.0],[-52.5,-51.0,-61.5,-57.5],[29.4,33.4,34.2,35.95],[43.3,45.6,145.3,148.9],[20.7,27.7,-17.2,-8.6],[21.8,25.4,119.9,122.1]];
+function disputedAt(def,[lat,lon]){if(DISPUTED_BOXES.some(b=>lat>=b[0]&&lat<=b[1]&&lon>=b[2]&&lon<=b[3]))return true;if(!onLand(def,lat,lon))return false;return DISPUTED_NAMES.includes(nearestCountry(def,...proj(def,lat,lon)))}
 function countryAt(def,[lat,lon]){if(!onLand(def,lat,lon))return null;const [x,y]=proj(def,lat,lon);return nearestCountry(def,x,y)}
 // Border lines: sample the map on a fine grid and draw an edge wherever neighbouring land cells fall in different countries.
 function grid(def){

@@ -234,14 +234,15 @@ drawPins();$('lockpin').disabled=false;
 }
 function finishMap(){
 if(S.ended||!S.guess)return;const cur=ROUND[S.i],def=MAPDEF[cur.map];
-const c=countryAt(def,S.guess);
+const dz=disputedAt(def,S.guess),c=dz?null:countryAt(def,S.guess);
 if(cur.countries){
+if(dz){lock({qi:S.i,a:'Pinned a spot that doesn’t count',p:0},`<span class="tier">${tierOf(0)[2]} ${tierOf(0)[1]}</span> · That spot doesn’t count in this round · +0`);return revealMap(cur,def,null)}
 const p=c&&cur.countries[c]!=null?cur.countries[c]:0;const t=tierOf(p);
 lock({qi:S.i,a:c?`Pinned ${c}`:'Pinned the sea',p,c},`<span class="tier">${t[2]} ${t[1]}</span> · ${c?(p?c:`${c}, not one of them`):'That’s the sea'} · +${p}`);
 return revealMap(cur,def,c);
 }
 // Score falls away smoothly with distance; landing in the right country adds a small bonus.
-const d=Math.round(hav(S.guess,cur.ll)),same=!cur.noflag&&c&&c===(countryAt(def,cur.ll)||nearestCountry(def,...proj(def,cur.ll[0],cur.ll[1])));
+const d=Math.round(hav(S.guess,cur.ll)),same=!cur.noflag&&!dz&&!disputedAt(def,cur.ll)&&c&&c===(countryAt(def,cur.ll)||nearestCountry(def,...proj(def,cur.ll[0],cur.ll[1])));
 const p=Math.round(80*Math.exp(-d/def.D)/5)*5+(same?5:0);const t=tierOf(p);
 lock({qi:S.i,a:`${d.toLocaleString('en-GB')} km off`,p},`<span class="tier">${t[2]} ${t[1]}</span> · ${d.toLocaleString('en-GB')} km off${same?' · right country +5':''} · +${p}`);
 revealMap(cur,def,same?c:null);

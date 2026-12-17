@@ -5608,21 +5608,6 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
    "countries": null
   },
   {
-   "id": "m28",
-   "map": "world",
-   "q": "Drop a pin on the Dead Sea, the lowest exposed land on Earth.",
-   "ll": [
-    31.5,
-    35.5
-   ],
-   "name": "Dead Sea",
-   "themes": [
-    "structure",
-    "view:0;60;8;48"
-   ],
-   "countries": null
-  },
-  {
    "id": "m29",
    "map": "world",
    "q": "Drop a pin on Lake Baikal, the deepest lake, in a continental rift.",
@@ -6285,6 +6270,10 @@ if(best&&bd<(r*B)**2)break}
 return best;
 }
 for(const def of Object.values(MAPDEF)){def.B=24;def.bk=new Map();for(const p of def.pts){const k=Math.floor(p[0]/24)*4096+Math.floor(p[1]/24);if(!def.bk.has(k))def.bk.set(k,[]);def.bk.get(k).push(p)}}
+// Contested areas: a pin here never shows a flag, a country name or a country bonus.
+const DISPUTED_NAMES=['Israel','Taiwan','Western Sahara'];
+const DISPUTED_BOXES=[[54.0,55.35,-8.2,-5.4],[44.3,46.2,32.4,36.7],[46.5,50.1,36.8,40.3],[32.3,37.1,73.0,80.5],[26.6,29.5,91.5,97.5],[41.85,43.25,20.0,21.8],[35.1,35.75,32.5,34.65],[42.0,43.6,40.0,44.6],[39.2,40.3,46.2,47.3],[46.5,48.2,28.9,30.2],[8.0,11.5,42.6,49.0],[-52.5,-51.0,-61.5,-57.5],[29.4,33.4,34.2,35.95],[43.3,45.6,145.3,148.9],[20.7,27.7,-17.2,-8.6],[21.8,25.4,119.9,122.1]];
+function disputedAt(def,[lat,lon]){if(DISPUTED_BOXES.some(b=>lat>=b[0]&&lat<=b[1]&&lon>=b[2]&&lon<=b[3]))return true;if(!onLand(def,lat,lon))return false;return DISPUTED_NAMES.includes(nearestCountry(def,...proj(def,lat,lon)))}
 function countryAt(def,[lat,lon]){if(!onLand(def,lat,lon))return null;const [x,y]=proj(def,lat,lon);return nearestCountry(def,x,y)}
 // Border lines: sample the map on a fine grid and draw an edge wherever neighbouring land cells fall in different countries.
 function grid(def){
@@ -6621,14 +6610,15 @@ drawPins();$('lockpin').disabled=false;
 }
 function finishMap(){
 if(S.ended||!S.guess)return;const cur=ROUND[S.i],def=MAPDEF[cur.map];
-const c=countryAt(def,S.guess);
+const dz=disputedAt(def,S.guess),c=dz?null:countryAt(def,S.guess);
 if(cur.countries){
+if(dz){lock({qi:S.i,a:'Pinned a spot that doesn’t count',p:0},`<span class="tier">${tierOf(0)[2]} ${tierOf(0)[1]}</span> · That spot doesn’t count in this round · +0`);return revealMap(cur,def,null)}
 const p=c&&cur.countries[c]!=null?cur.countries[c]:0;const t=tierOf(p);
 lock({qi:S.i,a:c?`Pinned ${c}`:'Pinned the sea',p,c},`<span class="tier">${t[2]} ${t[1]}</span> · ${c?(p?c:`${c}, not one of them`):'That’s the sea'} · +${p}`);
 return revealMap(cur,def,c);
 }
 // Score falls away smoothly with distance; landing in the right country adds a small bonus.
-const d=Math.round(hav(S.guess,cur.ll)),same=!cur.noflag&&c&&c===(countryAt(def,cur.ll)||nearestCountry(def,...proj(def,cur.ll[0],cur.ll[1])));
+const d=Math.round(hav(S.guess,cur.ll)),same=!cur.noflag&&!dz&&!disputedAt(def,cur.ll)&&c&&c===(countryAt(def,cur.ll)||nearestCountry(def,...proj(def,cur.ll[0],cur.ll[1])));
 const p=Math.round(80*Math.exp(-d/def.D)/5)*5+(same?5:0);const t=tierOf(p);
 lock({qi:S.i,a:`${d.toLocaleString('en-GB')} km off`,p},`<span class="tier">${t[2]} ${t[1]}</span> · ${d.toLocaleString('en-GB')} km off${same?' · right country +5':''} · +${p}`);
 revealMap(cur,def,same?c:null);
