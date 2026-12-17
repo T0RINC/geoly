@@ -5284,12 +5284,11 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
     55.24,
     -6.51
    ],
-   "name": "Giant’s Causeway, County Antrim",
+   "name": "Giant’s Causeway, Northern Ireland",
    "themes": [
     "outcrop",
     "uk",
-    "view:-11;3;49.5;59.5",
-    "noflag"
+    "view:-11;3;49.5;59.5"
    ]
   },
   {
@@ -5511,7 +5510,8 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
     "China": 35,
     "Russia": 40,
     "Namibia": 60,
-    "United Kingdom": 75
+    "England": 75,
+    "Wales": 80
    },
    "themes": [
     "fossils"
@@ -5664,9 +5664,9 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
    "countries": {
     "Germany": 5,
     "Poland": 10,
-    "United Kingdom": 40,
     "Netherlands": 25,
-    "Denmark": 55
+    "Denmark": 55,
+    "England": 40
    }
   },
   {
@@ -5970,7 +5970,7 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
     "arthur holmes"
    ],
    "clues": [
-    "Was a British geologist.",
+    "Was an English geologist.",
     "Was born in Gateshead in 1890.",
     "Wrote the influential Principles of Physical Geology, in 1944.",
     "Argued that convection in the mantle could drive continental drift.",
@@ -6136,7 +6136,10 @@ Norway:[[60,9.5],[59,6.5],[60.5,5.8],[59.3,10.6],[61,9]],
 Sweden:[[59.5,15],[57.5,14],[56,13.8],[60.5,15.5],[59.3,18],[61,16],[58.4,12.5]],
 Finland:[[60.5,25],[61,23],[61,28]],
 Estonia:[[58.7,25.5],[59.3,24.7]],Latvia:[[56.9,24.5],[57,22]],Lithuania:[[55.3,23.8],[55.8,21.3]],Belarus:[[53.5,28],[52.5,25],[55,28]],Russia:[[55,35],[57,33],[59,31],[54.7,20.5]],
-'United Kingdom':[[52.5,-1.5],[51.5,-0.1],[51.3,0.5],[53.8,-1.5],[54.8,-2.5],[55.9,-3.2],[56.5,-4],[57.5,-4.5],[58.3,-4.5],[52.4,-3.7],[51.6,-3.2],[50.5,-4.5],[52.6,1],[54.6,-6.5],[53.5,-2.5]],
+England:[[52.5,-1.5],[51.5,-0.1],[51.3,0.5],[53.8,-1.5],[54.6,-2.6],[54.9,-1.6],[50.5,-4.5],[50.8,-3.5],[52.6,1],[53.5,-2.5]],
+Scotland:[[55.9,-3.2],[56.5,-4],[57.5,-4.5],[58.3,-4.5],[55.5,-4.5],[57.2,-2.2],[55.6,-2.8]],
+Wales:[[53.05,-3.2],[52.4,-3.7],[51.6,-3.2],[53.0,-3.8],[51.8,-4.8]],
+'Northern Ireland':[[54.4,-7.6],[54.95,-7.3],[54.6,-6.5],[54.9,-6.8],[54.3,-6.3]],
 Ireland:[[53.3,-7.8],[52.3,-8.6],[54.5,-8.3],[53.5,-9.3],[52.5,-6.5],[51.9,-9.5]],
 Spain:[[40.4,-3.7],[42.3,-5.5],[41.6,0.9],[41.4,2.2],[37.4,-5],[39.5,-0.5],[43,-1.5],[43.3,-3.5],[42.9,-8.2],[38.9,-6.5],[37.2,-2.5],[39.5,2.9]],
 Portugal:[[39.6,-8.2],[41.3,-8.3],[37.3,-8.2],[38.7,-9.1],[40.6,-7.5]],
@@ -6187,7 +6190,9 @@ const EU_LINES=[
 {a:'Belgium',b:'Luxembourg',p:[[5.8,49.55],[5.9,50],[6.1,50.15]]},
 {a:'Netherlands',b:'Belgium',p:[[3.4,51.35],[4.3,51.35],[4.8,51.45],[5.5,51.25],[5.8,51],[5.7,50.75],[6,50.75]]},
 {a:'Denmark',b:'Germany',p:[[8.6,54.9],[9.4,54.85],[9.9,54.8]]},
-{a:'Ireland',b:'United Kingdom',p:[[-6.25,54.1],[-6.6,54.05],[-7.3,54.15],[-7.6,54.6],[-7.9,54.7],[-7.25,55.05]]}
+{a:'Scotland',b:'England',p:[[-3.05,54.98],[-2.6,55.1],[-2.2,55.35],[-2.0,55.8]]},
+{a:'England',b:'Wales',p:[[-3.08,53.25],[-2.98,53.15],[-2.8,52.98],[-3.0,52.75],[-3.05,52.5],[-3.05,52.3],[-3.12,52.07],[-2.85,51.9],[-2.65,51.62]]},
+{a:'Ireland',b:'Northern Ireland',p:[[-6.1,54.02],[-6.4,54.08],[-6.65,54.07],[-7.05,54.35],[-7.3,54.15],[-7.6,54.1],[-8.0,54.25],[-8.15,54.45],[-7.9,54.6],[-7.6,54.75],[-7.45,54.9],[-7.25,55.05]]}
 ];
 const AM_LINES=[
 {a:'Canada',b:'United States',p:[[-123,49],[-110,49],[-95,49],[-89,48],[-84.5,46.5],[-82.5,45],[-82.5,42.8],[-79,43.2],[-76,44.2],[-74.7,45],[-71.5,45],[-70.5,45.8],[-69.2,47.4],[-67.8,47],[-67.8,45.7],[-67,44.9]]},
@@ -6271,7 +6276,7 @@ return best;
 for(const def of Object.values(MAPDEF)){def.B=24;def.bk=new Map();for(const p of def.pts){const k=Math.floor(p[0]/24)*4096+Math.floor(p[1]/24);if(!def.bk.has(k))def.bk.set(k,[]);def.bk.get(k).push(p)}}
 // Contested areas: a pin here never shows a flag, a country name or a country bonus.
 const DISPUTED_NAMES=['Israel','Taiwan','Western Sahara'];
-const DISPUTED_BOXES=[[54.0,55.35,-8.2,-5.4],[44.3,46.2,32.4,36.7],[46.5,50.1,36.8,40.3],[32.3,37.1,73.0,80.5],[26.6,29.5,91.5,97.5],[41.85,43.25,20.0,21.8],[35.1,35.75,32.5,34.65],[42.0,43.6,40.0,44.6],[39.2,40.3,46.2,47.3],[46.5,48.2,28.9,30.2],[8.0,11.5,42.6,49.0],[-52.5,-51.0,-61.5,-57.5],[29.4,33.4,34.2,35.95],[43.3,45.6,145.3,148.9],[20.7,27.7,-17.2,-8.6],[21.8,25.4,119.9,122.1]];
+const DISPUTED_BOXES=[[44.3,46.2,32.4,36.7],[46.5,50.1,36.8,40.3],[32.3,37.1,73.0,80.5],[26.6,29.5,91.5,97.5],[41.85,43.25,20.0,21.8],[35.1,35.75,32.5,34.65],[42.0,43.6,40.0,44.6],[39.2,40.3,46.2,47.3],[46.5,48.2,28.9,30.2],[8.0,11.5,42.6,49.0],[-52.5,-51.0,-61.5,-57.5],[29.4,33.4,34.2,35.95],[43.3,45.6,145.3,148.9],[20.7,27.7,-17.2,-8.6],[21.8,25.4,119.9,122.1]];
 function disputedAt(def,[lat,lon]){if(DISPUTED_BOXES.some(b=>lat>=b[0]&&lat<=b[1]&&lon>=b[2]&&lon<=b[3]))return true;if(!onLand(def,lat,lon))return false;return DISPUTED_NAMES.includes(nearestCountry(def,...proj(def,lat,lon)))}
 function countryAt(def,[lat,lon]){if(!onLand(def,lat,lon))return null;const [x,y]=proj(def,lat,lon);return nearestCountry(def,x,y)}
 // Border lines: sample the map on a fine grid and draw an edge wherever neighbouring land cells fall in different countries.
@@ -6308,7 +6313,7 @@ return d?{d,box:[x0,y0,x1-x0,y1-y0]}:null;
 const FLAGS={France:['v','#0055a4','#fff','#ef4135'],Italy:['v','#009246','#fff','#ce2b37'],Belgium:['v','#111','#fdda24','#ef3340'],Ireland:['v','#169b62','#fff','#ff883e'],Mexico:['v','#006847','#fff','#ce1126'],Romania:['v','#002b7f','#fcd116','#ce1126'],Moldova:['v','#0046ae','#ffd200','#cc092f'],Peru:['v','#d91023','#fff','#d91023'],
 Germany:['h','#111','#dd0000','#ffce00'],Netherlands:['h','#ae1c28','#fff','#21468b'],Luxembourg:['h','#ed2939','#fff','#00a1de'],Austria:['h','#ed2939','#fff','#ed2939'],Hungary:['h','#ce2939','#fff','#477050'],Bulgaria:['h','#fff','#00966e','#d62612'],Slovenia:['h','#fff','#005da4','#ed1c24'],Russia:['h','#fff','#0039a6','#d52b1e'],Croatia:['h','#ff0000','#fff','#171796'],Serbia:['h','#c6363c','#0c4076','#fff'],Slovakia:['h','#fff','#0b4ea2','#ee1c25'],Lithuania:['h','#fdb913','#006a44','#c1272d'],Estonia:['h','#0072ce','#111','#fff'],Poland:['h','#fff','#dc143c'],Czechia:['h','#fff','#11457e','#d7141a'],Ukraine:['h','#0057b7','#ffd700'],Venezuela:['h','#ffcc00','#00247d','#cf142b'],Bolivia:['h','#d52b1e','#f9e300','#007934'],Paraguay:['h','#d52b1e','#fff','#0038a8'],Argentina:['h','#74acdf','#fff','#74acdf'],Chile:['h','#fff','#d52b1e'],Albania:['h','#e41e20'],Turkey:['h','#e30a17'],Morocco:['h','#c1272d'],Tunisia:['h','#e70013'],Montenegro:['h','#c40308'],'North Macedonia':['h','#d20000'],'Bosnia and Herzegovina':['h','#002395'],Latvia:['h','#9e3039','#9e3039','#fff','#9e3039','#9e3039'],Belarus:['h','#c8313e','#c8313e','#4aa657'],
 Spain:['h','#aa151b','#f1bf00','#f1bf00','#aa151b'],Colombia:['h','#fcd116','#fcd116','#003893','#ce1126'],Ecuador:['h','#ffdd00','#ffdd00','#034ea2','#ed1c24'],Portugal:['v','#046a38','#046a38','#da291c','#da291c','#da291c'],Algeria:['v','#006633','#fff'],Greece:['h','#0d5eaf','#fff','#0d5eaf','#fff','#0d5eaf','#fff','#0d5eaf','#fff','#0d5eaf'],Uruguay:['h','#fff','#0038a8','#fff','#0038a8','#fff','#0038a8','#fff','#0038a8','#fff'],
-Denmark:['x','#c8102e','#fff'],Sweden:['x','#006aa7','#fecc00'],Finland:['x','#fff','#002f6c'],Norway:['x2','#ba0c2f','#fff','#00205b'],Switzerland:['ch'],'United Kingdom':['uk'],'United States':['us'],Canada:['ca'],Brazil:['br'],Japan:['jp'],China:['h','#de2910'],Australia:['h','#012169'],'New Zealand':['h','#012169'],Rwanda:['h','#00a1de','#00a1de','#fad201','#20603d'],Qatar:['v','#fff','#8a1538','#8a1538','#8a1538'],Kenya:['h','#111','#bb0000','#006600'],'South Africa':['h','#e03c31','#007749','#001489'],India:['h','#ff9933','#fff','#138808'],Kazakhstan:['h','#00afca']};
+Denmark:['x','#c8102e','#fff'],Sweden:['x','#006aa7','#fecc00'],Finland:['x','#fff','#002f6c'],Norway:['x2','#ba0c2f','#fff','#00205b'],Switzerland:['ch'],'United Kingdom':['uk'],England:['eng'],Scotland:['sco'],Wales:['h','#ffffff','#00b140'],'United States':['us'],Canada:['ca'],Brazil:['br'],Japan:['jp'],China:['h','#de2910'],Australia:['h','#012169'],'New Zealand':['h','#012169'],Rwanda:['h','#00a1de','#00a1de','#fad201','#20603d'],Qatar:['v','#fff','#8a1538','#8a1538','#8a1538'],Kenya:['h','#111','#bb0000','#006600'],'South Africa':['h','#e03c31','#007749','#001489'],India:['h','#ff9933','#fff','#138808'],Kazakhstan:['h','#00afca']};
 function flagSVG(name,[x,y,w,h]){
 const f=FLAGS[name];
 if(!f)return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${RED}" opacity=".35"/>`;
@@ -6318,6 +6323,8 @@ if(t==='v')return c.map((col,i)=>r(x+w*i/c.length,y,w/c.length+.5,h,col)).join('
 if(t==='h')return c.map((col,i)=>r(x,y+h*i/c.length,w,h/c.length+.5,col)).join('');
 if(t==='x'||t==='x2'){const vx=x+w*.33,bw=Math.min(w,h)*.16;let s=r(x,y,w,h,c[0])+r(vx-bw/2,y,bw,h,c[1])+r(x,y+h/2-bw/2,w,bw,c[1]);if(t==='x2')s+=r(vx-bw/4,y,bw/2,h,c[2])+r(x,y+h/2-bw/4,w,bw/2,c[2]);return s}
 if(t==='ch'){const s=Math.min(w,h)*.5;return r(x,y,w,h,'#d52b1e')+r(x+w/2-s*.1,y+h/2-s/2,s*.2,s,'#fff')+r(x+w/2-s/2,y+h/2-s*.1,s,s*.2,'#fff')}
+if(t==='eng'){const b=Math.min(w,h)*.2;return r(x,y,w,h,'#fff')+r(x+w/2-b/2,y,b,h,'#ce1124')+r(x,y+h/2-b/2,w,b,'#ce1124')}
+if(t==='sco')return r(x,y,w,h,'#005eb8')+`<path d="M${x} ${y}L${x+w} ${y+h}M${x+w} ${y}L${x} ${y+h}" stroke="#fff" stroke-width="${Math.min(w,h)*.18}"/>`;
 if(t==='uk')return r(x,y,w,h,'#012169')+`<path d="M${x} ${y}L${x+w} ${y+h}M${x+w} ${y}L${x} ${y+h}" stroke="#fff" stroke-width="${Math.min(w,h)*.12}"/><path d="M${x} ${y}L${x+w} ${y+h}M${x+w} ${y}L${x} ${y+h}" stroke="#c8102e" stroke-width="${Math.min(w,h)*.05}"/>`+r(x,y+h*.4,w,h*.2,'#fff')+r(x+w/2-h*.1,y,h*.2,h,'#fff')+r(x,y+h*.44,w,h*.12,'#c8102e')+r(x+w/2-h*.06,y,h*.12,h,'#c8102e');
 if(t==='us'){let s='';for(let i=0;i<13;i++)s+=r(x,y+h*i/13,w,h/13+.5,i%2?'#fff':'#b22234');return s+r(x,y,w*.4,h*7/13,'#3c3b6e')}
 if(t==='ca')return r(x,y,w,h,'#fff')+r(x,y,w/4,h,'#d80621')+r(x+w*.75,y,w/4,h,'#d80621')+`<path d="M${x+w/2} ${y+h*.25}L${x+w*.6} ${y+h*.5}L${x+w/2} ${y+h*.72}L${x+w*.4} ${y+h*.5}Z" fill="#d80621"/>`;
