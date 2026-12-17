@@ -56,7 +56,8 @@ days.push({round:[picks[0],picks[1],picks[2],m,picks[3],picks[4]].filter(Boolean
 }
 SCHEDULE=days;
 }
-function stageFor(ds){const n=Math.max(0,dayIdx(ds));const s=SCHEDULE.length?SCHEDULE[n%SCHEDULE.length]:{round:[],rider:null};return {n,...s}}
+function stageFor(ds){const n=Math.max(0,dayIdx(ds));const s=SCHEDULE.length?SCHEDULE[n%SCHEDULE.length]:{round:[],rider:null};if(n<1||!s.round.length)return {n,...s};// From stage 2 on, mix the question order and move the map round, so stages don't all run in the same subject order.
+const ps=shuffled(s.round.filter(q=>!q.map),'order-'+n),m=s.round.find(q=>q.map);if(m)ps.splice(1+(n+1)%4,0,m);return {n,...s,round:ps}}
 let ROUND,RIDER,STAGE_DAY,STAGE_N;
 let MAPVB=null;
 function setStage(ds){const s=stageFor(ds);ROUND=s.round;RIDER=s.rider;STAGE_DAY=ds;STAGE_N=s.n}
