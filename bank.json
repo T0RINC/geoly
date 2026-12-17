@@ -5031,7 +5031,7 @@
    "name": "Mount Vesuvius, Italy",
    "themes": [
     "volcano",
-    "view:13.2;15.6;39.9;41.9"
+    "view:5;20;36;47.5"
    ]
   },
   {
@@ -5045,7 +5045,7 @@
    "name": "Mount Etna, Sicily",
    "themes": [
     "volcano",
-    "view:13.0;16.0;36.5;38.5"
+    "view:5;20;35;47.5"
    ]
   },
   {
@@ -5059,7 +5059,7 @@
    "name": "Santorini, Greece",
    "themes": [
     "volcano",
-    "view:24.0;27.0;34.5;37.5"
+    "view:17;30;35;43"
    ]
   },
   {
@@ -5073,7 +5073,7 @@
    "name": "Puy de Dôme, France",
    "themes": [
     "volcano",
-    "view:1.0;4.5;44.0;47.0"
+    "view:-6;10;41.5;51.5"
    ]
   },
   {
@@ -5089,7 +5089,7 @@
     "outcrop",
     "uk",
     "history",
-    "view:-4.5;0.5;54.5;57.0"
+    "view:-11;3;49.5;59.5"
    ]
   },
   {
@@ -5104,7 +5104,7 @@
    "themes": [
     "outcrop",
     "uk",
-    "view:-9.0;-4.0;53.5;56.5"
+    "view:-11;3;49.5;59.5"
    ]
   },
   {
@@ -5118,7 +5118,7 @@
    "name": "Messel Pit, Germany",
    "themes": [
     "fossils",
-    "view:6.5;11.0;47.0;50.5"
+    "view:3;18;45;55.5"
    ]
   },
   {
@@ -5132,7 +5132,7 @@
    "name": "Solnhofen, Germany",
    "themes": [
     "fossils",
-    "view:7.0;13.0;47.0;50.0"
+    "view:3;18;45;55.5"
    ]
   },
   {
@@ -5147,7 +5147,7 @@
    "themes": [
     "typeloc",
     "periods",
-    "view:4.0;8.5;45.5;48.0"
+    "view:0;15;42;50.5"
    ]
   },
   {
@@ -5162,7 +5162,7 @@
    "themes": [
     "typeloc",
     "periods",
-    "view:-6.0;-1.5;49.5;52.0"
+    "view:-11;3;49.5;59.5"
    ]
   },
   {
@@ -5177,12 +5177,12 @@
    "themes": [
     "typeloc",
     "periods",
-    "view:-6.0;-2.0;51.5;54.0"
+    "view:-11;3;49.5;59.5"
    ]
   },
   {
    "id": "m12",
-   "map": "americas",
+   "map": "world",
    "q": "Drop a pin on the Burgess Shale in the Canadian Rockies.",
    "ll": [
     51.41,
@@ -5191,7 +5191,7 @@
    "name": "Burgess Shale, British Columbia",
    "themes": [
     "fossils",
-    "view:-122;-108;48;56"
+    "view:-140;-100;38;64"
    ]
   },
   {
@@ -5205,7 +5205,7 @@
    "name": "Mount St Helens, Washington",
    "themes": [
     "volcano",
-    "view:-125;-118;44;49"
+    "view:-128;-100;30;52"
    ]
   },
   {
@@ -5219,7 +5219,7 @@
    "name": "Popocatépetl, Mexico",
    "themes": [
     "volcano",
-    "view:-101;-95;17;22"
+    "view:-118;-82;13;33"
    ]
   },
   {
@@ -5233,7 +5233,7 @@
    "name": "Chicxulub crater, Mexico",
    "themes": [
     "impact",
-    "view:-92;-86;18;24"
+    "view:-118;-82;13;33"
    ]
   },
   {
@@ -5247,7 +5247,7 @@
    "name": "Mount Fuji, Japan",
    "themes": [
     "volcano",
-    "view:125;150;25;45"
+    "view:120;150;22;46"
    ]
   },
   {
@@ -5261,7 +5261,7 @@
    "name": "Krakatoa, Indonesia",
    "themes": [
     "volcano",
-    "view:98;120;-12;2"
+    "view:92;128;-14;10"
    ]
   },
   {
@@ -5275,7 +5275,7 @@
    "name": "Tambora, Indonesia",
    "themes": [
     "volcano",
-    "view:112;124;-13;-3"
+    "view:100;130;-14;6"
    ]
   },
   {
@@ -5289,7 +5289,7 @@
    "name": "Mount Pinatubo, Philippines",
    "themes": [
     "volcano",
-    "view:115;128;8;20"
+    "view:100;135;0;30"
    ]
   },
   {
@@ -5343,7 +5343,7 @@
    "name": "Matterhorn, Switzerland and Italy",
    "themes": [
     "glacial",
-    "view:5;11;44;48"
+    "view:0;15;42;50.5"
    ],
    "countries": null
   },
@@ -5358,7 +5358,7 @@
    "name": "Ries crater, Germany",
    "themes": [
     "impact",
-    "view:8;13;46.5;50.5"
+    "view:3;18;45;55.5"
    ],
    "countries": null
   },
@@ -5373,7 +5373,7 @@
    "name": "Mont Pelée, Martinique",
    "themes": [
     "volcano",
-    "view:-63;-59;13;16"
+    "view:-86;-58;8;26"
    ],
    "countries": null
   },
@@ -5388,7 +5388,7 @@
    "name": "Sudbury Basin, Ontario",
    "themes": [
     "impact",
-    "view:-83;-79;45;48"
+    "view:-100;-60;30;52"
    ],
    "countries": null
   },
@@ -5403,7 +5403,7 @@
    "name": "Yellowstone, Wyoming",
    "themes": [
     "volcano",
-    "view:-113;-107;42;46"
+    "view:-125;-95;29;52"
    ],
    "countries": null
   },
@@ -5418,7 +5418,7 @@
    "name": "Kīlauea, Hawaiʻi",
    "themes": [
     "volcano",
-    "view:-160;-150;17;23"
+    "view:-170;-105;5;40"
    ],
    "countries": null
   },
@@ -5433,7 +5433,7 @@
    "name": "Dead Sea",
    "themes": [
     "structure",
-    "view:30;40;28;36"
+    "view:20;50;20;42"
    ],
    "countries": null
   },
@@ -5448,7 +5448,7 @@
    "name": "Lake Baikal, Siberia",
    "themes": [
     "structure",
-    "view:100;118;48;60"
+    "view:85;135;35;62"
    ],
    "countries": null
   },
@@ -5463,7 +5463,7 @@
    "name": "Vredefort Dome, South Africa",
    "themes": [
     "impact",
-    "view:22;34;-32;-22"
+    "view:10;42;-36;-16"
    ],
    "countries": null
   },
@@ -5478,7 +5478,7 @@
    "name": "Kilimanjaro, Tanzania",
    "themes": [
     "volcano",
-    "view:33;41;-7;1"
+    "view:22;52;-14;8"
    ],
    "countries": null
   },
@@ -5527,11 +5527,11 @@
     "mary anning"
    ],
    "clues": [
-    "Found a huge ichthyosaur skeleton on the Dorset coast in 1811.",
     "Her finds helped establish that extinction was real.",
-    "Lyme Regis is on the Jurassic Coast.",
     "Sold fossils to tourists to support her family.",
-    "Born in Lyme Regis in 1799."
+    "Found a huge ichthyosaur skeleton on the Dorset coast in 1811.",
+    "Born in Lyme Regis in 1799.",
+    "Lyme Regis is on the Jurassic Coast, where she searched the cliffs."
    ]
   },
   {
@@ -5543,11 +5543,11 @@
     "strata smith"
    ],
    "clues": [
+    "Born in Oxfordshire in 1769.",
+    "Worked as a canal surveyor, cutting through rock layers.",
     "Realised rock layers could be identified by their fossils.",
     "Published a geological map of England and Wales in 1815.",
-    "Worked as a canal surveyor, cutting through rock layers.",
-    "Nicknamed Strata Smith.",
-    "Born in Oxfordshire in 1769."
+    "Nicknamed Strata Smith."
    ]
   },
   {
@@ -5559,10 +5559,10 @@
    ],
    "clues": [
     "Trained as a doctor before turning to farming and chemistry.",
+    "Born in Edinburgh in 1726.",
     "His 1788 paper Theory of the Earth argued for deep time.",
     "His unconformity at Siccar Point is a famous example.",
-    "Often called the Father of Modern Geology.",
-    "Born in Edinburgh in 1726."
+    "Often called the Father of Modern Geology."
    ]
   },
   {
@@ -5573,11 +5573,11 @@
     "alfred wegener"
    ],
    "clues": [
+    "Trained in astronomy and meteorology in Berlin.",
+    "Died on an expedition across the Greenland ice sheet in 1930.",
     "Wrote The Origin of Continents and Oceans in 1915.",
     "Proposed in 1912 that the continents had once been joined.",
-    "His idea of continental drift was rejected for decades.",
-    "Died on an expedition across the Greenland ice sheet in 1930.",
-    "Trained in astronomy and meteorology in Berlin."
+    "His idea of continental drift was rejected for decades."
    ]
   },
   {
@@ -5588,11 +5588,11 @@
     "inge lehmann"
    ],
    "clues": [
-    "Her 1936 paper overturned an old model of Earth’s core.",
-    "Her name is on a boundary inside the Earth.",
-    "Worked out from seismic waves that Earth has a solid inner core.",
     "Lived to be over a hundred.",
-    "Danish seismologist, born in Copenhagen in 1888."
+    "Her 1936 paper overturned an old model of Earth’s core.",
+    "Danish seismologist, born in Copenhagen in 1888.",
+    "Her name is on a boundary inside the Earth.",
+    "Worked out from seismic waves that Earth has a solid inner core."
    ]
   },
   {
@@ -5603,11 +5603,11 @@
     "marie tharp"
    ],
    "clues": [
-    "Her 1950s maps showed a rift valley running down the Atlantic.",
-    "Worked with Bruce Heezen at Columbia University.",
+    "Born in Michigan in 1920.",
     "Her work helped support plate tectonics.",
     "Mapped the ocean floor using soundings collected at sea.",
-    "Born in Michigan in 1920."
+    "Her 1950s maps showed a rift valley running down the Atlantic.",
+    "Worked with Bruce Heezen at Columbia University."
    ]
   },
   {
@@ -5621,9 +5621,9 @@
    "clues": [
     "Beatified by the Catholic Church in 1988.",
     "Later became a bishop.",
-    "Formulated the laws of superposition and original horizontality.",
+    "Born in Copenhagen in 1638.",
     "Studied shark teeth, which he called tongue stones.",
-    "Born in Copenhagen in 1638."
+    "Formulated the laws of superposition and original horizontality."
    ]
   },
   {
@@ -5634,11 +5634,11 @@
     "charles lyell"
    ],
    "clues": [
-    "Coined the terms Eocene, Miocene and Pliocene.",
-    "His Principles of Geology argued for slow, gradual change.",
+    "Born in Angus, Scotland, in 1797.",
     "Trained as a lawyer before turning to geology.",
+    "Coined the terms Eocene, Miocene and Pliocene.",
     "Hugely influenced Charles Darwin.",
-    "Born in Angus, Scotland, in 1797."
+    "His Principles of Geology argued for slow, gradual change."
    ]
   },
   {
@@ -5651,8 +5651,8 @@
    "clues": [
     "Forms roughly 150 km or more below the surface.",
     "Carried up to the surface by kimberlite eruptions.",
-    "Scores 10 on Mohs’ scale.",
     "Its name comes from the Greek for unconquerable.",
+    "Scores 10 on Mohs’ scale.",
     "Made of pure carbon."
    ]
   },
@@ -5664,11 +5664,11 @@
     "volcanic glass"
    ],
    "clues": [
+    "Found in volcanic regions around the world.",
     "Forms when lava cools so fast that crystals cannot grow.",
     "Sharp flakes of it were used as blades by early toolmakers.",
-    "Found in volcanic regions around the world.",
     "Usually black and glassy.",
-    "Is a volcanic rock."
+    "Is natural volcanic glass."
    ]
   },
   {
@@ -5679,9 +5679,9 @@
    ],
    "clues": [
     "Forms when shallow seas evaporate.",
+    "Can be scratched with a fingernail.",
     "Its clear variety is called selenite.",
     "Heated, it becomes plaster of Paris.",
-    "Can be scratched with a fingernail.",
     "Scores 2 on Mohs’ scale."
    ]
   },
@@ -5696,8 +5696,8 @@
     "Thick beds formed in the Mediterranean during the Messinian salinity crisis.",
     "Dissolves easily in water.",
     "Its crystals are cubes.",
-    "Is the mineral behind table salt.",
-    "Tastes salty."
+    "Tastes salty.",
+    "Is the mineral behind table salt."
    ]
   },
   {
@@ -5709,11 +5709,11 @@
     "claire patterson"
    ],
    "clues": [
-    "Used lead isotopes from the Canyon Diablo meteorite to date the Earth.",
+    "Born in Mitchellville, Iowa, in 1922.",
     "Set up a sterile, clean laboratory at Caltech in 1952 to beat lead contamination.",
+    "Showed that most lead in the environment came from human activity.",
     "Campaigned against leaded petrol.",
-    "Found lead contamination everywhere, even in his own hair.",
-    "Born in Mitchellville, Iowa, in 1922."
+    "Used lead isotopes from the Canyon Diablo meteorite to date the Earth."
    ]
   },
   {
@@ -5739,11 +5739,11 @@
     "harry hess"
    ],
    "clues": [
-    "Proposed that new ocean floor forms at mid-ocean ridges and spreads sideways.",
-    "Published his seafloor-spreading idea in 1962.",
-    "Used echo sounders on US Navy ships during the Second World War.",
+    "Was born in 1906.",
     "Worked as a geologist at Princeton University.",
-    "Was born in 1906."
+    "Used echo sounders on US Navy ships during the Second World War.",
+    "Published his seafloor-spreading idea in 1962.",
+    "Proposed that new ocean floor forms at mid-ocean ridges and spreads sideways."
    ]
   },
   {
@@ -5755,11 +5755,11 @@
     "j tuzo wilson"
    ],
    "clues": [
-    "Described the Wilson cycle, in which oceans open and later close.",
-    "In 1963 proposed hotspots to explain chains such as the Hawaiian islands.",
-    "Was Canadian and directed the Ontario Science Centre.",
     "Was born in Ottawa in 1908.",
-    "Helped establish the plate tectonics framework in the 1960s."
+    "Was Canadian and directed the Ontario Science Centre.",
+    "Helped establish the plate tectonics framework in the 1960s.",
+    "In 1963 proposed hotspots to explain chains such as the Hawaiian islands.",
+    "Described the Wilson cycle, in which oceans open and later close."
    ]
   },
   {
@@ -5771,11 +5771,11 @@
     "edward suess"
    ],
    "clues": [
-    "Named the supercontinent Gondwana in 1885.",
-    "Wrote the multi-volume Das Antlitz der Erde, The Face of the Earth.",
-    "Named the ancient Tethys Ocean.",
+    "Was born in London in 1831 to Austrian parents.",
     "Was a member of the Austrian parliament.",
-    "Was born in London in 1831 to Austrian parents."
+    "Named the ancient Tethys Ocean.",
+    "Named the supercontinent Gondwana in 1885.",
+    "Wrote the multi-volume Das Antlitz der Erde, The Face of the Earth."
    ]
   },
   {
@@ -5786,10 +5786,10 @@
     "gideon mantell"
    ],
    "clues": [
-    "Found fossil teeth in a Sussex quarry in 1822 that led to Iguanodon.",
+    "Was born in Lewes in 1790.",
     "Was a surgeon in the town of Lewes.",
     "Wrote about fossil reptiles and the geology of the Weald.",
-    "Was born in Lewes in 1790.",
+    "Found fossil teeth in a Sussex quarry in 1822 that led to Iguanodon.",
     "Named Iguanodon in 1825."
    ]
   },
@@ -5801,11 +5801,11 @@
     "arthur holmes"
    ],
    "clues": [
-    "Used radioactive decay to estimate the age of the Earth.",
-    "Argued that convection in the mantle could drive continental drift.",
-    "Wrote the influential Principles of Physical Geology, in 1944.",
     "Was a British geologist.",
-    "Was born in Gateshead in 1890."
+    "Was born in Gateshead in 1890.",
+    "Wrote the influential Principles of Physical Geology, in 1944.",
+    "Argued that convection in the mantle could drive continental drift.",
+    "Used radioactive decay to estimate the age of the Earth."
    ]
   },
   {
@@ -5816,11 +5816,11 @@
     "hugh miller"
    ],
    "clues": [
-    "Wrote The Old Red Sandstone, published in 1841.",
-    "Worked as a stonemason before becoming a geologist.",
+    "Was born in Cromarty in 1802.",
     "Later edited the Edinburgh newspaper The Witness.",
     "Studied fossil fishes from the Scottish Highlands.",
-    "Was born in Cromarty in 1802."
+    "Worked as a stonemason before becoming a geologist.",
+    "Wrote The Old Red Sandstone, published in 1841."
    ]
   },
   {
@@ -5831,11 +5831,11 @@
     "rock crystal"
    ],
    "clues": [
-    "Is the second most abundant mineral in Earth’s continental crust.",
     "Has polymorphs such as coesite and stishovite formed under extreme pressure.",
+    "Is the second most abundant mineral in Earth’s continental crust.",
+    "Smoky, rose and amethyst are all colour varieties.",
     "Scores 7 on Mohs’ scale.",
-    "Forms the sand grains of most beaches.",
-    "Smoky, rose and amethyst are all colour varieties."
+    "Forms the sand grains of most beaches."
    ]
   },
   {
@@ -5846,11 +5846,11 @@
     "feldspars"
    ],
    "clues": [
-    "Makes up roughly half of Earth’s continental crust.",
-    "Plagioclase is its sodium-calcium series.",
-    "Orthoclase is its potassium member.",
     "Breaks along two cleavages that meet at about 90 degrees.",
-    "Weathers to clay, such as kaolinite."
+    "Makes up roughly half of Earth’s continental crust.",
+    "Weathers to clay, such as kaolinite.",
+    "Plagioclase is its sodium-calcium series.",
+    "Orthoclase is its potassium member."
    ]
   },
   {
@@ -5862,11 +5862,11 @@
     "fool’s gold"
    ],
    "clues": [
-    "Its name comes from the Greek word for fire, because it can spark when struck.",
+    "Scores 6 to 6.5 on Mohs’ scale.",
     "Oxidises to release sulfuric acid, causing acid mine drainage.",
-    "Forms cubic crystals with a brassy yellow lustre.",
+    "Its name comes from the Greek word for fire, because it can spark when struck.",
     "Its formula is FeS2.",
-    "Scores 6 to 6.5 on Mohs’ scale."
+    "Forms cubic crystals with a brassy yellow lustre."
    ]
   },
   {
@@ -5876,11 +5876,11 @@
     "kimberlite"
    ],
    "clues": [
+    "Contains olivine and other mantle-derived minerals.",
     "Is a rare, deep-sourced igneous rock that erupts explosively.",
-    "Carries diamonds from the mantle up to the surface.",
-    "Is named after Kimberley in South Africa.",
     "Forms pipe-shaped volcanic chimneys that can be mined.",
-    "Contains olivine and other mantle-derived minerals."
+    "Carries diamonds from the mantle up to the surface.",
+    "Is named after Kimberley in South Africa."
    ]
   },
   {
@@ -5905,11 +5905,11 @@
     "galena"
    ],
    "clues": [
-    "Is the main ore of lead.",
-    "Often contains silver, making it an important silver ore.",
-    "Has perfect cubic cleavage.",
+    "Forms with sphalerite in many lead-zinc deposits.",
     "Scores about 2.5 on Mohs’ scale.",
-    "Forms with sphalerite in many lead-zinc deposits."
+    "Has perfect cubic cleavage.",
+    "Often contains silver, making it an important silver ore.",
+    "Is the main ore of lead."
    ]
   }
  ]
