@@ -5030,8 +5030,7 @@
    ],
    "name": "Mount Vesuvius, Italy",
    "themes": [
-    "volcano",
-    "view:5;20;36;47.5"
+    "volcano"
    ]
   },
   {
@@ -5044,8 +5043,7 @@
    ],
    "name": "Mount Etna, Sicily",
    "themes": [
-    "volcano",
-    "view:5;20;35;47.5"
+    "volcano"
    ]
   },
   {
@@ -5058,8 +5056,7 @@
    ],
    "name": "Santorini, Greece",
    "themes": [
-    "volcano",
-    "view:17;30;35;43"
+    "volcano"
    ]
   },
   {
@@ -5072,8 +5069,7 @@
    ],
    "name": "Puy de Dôme, France",
    "themes": [
-    "volcano",
-    "view:-6;10;41.5;51.5"
+    "volcano"
    ]
   },
   {
@@ -5088,8 +5084,7 @@
    "themes": [
     "outcrop",
     "uk",
-    "history",
-    "view:-11;3;49.5;59.5"
+    "history"
    ]
   },
   {
@@ -5103,8 +5098,7 @@
    "name": "Giant’s Causeway, Northern Ireland",
    "themes": [
     "outcrop",
-    "uk",
-    "view:-11;3;49.5;59.5"
+    "uk"
    ]
   },
   {
@@ -5117,8 +5111,7 @@
    ],
    "name": "Messel Pit, Germany",
    "themes": [
-    "fossils",
-    "view:3;18;45;55.5"
+    "fossils"
    ]
   },
   {
@@ -5131,8 +5124,7 @@
    ],
    "name": "Solnhofen, Germany",
    "themes": [
-    "fossils",
-    "view:3;18;45;55.5"
+    "fossils"
    ]
   },
   {
@@ -5146,8 +5138,7 @@
    "name": "Jura Mountains, Switzerland and France",
    "themes": [
     "typeloc",
-    "periods",
-    "view:0;15;42;50.5"
+    "periods"
    ]
   },
   {
@@ -5161,8 +5152,7 @@
    "name": "Devon, England",
    "themes": [
     "typeloc",
-    "periods",
-    "view:-11;3;49.5;59.5"
+    "periods"
    ]
   },
   {
@@ -5176,8 +5166,7 @@
    "name": "Bala, Wales",
    "themes": [
     "typeloc",
-    "periods",
-    "view:-11;3;49.5;59.5"
+    "periods"
    ]
   },
   {
@@ -5191,7 +5180,7 @@
    "name": "Burgess Shale, British Columbia",
    "themes": [
     "fossils",
-    "view:-170;-50;12;75"
+    "view:-170;-50;5;75"
    ]
   },
   {
@@ -5205,7 +5194,7 @@
    "name": "Mount St Helens, Washington",
    "themes": [
     "volcano",
-    "view:-140;-80;20;62"
+    "view:-170;-50;5;75"
    ]
   },
   {
@@ -5218,8 +5207,7 @@
    ],
    "name": "Popocatépetl, Mexico",
    "themes": [
-    "volcano",
-    "view:-118;-82;13;33"
+    "volcano"
    ]
   },
   {
@@ -5232,8 +5220,7 @@
    ],
    "name": "Chicxulub crater, Mexico",
    "themes": [
-    "impact",
-    "view:-118;-82;13;33"
+    "impact"
    ]
   },
   {
@@ -5247,7 +5234,7 @@
    "name": "Mount Fuji, Japan",
    "themes": [
     "volcano",
-    "view:105;155;12;55"
+    "view:60;180;-15;62"
    ]
   },
   {
@@ -5261,7 +5248,7 @@
    "name": "Krakatoa, Indonesia",
    "themes": [
     "volcano",
-    "view:88;145;-22;24"
+    "view:60;180;-15;62"
    ]
   },
   {
@@ -5275,7 +5262,7 @@
    "name": "Tambora, Indonesia",
    "themes": [
     "volcano",
-    "view:88;145;-22;24"
+    "view:60;180;-15;62"
    ]
   },
   {
@@ -5289,7 +5276,7 @@
    "name": "Mount Pinatubo, Philippines",
    "themes": [
     "volcano",
-    "view:95;145;-12;40"
+    "view:60;180;-15;62"
    ]
   },
   {
@@ -5343,8 +5330,7 @@
    ],
    "name": "Matterhorn, Switzerland and Italy",
    "themes": [
-    "glacial",
-    "view:0;15;42;50.5"
+    "glacial"
    ],
    "countries": null
   },
@@ -5358,8 +5344,7 @@
    ],
    "name": "Ries crater, Germany",
    "themes": [
-    "impact",
-    "view:3;18;45;55.5"
+    "impact"
    ],
    "countries": null
   },
@@ -5373,14 +5358,13 @@
    ],
    "name": "Mont Pelée, Martinique",
    "themes": [
-    "volcano",
-    "view:-86;-58;8;26"
+    "volcano"
    ],
    "countries": null
   },
   {
    "id": "m25",
-   "map": "americas",
+   "map": "world",
    "q": "Drop a pin on the Sudbury Basin, a huge impact structure in Ontario.",
    "ll": [
     46.6,
@@ -5389,13 +5373,13 @@
    "name": "Sudbury Basin, Ontario",
    "themes": [
     "impact",
-    "view:-110;-55;24;52"
+    "view:-170;-50;5;75"
    ],
    "countries": null
   },
   {
    "id": "m26",
-   "map": "americas",
+   "map": "world",
    "q": "Drop a pin on the Yellowstone caldera.",
    "ll": [
     44.43,
@@ -5404,7 +5388,7 @@
    "name": "Yellowstone, Wyoming",
    "themes": [
     "volcano",
-    "view:-125;-65;22;52"
+    "view:-170;-50;5;75"
    ],
    "countries": null
   },
@@ -5433,7 +5417,7 @@
    "name": "Lake Baikal, Siberia",
    "themes": [
     "structure",
-    "view:50;150;18;75"
+    "view:60;180;-15;62"
    ],
    "countries": null
   },
@@ -5448,7 +5432,7 @@
    "name": "Vredefort Dome, South Africa",
    "themes": [
     "impact",
-    "view:5;55;-38;0"
+    "view:-25;60;-38;38"
    ],
    "countries": null
   },
@@ -5463,7 +5447,7 @@
    "name": "Kilimanjaro, Tanzania",
    "themes": [
     "volcano",
-    "view:5;55;-28;20"
+    "view:-25;60;-38;38"
    ],
    "countries": null
   },
