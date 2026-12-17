@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geoly: daily geology trivia</title>
+<meta name="claude:search" content="Geoly is a free daily geology trivia game: minerals on Mohs’ scale, geological periods, mass extinctions, fossils, rock types, the history of geology, seismology, plate tectonics, glaciation and volcanoes. Each stage has five closed-list prompts, a map round (volcanoes, type localities, famous outcrops and fossil sites, with borders drawn), and a mystery mineral, rock or geologist. Rarer answers score more. A retro space-purple 8-bit look. Other names: rare-answer geology quiz, daily geology game, Pointless-style trivia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--space:#140a24;--panel:#261341;--panel2:#331a57;--pink:#ff4fa3;--lav:#c9b8ff;--green:#7dffb2;--yellow:#ffe066;--ink:#f1e9ff;--muted:#a993d6;--line:#4a2d7a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--space)}
+body{margin:0;min-height:100vh;color:var(--ink);font:22px/1.25 VT323,"Courier New",monospace;letter-spacing:.02em;
+background-color:var(--space);
+background-image:
+radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),
+radial-gradient(1px 1px at 72% 9%,#c9b8ff 50%,transparent 51%),
+radial-gradient(2px 2px at 40% 62%,#ff4fa3 50%,transparent 51%),
+radial-gradient(1px 1px at 88% 48%,#7dffb2 50%,transparent 51%),
+radial-gradient(1px 1px at 25% 84%,#fff 50%,transparent 51%),
+radial-gradient(2px 2px at 60% 30%,#ffe066 50%,transparent 51%),
+radial-gradient(1px 1px at 5% 50%,#c9b8ff 50%,transparent 51%),
+linear-gradient(180deg,#140a24 0%,#2a1050 60%,#3d1466 100%);
+background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+main{max-width:640px;margin:0 auto;padding:32px 16px 80px}
+.px{font-family:"Press Start 2P",monospace;font-weight:400;text-transform:uppercase;letter-spacing:0}
+.card{background:var(--panel);border:3px solid var(--lav);padding:22px;margin-top:22px;box-shadow:6px 6px 0 var(--pink);image-rendering:pixelated}
+.label{font:10px "Press Start 2P",monospace;letter-spacing:0;text-transform:uppercase;color:var(--green);margin:0 0 6px;line-height:1.6}
+.display{font:14px "Press Start 2P",monospace;color:var(--yellow);margin:8px 0 12px;line-height:1.6}
+.muted{color:var(--muted);font-size:21px;margin:6px 0}
+button{font:10px "Press Start 2P",monospace;text-transform:uppercase;letter-spacing:0;background:var(--green);color:var(--space);border:3px solid var(--space);border-radius:0;padding:12px 16px;cursor:pointer;box-shadow:0 5px 0 #2f9e64;transition:transform .05s,box-shadow .05s}
+button:hover{background:var(--yellow)}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #2f9e64}
+button:disabled{opacity:.35;cursor:default;transform:none;box-shadow:none}
+.ghost{background:var(--panel2);color:var(--ink);box-shadow:0 5px 0 #1a0b2e}
+.ghost:hover{background:var(--line)}
+.bonuslink{display:flex;align-items:center;gap:10px;margin:30px auto 0;background:none;border:0;color:var(--yellow);font:12px "Press Start 2P",monospace;text-transform:none;letter-spacing:0;padding:8px 10px;box-shadow:none;line-height:1.6}
+.bonuslink:hover{background:none;color:var(--pink);box-shadow:none}
+.bonuslink:active{transform:none}
+input{flex:1;min-width:0;font:24px VT323,monospace;padding:10px 14px;border:3px solid var(--lav);background:#0d0519;color:var(--ink);outline:none;border-radius:0}
+input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(125,255,178,.25)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.word{font:34px "Press Start 2P",monospace;color:var(--pink);text-shadow:3px 3px 0 var(--green);margin:0;line-height:1.2}
+.tagline{margin:14px 0 0;font:10px "Press Start 2P",monospace;letter-spacing:0;text-transform:uppercase;color:var(--lav);line-height:1.6}
+.stageno{font:10px "Press Start 2P",monospace;color:var(--yellow);text-align:right;line-height:1.8;margin:0}
+.lead{font:24px VT323,monospace;color:var(--yellow);margin:4px 0 12px;line-height:1.1;font-size:34px}
+.rules{margin:0 0 18px;padding:0;list-style:none;font-size:21px}
+.rules li{padding:4px 0 4px 26px;position:relative}
+.rules li::before{content:"";position:absolute;left:4px;top:12px;width:10px;height:10px;background:var(--pink)}
+#homemsg{color:var(--green)}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+.count{font:10px "Press Start 2P",monospace;color:var(--ink)}
+.count span{color:var(--muted)}
+.timer{font:12px "Press Start 2P",monospace;color:var(--pink)}
+.bar{height:12px;background:#0d0519;border:2px solid var(--lav);margin-top:12px;overflow:hidden}
+.bar>i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--green) 0 8px,#2f9e64 8px 10px);width:100%}
+.kind{margin:18px 0 0}
+.ptext{font:26px VT323,monospace;line-height:1.1;margin:8px 0 16px;color:var(--ink)}
+.field{display:flex;gap:10px}
+#mapbox{border:3px solid var(--lav);overflow:hidden;line-height:0}
+#mapbox svg{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+.maprow{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap}
+.fb{min-height:28px;margin:16px 0 0;font-size:24px}
+.fb .tier{font:10px "Press Start 2P",monospace;color:var(--pink);text-transform:uppercase;line-height:1.8}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.picks button{padding:8px 12px;font-size:9px;background:var(--panel2);color:var(--ink);box-shadow:0 4px 0 #1a0b2e}
+.picks button:hover{background:var(--line)}
+.clues{margin:10px 0 0;padding-left:26px;font-size:24px}
+.clues li{margin:6px 0}
+.wrong{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:21px}
+.wrong s{text-decoration-color:var(--pink);text-decoration-thickness:2px}
+#mapbox .ref{font:600 10.5px "VT323",monospace;fill:#140a24;paint-order:stroke;stroke:#7dffb2;stroke-width:3px}
+#mapbox .tlabel{font:10px "Press Start 2P",monospace;fill:#f1e9ff}
+.actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.score{font:34px "Press Start 2P",monospace;color:var(--yellow);text-shadow:3px 3px 0 var(--pink);margin:12px 0 8px;line-height:1.3}
+.review{list-style:none;padding:0;margin:10px 0 0}
+.review>li{padding:14px 0;border-top:2px dashed var(--line)}
+.rq{margin:0 0 4px;font-size:21px;color:var(--muted)}
+.ra{margin:0;font-size:26px;display:flex;justify-content:space-between;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{background:var(--panel2);border:2px solid var(--line);padding:2px 8px;font-size:20px}
+.chips span b{color:var(--pink);font-weight:400;margin-left:6px}
+.chips span.on{background:var(--green);color:var(--space);border-color:var(--space)}
+.chips span.on b{color:var(--space)}
+pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:22px/1.3 VT323,monospace;white-space:pre-wrap;margin:16px 0 12px;color:var(--ink)}
+#climb svg{display:block;width:100%;height:auto;border:3px solid var(--lav)}
+.past{list-style:none;padding:0;margin:8px 0 0}
+.past li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:2px dashed var(--line);gap:10px;font-size:24px}
+.past li:first-child{border-top:0}
+.past .d{font-size:24px}
+.past .d small{display:block;color:var(--muted);font-size:19px}
+.past button{padding:8px 12px;font-size:9px}
+.board{list-style:none;padding:0;margin:8px 0 0}
+.board li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:2px dashed var(--line);font-size:24px}
+.board li:first-child{border-top:0}
+.board li.me{color:var(--green)}
+.board li span:first-child::before{content:attr(data-r) ". ";color:var(--pink)}
+.sign{text-align:center;font-size:20px;color:var(--muted);margin-top:36px}
+.foot{font-size:20px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<div>
+<h1 class="word">Geoly</h1>
+<p class="tagline">Daily geology trivia</p>
+</div>
+<p class="stageno" id="hdrStage"></p>
+</header>
+
+<section id="home" class="card">
+<p class="label" id="homeLabel"></p>
+<p class="lead">Five prompts. One pin.<br>One mystery.</p>
+<ul class="rules">
+<li>Every prompt has a closed list of right answers. Lock in one. Rarer scores more.</li>
+<li>Spellings and nicknames count as the same answer. Typo? Tap the suggestion.</li>
+<li>Map round: pin a volcano, type locality or fossil site. Right country earns a bonus.</li>
+<li>Every 25 points drills one layer deeper through Earth’s history. Answers come out at the end.</li>
+</ul>
+<p id="homemsg" class="muted"></p>
+<div id="homelb" hidden><p class="label" style="margin-top:6px">Today’s leaderboard</p><ol id="homeboard" class="board"></ol></div>
+<button id="start">Start the dig</button>
+</section>
+
+<section id="play" class="card" hidden>
+<div class="row"><span id="pnum" class="count"></span><span id="ptimer" class="timer"></span></div>
+<div class="bar" id="barwrap"><i id="tbar"></i></div>
+<p class="label kind" id="pkind"></p>
+<p id="prompt" class="ptext"></p>
+<div id="mapwrap" hidden>
+<div id="mapbox"></div>
+<div class="maprow"><span class="muted">Tap to drop your pin. Tap again to move it.</span><button id="lockpin" disabled>Lock pin</button></div>
+</div>
+<ol id="clues" class="clues" hidden></ol>
+<p id="wrong" class="wrong"></p>
+<div id="answerrow" class="field">
+<input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your one answer" aria-label="Your answer">
+<button id="go">Lock in</button>
+</div>
+<div id="fb" class="fb"></div>
+<div class="actions"><button id="next" hidden>Next</button><button id="giveup" class="ghost" hidden>Give up</button></div>
+</section>
+
+<section id="result" class="card" hidden>
+<p class="label" id="resLabel"></p>
+<p class="score" id="finalscore"></p>
+<p id="finalvirage" class="muted"></p>
+<pre class="share" id="sharebox"></pre>
+<div class="actions" style="margin-top:0"><button id="share">Copy result</button><button id="back" class="ghost">All stages</button></div>
+<span id="sharemsg" class="muted"></span>
+<div id="lb" hidden>
+<p class="label" style="margin-top:28px">Leaderboard · this stage</p>
+<div class="field" id="postrow" style="margin-top:10px"><input id="nick" maxlength="20" autocomplete="nickname" placeholder="Your nickname" aria-label="Nickname"><button id="post">Post score</button></div>
+<p id="lbmsg" class="muted"></p>
+<ol id="board" class="board"></ol>
+</div>
+<p class="label" style="margin-top:28px">The answers</p>
+<ul id="review" class="review"></ul>
+</section>
+
+<section class="card">
+<p class="label">The descent</p>
+<h2 class="display" style="font-size:12px">Down through Earth’s history</h2>
+<div id="climb"></div>
+</section>
+
+<section id="archive" class="card">
+<p class="label">Past stages</p>
+<ul id="past" class="past"></ul>
+</section>
+<div id="bonus"><button id="bonusgo" class="bonuslink" aria-label="Where on Earth is Geoly? Bonus map round"><svg viewBox="0 0 24 32" width="18" height="24" aria-hidden="true" shape-rendering="crispEdges"><rect x="9" y="2" width="6" height="2" fill="#ff4fa3"/><rect x="5" y="4" width="14" height="2" fill="#ff4fa3"/><rect x="3" y="6" width="18" height="10" fill="#ff4fa3"/><rect x="5" y="16" width="14" height="2" fill="#ff4fa3"/><rect x="9" y="18" width="6" height="2" fill="#ff4fa3"/><rect x="10" y="20" width="4" height="2" fill="#ff4fa3"/><rect x="10" y="10" width="4" height="4" fill="#7dffb2"/></svg><span>Where on Earth is Geoly?</span></button><p id="bonusbest" hidden></p></div>
+<p class="sign">Geoly · for people who know their Permian from their Triassic.</p>
+
+</main>
+
+<script id="seed" type="application/json"><!--SEED--></script>
+<script>
+<!--ENGINE-->
+</script>
+</body>
+</html>

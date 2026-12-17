@@ -1,0 +1,128 @@
+/**
+ * Geoly: question bank and leaderboard, kept in a Google Sheet.
+ *
+ * Set-up (once):
+ *   1. Create a Google Sheet. Extensions > Apps Script. Paste this whole file in, replacing the default code.
+ *   2. Run setupSheets() from the editor (approve the permissions). It writes the Prompts, Answers, Maps,
+ *      Riders and Scores tabs from the starting bank. Run it again only if you want to reset the tabs:
+ *      it clears Prompts, Answers, Maps and Riders, so edit them in the Sheet after the first run.
+ *   3. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Copy the web app URL.
+ *   4. Paste the URL into API_URL at the top of the Geoly page's script.
+ *
+ * Bank rules (enforced when the page loads):
+ *   - Prompts: one row each. Answers: at least 3 rows per prompt. Row order is the play order.
+ *   - Maps: a place round has lat and lon. A country round has countries as "Name:points | Name:points".
+ *   - Riders: 5 clues, hardest first. Aliases separated by " | ".
+ *   - Themes: comma-separated. A stage never repeats a theme.
+ */
+
+const BANK_SEED = /*BANK*/;
+
+const TABS = { prompts: 'Prompts', answers: 'Answers', maps: 'Maps', riders: 'Riders', scores: 'Scores' };
+
+function setupSheets() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const b = BANK_SEED;
+  writeTab_(ss, TABS.prompts, [['id', 'prompt', 'themes']].concat(
+    b.prompts.map(p => [p.id, p.q, (p.themes || []).join(', ')])));
+  const answers = [['promptId', 'answer', 'points', 'aliases']];
+  b.prompts.forEach(p => p.a.forEach(a => answers.push([p.id, a.n, a.p, (a.al || []).join(' | ')])));
+  writeTab_(ss, TABS.answers, answers);
+  writeTab_(ss, TABS.maps, [['id', 'map', 'prompt', 'lat', 'lon', 'name', 'themes', 'countries']].concat(
+    b.maps.map(m => [
+      m.id, m.map, m.q,
+      m.ll ? m.ll[0] : '', m.ll ? m.ll[1] : '',
+      m.name || '', (m.themes || []).join(', '),
+      m.countries ? Object.entries(m.countries).map(([c, p]) => c + ':' + p).join(' | ') : ''
+    ])));
+  writeTab_(ss, TABS.riders, [['id', 'name', 'aliases', 'clue1', 'clue2', 'clue3', 'clue4', 'clue5']].concat(
+    b.riders.map(r => [r.id, r.name, (r.al || []).join(' | ')].concat(r.clues))));
+  if (!ss.getSheetByName(TABS.scores)) {
+    ss.insertSheet(TABS.scores).appendRow(['time', 'stage', 'name', 'score', 'hp']);
+  }
+}
+
+function writeTab_(ss, name, rows) {
+  const sh = ss.getSheetByName(name) || ss.insertSheet(name);
+  sh.clear();
+  sh.getRange(1, 1, rows.length, rows[0].length).setValues(rows);
+  sh.setFrozenRows(1);
+}
+
+function rows_(ss, name) {
+  const sh = ss.getSheetByName(name);
+  if (!sh) return [];
+  return sh.getDataRange().getValues().slice(1);
+}
+
+function split_(s, sep) {
+  return String(s || '').split(sep).map(x => x.trim()).filter(x => x !== '');
+}
+
+function parseCountries_(s) {
+  const out = {};
+  split_(s, '|').forEach(pair => {
+    const i = pair.lastIndexOf(':');
+    if (i > 0) out[pair.slice(0, i).trim()] = Number(pair.slice(i + 1)) || 0;
+  });
+  return Object.keys(out).length ? out : null;
+}
+
+// The bank as the game reads it. Same shape as the built-in copy in the page.
+function readBank_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const byId = {};
+  const prompts = rows_(ss, TABS.prompts).filter(r => r[0] !== '').map(r => {
+    const p = { id: String(r[0]), q: String(r[1]), themes: split_(r[2], ','), a: [] };
+    byId[p.id] = p;
+    return p;
+  });
+  rows_(ss, TABS.answers).forEach(r => {
+    const p = byId[String(r[0])];
+    if (p && r[1] !== '') p.a.push({ n: String(r[1]), p: Number(r[2]) || 0, al: split_(r[3], '|') });
+  });
+  const maps = rows_(ss, TABS.maps).filter(r => r[0] !== '').map(r => ({
+    id: String(r[0]), map: String(r[1]), q: String(r[2]),
+    ll: (r[3] !== '' && r[4] !== '') ? [Number(r[3]), Number(r[4])] : null,
+    name: String(r[5] || '') || null,
+    themes: split_(r[6], ','),
+    countries: parseCountries_(r[7])
+  }));
+  const riders = rows_(ss, TABS.riders).filter(r => r[0] !== '').map(r => ({
+    id: String(r[0]), name: String(r[1]), al: split_(r[2], '|'),
+    clues: r.slice(3, 8).filter(c => c !== '').map(String)
+  }));
+  return {
+    prompts: prompts.filter(p => p.a.length >= 3),
+    maps: maps,
+    riders: riders.filter(r => r.clues.length >= 3)
+  };
+}
+
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (p.bank) return json_(readBank_());
+  const stage = Number(p.stage) || 0;
+  const rows = rows_(ss, TABS.scores)
+    .filter(r => Number(r[1]) === stage && String(r[2]) !== '')
+    .map(r => ({ name: String(r[2]), score: Number(r[3]) || 0, hp: Number(r[4]) || 0 }));
+  rows.sort((a, b) => (b.score - a.score) || (b.hp - a.hp));
+  return json_({ rows: rows.slice(0, 50) });
+}
+
+function doPost(e) {
+  let d = {};
+  try { d = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (err) { return json_({ ok: false }); }
+  const name = String(d.name || '').trim().slice(0, 20);
+  const stage = Math.floor(Number(d.stage));
+  const score = Math.max(0, Math.min(1000, Math.floor(Number(d.score) || 0)));
+  const hp = Math.max(0, Math.min(21, Math.floor(Number(d.hp) || 0)));
+  if (!name || !(stage > 0)) return json_({ ok: false });
+  SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TABS.scores).appendRow([new Date(), stage, name, score, hp]);
+  return json_({ ok: true });
+}
+
+function json_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}

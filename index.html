@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geoly: daily geology trivia</title>
+<meta name="claude:search" content="Geoly is a free daily geology trivia game: minerals on Mohs’ scale, geological periods, mass extinctions, fossils, rock types, the history of geology, seismology, plate tectonics, glaciation and volcanoes. Each stage has five closed-list prompts, a map round (volcanoes, type localities, famous outcrops and fossil sites, with borders drawn), and a mystery mineral, rock or geologist. Rarer answers score more. A retro space-purple 8-bit look. Other names: rare-answer geology quiz, daily geology game, Pointless-style trivia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--space:#140a24;--panel:#261341;--panel2:#331a57;--pink:#ff4fa3;--lav:#c9b8ff;--green:#7dffb2;--yellow:#ffe066;--ink:#f1e9ff;--muted:#a993d6;--line:#4a2d7a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--space)}
+body{margin:0;min-height:100vh;color:var(--ink);font:22px/1.25 VT323,"Courier New",monospace;letter-spacing:.02em;
+background-color:var(--space);
+background-image:
+radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),
+radial-gradient(1px 1px at 72% 9%,#c9b8ff 50%,transparent 51%),
+radial-gradient(2px 2px at 40% 62%,#ff4fa3 50%,transparent 51%),
+radial-gradient(1px 1px at 88% 48%,#7dffb2 50%,transparent 51%),
+radial-gradient(1px 1px at 25% 84%,#fff 50%,transparent 51%),
+radial-gradient(2px 2px at 60% 30%,#ffe066 50%,transparent 51%),
+radial-gradient(1px 1px at 5% 50%,#c9b8ff 50%,transparent 51%),
+linear-gradient(180deg,#140a24 0%,#2a1050 60%,#3d1466 100%);
+background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+main{max-width:640px;margin:0 auto;padding:32px 16px 80px}
+.px{font-family:"Press Start 2P",monospace;font-weight:400;text-transform:uppercase;letter-spacing:0}
+.card{background:var(--panel);border:3px solid var(--lav);padding:22px;margin-top:22px;box-shadow:6px 6px 0 var(--pink);image-rendering:pixelated}
+.label{font:10px "Press Start 2P",monospace;letter-spacing:0;text-transform:uppercase;color:var(--green);margin:0 0 6px;line-height:1.6}
+.display{font:14px "Press Start 2P",monospace;color:var(--yellow);margin:8px 0 12px;line-height:1.6}
+.muted{color:var(--muted);font-size:21px;margin:6px 0}
+button{font:10px "Press Start 2P",monospace;text-transform:uppercase;letter-spacing:0;background:var(--green);color:var(--space);border:3px solid var(--space);border-radius:0;padding:12px 16px;cursor:pointer;box-shadow:0 5px 0 #2f9e64;transition:transform .05s,box-shadow .05s}
+button:hover{background:var(--yellow)}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #2f9e64}
+button:disabled{opacity:.35;cursor:default;transform:none;box-shadow:none}
+.ghost{background:var(--panel2);color:var(--ink);box-shadow:0 5px 0 #1a0b2e}
+.ghost:hover{background:var(--line)}
+.bonuslink{display:flex;align-items:center;gap:10px;margin:30px auto 0;background:none;border:0;color:var(--yellow);font:12px "Press Start 2P",monospace;text-transform:none;letter-spacing:0;padding:8px 10px;box-shadow:none;line-height:1.6}
+.bonuslink:hover{background:none;color:var(--pink);box-shadow:none}
+.bonuslink:active{transform:none}
+input{flex:1;min-width:0;font:24px VT323,monospace;padding:10px 14px;border:3px solid var(--lav);background:#0d0519;color:var(--ink);outline:none;border-radius:0}
+input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(125,255,178,.25)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.word{font:34px "Press Start 2P",monospace;color:var(--pink);text-shadow:3px 3px 0 var(--green);margin:0;line-height:1.2}
+.tagline{margin:14px 0 0;font:10px "Press Start 2P",monospace;letter-spacing:0;text-transform:uppercase;color:var(--lav);line-height:1.6}
+.stageno{font:10px "Press Start 2P",monospace;color:var(--yellow);text-align:right;line-height:1.8;margin:0}
+.lead{font:24px VT323,monospace;color:var(--yellow);margin:4px 0 12px;line-height:1.1;font-size:34px}
+.rules{margin:0 0 18px;padding:0;list-style:none;font-size:21px}
+.rules li{padding:4px 0 4px 26px;position:relative}
+.rules li::before{content:"";position:absolute;left:4px;top:12px;width:10px;height:10px;background:var(--pink)}
+#homemsg{color:var(--green)}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+.count{font:10px "Press Start 2P",monospace;color:var(--ink)}
+.count span{color:var(--muted)}
+.timer{font:12px "Press Start 2P",monospace;color:var(--pink)}
+.bar{height:12px;background:#0d0519;border:2px solid var(--lav);margin-top:12px;overflow:hidden}
+.bar>i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--green) 0 8px,#2f9e64 8px 10px);width:100%}
+.kind{margin:18px 0 0}
+.ptext{font:26px VT323,monospace;line-height:1.1;margin:8px 0 16px;color:var(--ink)}
+.field{display:flex;gap:10px}
+#mapbox{border:3px solid var(--lav);overflow:hidden;line-height:0}
+#mapbox svg{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+.maprow{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap}
+.fb{min-height:28px;margin:16px 0 0;font-size:24px}
+.fb .tier{font:10px "Press Start 2P",monospace;color:var(--pink);text-transform:uppercase;line-height:1.8}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.picks button{padding:8px 12px;font-size:9px;background:var(--panel2);color:var(--ink);box-shadow:0 4px 0 #1a0b2e}
+.picks button:hover{background:var(--line)}
+.clues{margin:10px 0 0;padding-left:26px;font-size:24px}
+.clues li{margin:6px 0}
+.wrong{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:21px}
+.wrong s{text-decoration-color:var(--pink);text-decoration-thickness:2px}
+#mapbox .ref{font:600 10.5px "VT323",monospace;fill:#140a24;paint-order:stroke;stroke:#7dffb2;stroke-width:3px}
+#mapbox .tlabel{font:10px "Press Start 2P",monospace;fill:#f1e9ff}
+.actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.score{font:34px "Press Start 2P",monospace;color:var(--yellow);text-shadow:3px 3px 0 var(--pink);margin:12px 0 8px;line-height:1.3}
+.review{list-style:none;padding:0;margin:10px 0 0}
+.review>li{padding:14px 0;border-top:2px dashed var(--line)}
+.rq{margin:0 0 4px;font-size:21px;color:var(--muted)}
+.ra{margin:0;font-size:26px;display:flex;justify-content:space-between;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{background:var(--panel2);border:2px solid var(--line);padding:2px 8px;font-size:20px}
+.chips span b{color:var(--pink);font-weight:400;margin-left:6px}
+.chips span.on{background:var(--green);color:var(--space);border-color:var(--space)}
+.chips span.on b{color:var(--space)}
+pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:22px/1.3 VT323,monospace;white-space:pre-wrap;margin:16px 0 12px;color:var(--ink)}
+#climb svg{display:block;width:100%;height:auto;border:3px solid var(--lav)}
+.past{list-style:none;padding:0;margin:8px 0 0}
+.past li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:2px dashed var(--line);gap:10px;font-size:24px}
+.past li:first-child{border-top:0}
+.past .d{font-size:24px}
+.past .d small{display:block;color:var(--muted);font-size:19px}
+.past button{padding:8px 12px;font-size:9px}
+.board{list-style:none;padding:0;margin:8px 0 0}
+.board li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:2px dashed var(--line);font-size:24px}
+.board li:first-child{border-top:0}
+.board li.me{color:var(--green)}
+.board li span:first-child::before{content:attr(data-r) ". ";color:var(--pink)}
+.sign{text-align:center;font-size:20px;color:var(--muted);margin-top:36px}
+.foot{font-size:20px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<div>
+<h1 class="word">Geoly</h1>
+<p class="tagline">Daily geology trivia</p>
+</div>
+<p class="stageno" id="hdrStage"></p>
+</header>
+
+<section id="home" class="card">
+<p class="label" id="homeLabel"></p>
+<p class="lead">Five prompts. One pin.<br>One mystery.</p>
+<ul class="rules">
+<li>Every prompt has a closed list of right answers. Lock in one. Rarer scores more.</li>
+<li>Spellings and nicknames count as the same answer. Typo? Tap the suggestion.</li>
+<li>Map round: pin a volcano, type locality or fossil site. Right country earns a bonus.</li>
+<li>Every 25 points drills one layer deeper through Earth’s history. Answers come out at the end.</li>
+</ul>
+<p id="homemsg" class="muted"></p>
+<div id="homelb" hidden><p class="label" style="margin-top:6px">Today’s leaderboard</p><ol id="homeboard" class="board"></ol></div>
+<button id="start">Start the dig</button>
+</section>
+
+<section id="play" class="card" hidden>
+<div class="row"><span id="pnum" class="count"></span><span id="ptimer" class="timer"></span></div>
+<div class="bar" id="barwrap"><i id="tbar"></i></div>
+<p class="label kind" id="pkind"></p>
+<p id="prompt" class="ptext"></p>
+<div id="mapwrap" hidden>
+<div id="mapbox"></div>
+<div class="maprow"><span class="muted">Tap to drop your pin. Tap again to move it.</span><button id="lockpin" disabled>Lock pin</button></div>
+</div>
+<ol id="clues" class="clues" hidden></ol>
+<p id="wrong" class="wrong"></p>
+<div id="answerrow" class="field">
+<input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your one answer" aria-label="Your answer">
+<button id="go">Lock in</button>
+</div>
+<div id="fb" class="fb"></div>
+<div class="actions"><button id="next" hidden>Next</button><button id="giveup" class="ghost" hidden>Give up</button></div>
+</section>
+
+<section id="result" class="card" hidden>
+<p class="label" id="resLabel"></p>
+<p class="score" id="finalscore"></p>
+<p id="finalvirage" class="muted"></p>
+<pre class="share" id="sharebox"></pre>
+<div class="actions" style="margin-top:0"><button id="share">Copy result</button><button id="back" class="ghost">All stages</button></div>
+<span id="sharemsg" class="muted"></span>
+<div id="lb" hidden>
+<p class="label" style="margin-top:28px">Leaderboard · this stage</p>
+<div class="field" id="postrow" style="margin-top:10px"><input id="nick" maxlength="20" autocomplete="nickname" placeholder="Your nickname" aria-label="Nickname"><button id="post">Post score</button></div>
+<p id="lbmsg" class="muted"></p>
+<ol id="board" class="board"></ol>
+</div>
+<p class="label" style="margin-top:28px">The answers</p>
+<ul id="review" class="review"></ul>
+</section>
+
+<section class="card">
+<p class="label">The descent</p>
+<h2 class="display" style="font-size:12px">Down through Earth’s history</h2>
+<div id="climb"></div>
+</section>
+
+<section id="archive" class="card">
+<p class="label">Past stages</p>
+<ul id="past" class="past"></ul>
+</section>
+<div id="bonus"><button id="bonusgo" class="bonuslink" aria-label="Where on Earth is Geoly? Bonus map round"><svg viewBox="0 0 24 32" width="18" height="24" aria-hidden="true" shape-rendering="crispEdges"><rect x="9" y="2" width="6" height="2" fill="#ff4fa3"/><rect x="5" y="4" width="14" height="2" fill="#ff4fa3"/><rect x="3" y="6" width="18" height="10" fill="#ff4fa3"/><rect x="5" y="16" width="14" height="2" fill="#ff4fa3"/><rect x="9" y="18" width="6" height="2" fill="#ff4fa3"/><rect x="10" y="20" width="4" height="2" fill="#ff4fa3"/><rect x="10" y="10" width="4" height="4" fill="#7dffb2"/></svg><span>Where on Earth is Geoly?</span></button><p id="bonusbest" hidden></p></div>
+<p class="sign">Geoly · for people who know their Permian from their Triassic.</p>
+
+</main>
+
+<script id="seed" type="application/json">{
+"prompts":[
+{"id":"p01","q":"Name a mineral that scores 7 or more on Mohs’ scale.","themes":["minerals"],"a":[
+{"n":"Quartz","p":5,"al":["quartz","rock crystal"]},
+{"n":"Diamond","p":10,"al":["diamond","carbon"]},
+{"n":"Topaz","p":15,"al":["topaz"]},
+{"n":"Garnet","p":25,"al":["garnet","almandine","pyrope"]},
+{"n":"Corundum","p":30,"al":["corundum","ruby","sapphire","emery"]},
+{"n":"Beryl","p":40,"al":["beryl","emerald","aquamarine","morganite"]},
+{"n":"Zircon","p":60,"al":["zircon"]},
+{"n":"Tourmaline","p":55,"al":["tourmaline","schorl","elbaite"]},
+{"n":"Spinel","p":70,"al":["spinel"]},
+{"n":"Chrysoberyl","p":90,"al":["chrysoberyl","alexandrite","cymophane"]},
+{"n":"Moissanite","p":95,"al":["moissanite","silicon carbide"]}]},
+{"id":"p02","q":"Name a mineral with a Mohs hardness of 3 or 4.","themes":["minerals"],"a":[
+{"n":"Calcite","p":10,"al":["calcite","iceland spar"]},
+{"n":"Fluorite","p":10,"al":["fluorite","fluorspar","fluor"]},
+{"n":"Malachite","p":25,"al":["malachite"]},
+{"n":"Azurite","p":40,"al":["azurite"]},
+{"n":"Sphalerite","p":35,"al":["sphalerite","zinc blende","blende"]},
+{"n":"Chalcopyrite","p":65,"al":["chalcopyrite","copper pyrites"]},
+{"n":"Rhodochrosite","p":60,"al":["rhodochrosite","inca rose"]},
+{"n":"Aragonite","p":70,"al":["aragonite"]},
+{"n":"Siderite","p":80,"al":["siderite","chalybite"]}]},
+{"id":"p03","q":"Name a geological period of the Palaeozoic era.","themes":["periods"],"a":[
+{"n":"Cambrian","p":5,"al":["cambrian"]},
+{"n":"Ordovician","p":10,"al":["ordovician"]},
+{"n":"Silurian","p":15,"al":["silurian"]},
+{"n":"Devonian","p":10,"al":["devonian"]},
+{"n":"Carboniferous","p":15,"al":["carboniferous","carbon"]},
+{"n":"Permian","p":15,"al":["permian","perm"]}]},
+{"id":"p04","q":"Name a period of the Proterozoic eon.","themes":["periods"],"a":[
+{"n":"Ediacaran","p":40,"al":["ediacaran","vendian"]},
+{"n":"Cryogenian","p":70,"al":["cryogenian","snowball earth period"]},
+{"n":"Tonian","p":85,"al":["tonian"]},
+{"n":"Stenian","p":95,"al":["stenian"]},
+{"n":"Ectasian","p":98,"al":["ectasian"]},
+{"n":"Calymmian","p":98,"al":["calymmian"]},
+{"n":"Statherian","p":98,"al":["statherian"]},
+{"n":"Orosirian","p":98,"al":["orosirian"]},
+{"n":"Rhyacian","p":98,"al":["rhyacian"]},
+{"n":"Siderian","p":98,"al":["siderian"]}]},
+{"id":"p05","q":"Name a mass extinction event in Earth history.","themes":["extinction"],"a":[
+{"n":"End-Permian","p":5,"al":["great dying","permian triassic","p t","permian extinction","end permian","p-t"]},
+{"n":"End-Cretaceous","p":5,"al":["k pg","k-pg","cretaceous palaeogene","cretaceous paleogene","k t","chicxulub","dinosaur extinction","end cretaceous"]},
+{"n":"End-Triassic","p":25,"al":["triassic jurassic","tj","end triassic"]},
+{"n":"Late Devonian","p":40,"al":["kellwasser","frasnian famennian","late devonian"]},
+{"n":"End-Ordovician","p":45,"al":["ordovician silurian","hirnantian","end ordovician"]},
+{"n":"Pleistocene megafauna","p":60,"al":["megafauna","ice age extinction","megafaunal"]},
+{"n":"Capitanian","p":75,"al":["guadalupian","capitanian"]},
+{"n":"Toarcian","p":80,"al":["toarcian","early jurassic event"]},
+{"n":"Eocene–Oligocene","p":90,"al":["eocene oligocene","grande coupure","eocene extinction"]}]},
+{"id":"p06","q":"Name an animal from the Burgess Shale.","themes":["fossils"],"a":[
+{"n":"Anomalocaris","p":5,"al":["anomalocaris"]},
+{"n":"Marrella","p":10,"al":["marrella"]},
+{"n":"Hallucigenia","p":20,"al":["hallucigenia"]},
+{"n":"Opabinia","p":15,"al":["opabinia"]},
+{"n":"Wiwaxia","p":45,"al":["wiwaxia"]},
+{"n":"Pikaia","p":50,"al":["pikaia"]},
+{"n":"Canadaspis","p":75,"al":["canadaspis"]},
+{"n":"Waptia","p":70,"al":["waptia"]},
+{"n":"Yohoia","p":80,"al":["yohoia"]},
+{"n":"Sanctacaris","p":85,"al":["sanctacaris"]}]},
+{"id":"p07","q":"Name a famous fossil from the Jurassic Coast of Dorset.","themes":["fossils","uk"],"a":[
+{"n":"Ichthyosaur","p":5,"al":["ichthyosaur","ichthyosaurus","fish lizard"]},
+{"n":"Plesiosaur","p":5,"al":["plesiosaur","plesiosaurus"]},
+{"n":"Ammonite","p":10,"al":["ammonite","ammonites"]},
+{"n":"Pterosaur","p":30,"al":["pterosaur","pterodactyl"]},
+{"n":"Belemnite","p":35,"al":["belemnite","belemnites","thunderbolt"]},
+{"n":"Megalosaurus","p":45,"al":["megalosaurus"]},
+{"n":"Crinoid","p":40,"al":["crinoid","sea lily"]},
+{"n":"Lepidotes","p":85,"al":["lepidotes"]},
+{"n":"Dapedium","p":90,"al":["dapedium"]}]},
+{"id":"p08","q":"Name a dinosaur named before 1900.","themes":["dinosaurs"],"a":[
+{"n":"Megalosaurus","p":10,"al":["megalosaurus"]},
+{"n":"Iguanodon","p":10,"al":["iguanodon"]},
+{"n":"Stegosaurus","p":15,"al":["stegosaurus"]},
+{"n":"Allosaurus","p":25,"al":["allosaurus"]},
+{"n":"Hylaeosaurus","p":35,"al":["hylaeosaurus"]},
+{"n":"Camarasaurus","p":40,"al":["camarasaurus"]},
+{"n":"Compsognathus","p":45,"al":["compsognathus"]},
+{"n":"Plateosaurus","p":50,"al":["plateosaurus"]},
+{"n":"Hadrosaurus","p":70,"al":["hadrosaurus"]},
+{"n":"Scelidosaurus","p":65,"al":["scelidosaurus"]},
+{"n":"Dryosaurus","p":85,"al":["dryosaurus"]}]},
+{"id":"p09","q":"Name an igneous rock that forms from volcanic lava.","themes":["rocks"],"a":[
+{"n":"Basalt","p":5,"al":["basalt"]},
+{"n":"Andesite","p":15,"al":["andesite"]},
+{"n":"Rhyolite","p":20,"al":["rhyolite"]},
+{"n":"Obsidian","p":30,"al":["obsidian","volcanic glass"]},
+{"n":"Pumice","p":35,"al":["pumice"]},
+{"n":"Dacite","p":60,"al":["dacite"]},
+{"n":"Trachyte","p":75,"al":["trachyte"]},
+{"n":"Phonolite","p":90,"al":["phonolite","clinkstone"]},
+{"n":"Komatiite","p":95,"al":["komatiite"]}]},
+{"id":"p10","q":"Name a sedimentary rock.","themes":["rocks"],"a":[
+{"n":"Limestone","p":3,"al":["limestone"]},
+{"n":"Sandstone","p":5,"al":["sandstone"]},
+{"n":"Shale","p":5,"al":["shale"]},
+{"n":"Conglomerate","p":10,"al":["conglomerate"]},
+{"n":"Chalk","p":15,"al":["chalk"]},
+{"n":"Coal","p":25,"al":["coal","lignite"]},
+{"n":"Breccia","p":40,"al":["breccia"]},
+{"n":"Rock salt","p":50,"al":["rock salt","halite rock","halite"]},
+{"n":"Oolite","p":55,"al":["oolite","oolitic limestone","oolitic"]},
+{"n":"Travertine","p":60,"al":["travertine","tufa"]},
+{"n":"Banded iron formation","p":80,"al":["banded iron formation","bif","ironstone"]},
+{"n":"Diatomite","p":85,"al":["diatomite","diatomaceous earth"]}]},
+{"id":"p11","q":"Name a metamorphic rock.","themes":["rocks"],"a":[
+{"n":"Slate","p":5,"al":["slate"]},
+{"n":"Marble","p":5,"al":["marble"]},
+{"n":"Schist","p":10,"al":["schist"]},
+{"n":"Gneiss","p":10,"al":["gneiss"]},
+{"n":"Quartzite","p":20,"al":["quartzite"]},
+{"n":"Hornfels","p":50,"al":["hornfels"]},
+{"n":"Serpentinite","p":55,"al":["serpentinite","serpentine"]},
+{"n":"Eclogite","p":65,"al":["eclogite"]},
+{"n":"Amphibolite","p":75,"al":["amphibolite"]},
+{"n":"Migmatite","p":75,"al":["migmatite"]},
+{"n":"Greenschist","p":80,"al":["greenschist"]},
+{"n":"Granulite","p":85,"al":["granulite"]},
+{"n":"Mylonite","p":88,"al":["mylonite"]}]},
+{"id":"p12","q":"Name a geologist who worked on stratigraphy before 1850.","themes":["history","stratigraphy"],"a":[
+{"n":"William Smith","p":5,"al":["smith","william smith","strata smith"]},
+{"n":"Nicolas Steno","p":10,"al":["steno","niels stensen","nicolas steno"]},
+{"n":"Charles Lyell","p":10,"al":["lyell","charles lyell"]},
+{"n":"James Hutton","p":15,"al":["hutton","james hutton"]},
+{"n":"Georges Cuvier","p":25,"al":["cuvier","georges cuvier"]},
+{"n":"Abraham Werner","p":30,"al":["werner","abraham werner"]},
+{"n":"Adam Sedgwick","p":40,"al":["sedgwick","adam sedgwick"]},
+{"n":"Roderick Murchison","p":40,"al":["murchison","roderick murchison"]},
+{"n":"Gideon Mantell","p":45,"al":["mantell","gideon mantell"]},
+{"n":"Hugh Miller","p":70,"al":["hugh miller"]},
+{"n":"Giovanni Arduino","p":90,"al":["arduino","giovanni arduino"]}]},
+{"id":"p13","q":"Name a famous geology book published before 1900.","themes":["history"],"a":[
+{"n":"Principles of Geology","p":10,"al":["principles of geology","lyell principles","principles"]},
+{"n":"Theory of the Earth","p":25,"al":["theory of the earth","hutton theory"]},
+{"n":"Strata Identified by Organized Fossils","p":70,"al":["strata identified by organized fossils","strata identified","smith 1816"]},
+{"n":"Discours sur les révolutions de la surface du globe","p":85,"al":["discours sur les revolutions","cuvier discours","revolutions of the surface of the globe"]},
+{"n":"Geological Observations on South America","p":90,"al":["geological observations on south america","darwin geology south america"]},
+{"n":"De Solido intra Solidum","p":95,"al":["de solido","prodromus","steno 1669"]}]},
+{"id":"p14","q":"Name a layer or boundary inside the Earth.","themes":["interior"],"a":[
+{"n":"Crust","p":5,"al":["crust","continental crust"]},
+{"n":"Mantle","p":5,"al":["mantle"]},
+{"n":"Core","p":5,"al":["core","earth's core"]},
+{"n":"Lithosphere","p":20,"al":["lithosphere"]},
+{"n":"Outer core","p":25,"al":["outer core"]},
+{"n":"Inner core","p":30,"al":["inner core"]},
+{"n":"Asthenosphere","p":30,"al":["asthenosphere"]},
+{"n":"Moho","p":40,"al":["moho","mohorovicic discontinuity","mohorovicic"]},
+{"n":"Transition zone","p":60,"al":["transition zone","mantle transition zone"]},
+{"n":"Gutenberg discontinuity","p":75,"al":["gutenberg discontinuity","gutenberg"]},
+{"n":"Lehmann discontinuity","p":85,"al":["lehmann discontinuity","lehmann"]},
+{"n":"D double prime layer","p":90,"al":["d double prime","d double prime layer","dpp layer","d layer"]}]},
+{"id":"p15","q":"Name a seismologist or geophysicist who studied Earth’s interior before 1960.","themes":["interior","history"],"a":[
+{"n":"Charles Richter","p":10,"al":["richter","charles richter"]},
+{"n":"Inge Lehmann","p":20,"al":["lehmann","inge lehmann"]},
+{"n":"Beno Gutenberg","p":40,"al":["gutenberg","beno gutenberg"]},
+{"n":"Harold Jeffreys","p":45,"al":["jeffreys","harold jeffreys"]},
+{"n":"Andrija Mohorovičić","p":60,"al":["mohorovicic","andrija mohorovicic","mohorovicic"]},
+{"n":"John Milne","p":70,"al":["milne","john milne"]},
+{"n":"Richard Dixon Oldham","p":85,"al":["oldham","richard oldham","dixon oldham"]},
+{"n":"Emil Wiechert","p":85,"al":["wiechert","emil wiechert"]},
+{"n":"Robert Mallet","p":92,"al":["mallet","robert mallet"]}]},
+{"id":"p16","q":"Name a major tectonic plate.","themes":["tectonics"],"a":[
+{"n":"Pacific","p":5,"al":["pacific","pacific plate"]},
+{"n":"North American","p":5,"al":["north america","north american plate"]},
+{"n":"Eurasian","p":5,"al":["eurasia","eurasian plate"]},
+{"n":"African","p":5,"al":["africa","african plate"]},
+{"n":"Antarctic","p":10,"al":["antarctica","antarctic plate"]},
+{"n":"Indo-Australian","p":10,"al":["indo australian","australian plate","indian plate"]},
+{"n":"South American","p":10,"al":["south america","south american plate"]},
+{"n":"Arabian","p":45,"al":["arabian plate","arabia"]},
+{"n":"Nazca","p":40,"al":["nazca plate"]},
+{"n":"Cocos","p":60,"al":["cocos plate"]},
+{"n":"Somali","p":60,"al":["somali plate"]},
+{"n":"Caribbean","p":65,"al":["caribbean plate"]},
+{"n":"Scotia","p":75,"al":["scotia plate"]},
+{"n":"Philippine Sea","p":80,"al":["philippine sea plate"]},
+{"n":"Juan de Fuca","p":85,"al":["juan de fuca plate","juan de fuca"]}]},
+{"id":"p17","q":"Name a type of fault.","themes":["structure"],"a":[
+{"n":"Normal","p":5,"al":["normal fault","normal"]},
+{"n":"Reverse","p":5,"al":["reverse fault","reverse"]},
+{"n":"Strike-slip","p":5,"al":["strike slip","strike slip fault","lateral fault"]},
+{"n":"Thrust","p":15,"al":["thrust fault","thrust"]},
+{"n":"Oblique","p":25,"al":["oblique","oblique slip"]},
+{"n":"Transform","p":25,"al":["transform fault","transform"]},
+{"n":"Detachment","p":40,"al":["detachment fault","detachment"]},
+{"n":"Listric","p":60,"al":["listric","listric fault"]},
+{"n":"Tear fault","p":70,"al":["tear fault","tear"]},
+{"n":"Growth fault","p":80,"al":["growth fault"]},
+{"n":"Blind thrust","p":85,"al":["blind thrust","blind thrust fault"]}]},
+{"id":"p18","q":"Name a landform carved or left by glaciers.","themes":["glacial"],"a":[
+{"n":"Moraine","p":5,"al":["moraine"]},
+{"n":"Cirque","p":5,"al":["cirque","corrie","cwm"]},
+{"n":"Arête","p":10,"al":["arete","arête","aretes"]},
+{"n":"U-shaped valley","p":10,"al":["u shaped valley","glacial trough","u valley"]},
+{"n":"Fjord","p":15,"al":["fjord","fiord"]},
+{"n":"Horn","p":20,"al":["horn","matterhorn type horn"]},
+{"n":"Drumlin","p":25,"al":["drumlin"]},
+{"n":"Erratic","p":30,"al":["erratic","glacial erratic"]},
+{"n":"Tarn","p":40,"al":["tarn"]},
+{"n":"Roche moutonnée","p":60,"al":["roche moutonnee","roche moutonnée","sheepback"]},
+{"n":"Esker","p":65,"al":["esker"]},
+{"n":"Kame","p":75,"al":["kame"]},
+{"n":"Nunatak","p":85,"al":["nunatak"]}]},
+{"id":"p19","q":"Name a glaciation or interglacial of the Quaternary.","themes":["glacial"],"a":[
+{"n":"Wisconsin","p":25,"al":["wisconsin","wisconsinan"]},
+{"n":"Devensian","p":35,"al":["devensian"]},
+{"n":"Würm","p":30,"al":["wurm","würm","wurmian"]},
+{"n":"Saalian","p":55,"al":["saalian","riss"]},
+{"n":"Eemian","p":60,"al":["eemian","last interglacial"]},
+{"n":"Mindel","p":70,"al":["mindel"]},
+{"n":"Elsterian","p":70,"al":["elsterian"]},
+{"n":"Günz","p":80,"al":["gunz","günz"]},
+{"n":"Holsteinian","p":85,"al":["holsteinian"]},
+{"n":"Cromerian","p":85,"al":["cromerian"]}]},
+{"id":"p20","q":"Name a volcano in Indonesia.","themes":["volcano"],"a":[
+{"n":"Krakatoa","p":5,"al":["krakatoa","krakatau","anak krakatau"]},
+{"n":"Tambora","p":15,"al":["tambora"]},
+{"n":"Toba","p":25,"al":["toba","lake toba","supervolcano"]},
+{"n":"Merapi","p":30,"al":["merapi","mount merapi"]},
+{"n":"Agung","p":40,"al":["agung","gunung agung"]},
+{"n":"Semeru","p":60,"al":["semeru"]},
+{"n":"Kelud","p":70,"al":["kelud"]},
+{"n":"Sinabung","p":80,"al":["sinabung"]},
+{"n":"Ijen","p":85,"al":["ijen","kawah ijen"]},
+{"n":"Rinjani","p":90,"al":["rinjani"]}]},
+{"id":"p21","q":"Name a volcano in Iceland.","themes":["volcano"],"a":[
+{"n":"Hekla","p":10,"al":["hekla"]},
+{"n":"Eyjafjallajökull","p":10,"al":["eyjafjallajokull","eyjafjallajökull","eyjafjalla"]},
+{"n":"Katla","p":25,"al":["katla"]},
+{"n":"Laki","p":35,"al":["laki","lakagigar"]},
+{"n":"Krafla","p":60,"al":["krafla"]},
+{"n":"Grímsvötn","p":50,"al":["grimsvotn","grímsvötn","grimsvoetn"]},
+{"n":"Askja","p":70,"al":["askja"]},
+{"n":"Surtsey","p":75,"al":["surtsey"]},
+{"n":"Bárðarbunga","p":80,"al":["bardarbunga","bárðarbunga"]},
+{"n":"Eldfell","p":85,"al":["eldfell"]}]}
+],
+"maps":[
+{"id":"m01","map":"europe","q":"Drop a pin on Mount Vesuvius.","ll":[40.82,14.43],"name":"Mount Vesuvius, Italy","themes":["volcano"]},
+{"id":"m02","map":"europe","q":"Drop a pin on Mount Etna.","ll":[37.75,15.0],"name":"Mount Etna, Sicily","themes":["volcano"]},
+{"id":"m03","map":"europe","q":"Drop a pin on Santorini, the drowned caldera of Thera.","ll":[36.4,25.4],"name":"Santorini, Greece","themes":["volcano"]},
+{"id":"m04","map":"europe","q":"Drop a pin on the Puy de Dôme, a dormant volcano in the Massif Central.","ll":[45.77,2.96],"name":"Puy de Dôme, France","themes":["volcano"]},
+{"id":"m05","map":"europe","q":"Drop a pin on Siccar Point, where James Hutton saw an unconformity.","ll":[55.96,-2.27],"name":"Siccar Point, Scotland","themes":["outcrop","uk","history"]},
+{"id":"m06","map":"europe","q":"Drop a pin on the Giant’s Causeway of basalt columns.","ll":[55.24,-6.51],"name":"Giant’s Causeway, Northern Ireland","themes":["outcrop","uk"]},
+{"id":"m07","map":"europe","q":"Drop a pin on the Messel Pit, a Eocene fossil lake.","ll":[49.87,8.77],"name":"Messel Pit, Germany","themes":["fossils"]},
+{"id":"m08","map":"europe","q":"Drop a pin on Solnhofen, home of the famous Jurassic limestone plates.","ll":[48.88,10.99],"name":"Solnhofen, Germany","themes":["fossils"]},
+{"id":"m09","map":"europe","q":"Drop a pin on the Jura Mountains, the type locality of the Jurassic.","ll":[46.8,6.4],"name":"Jura Mountains, Switzerland and France","themes":["typeloc","periods"]},
+{"id":"m10","map":"europe","q":"Drop a pin on Devon, the type locality of the Devonian.","ll":[50.52,-3.9],"name":"Devon, England","themes":["typeloc","periods"]},
+{"id":"m11","map":"europe","q":"Drop a pin on Bala, in the Ordovician type area of North Wales.","ll":[52.91,-3.6],"name":"Bala, Wales","themes":["typeloc","periods"]},
+{"id":"m12","map":"americas","q":"Drop a pin on the Burgess Shale in the Canadian Rockies.","ll":[51.41,-116.44],"name":"Burgess Shale, British Columbia","themes":["fossils"]},
+{"id":"m13","map":"americas","q":"Drop a pin on Mount St Helens, which erupted in 1980.","ll":[46.2,-122.18],"name":"Mount St Helens, Washington","themes":["volcano"]},
+{"id":"m14","map":"americas","q":"Drop a pin on Popocatépetl, near Mexico City.","ll":[19.02,-98.62],"name":"Popocatépetl, Mexico","themes":["volcano"]},
+{"id":"m15","map":"americas","q":"Drop a pin on the Chicxulub crater, the end-Cretaceous impact site.","ll":[21.4,-89.52],"name":"Chicxulub crater, Mexico","themes":["impact"]},
+{"id":"m16","map":"world","q":"Drop a pin on Mount Fuji.","ll":[35.36,138.73],"name":"Mount Fuji, Japan","themes":["volcano"]},
+{"id":"m17","map":"world","q":"Drop a pin on Krakatoa.","ll":[-6.1,105.42],"name":"Krakatoa, Indonesia","themes":["volcano"]},
+{"id":"m18","map":"world","q":"Drop a pin on Tambora, whose 1815 eruption cooled the world.","ll":[-8.25,117.99],"name":"Tambora, Indonesia","themes":["volcano"]},
+{"id":"m19","map":"world","q":"Drop a pin on Mount Pinatubo.","ll":[15.13,120.35],"name":"Mount Pinatubo, Philippines","themes":["volcano"]},
+{"id":"m20","map":"world","q":"Pin a country with a volcano that erupted in the last 100 years.","countries":{"Indonesia":5,"Japan":10,"Italy":10,"Philippines":15,"United States":15,"Mexico":20,"Iceland":35,"Chile":35,"Colombia":55,"Ecuador":40,"Guatemala":45,"New Zealand":40,"Papua New Guinea":60,"Ethiopia":85},"themes":["volcano"]},
+{"id":"m21","map":"world","q":"Pin a country with a famous outcrop of Ediacaran or Cambrian fossils.","countries":{"Canada":5,"Australia":15,"China":35,"Russia":40,"Namibia":60,"United Kingdom":75},"themes":["fossils"]}
+],
+"riders":[
+{"id":"r01","name":"Mary Anning","al":["anning","mary anning"],"clues":["Found a huge ichthyosaur skeleton on the Dorset coast in 1811.","Her finds helped establish that extinction was real.","Lyme Regis is on the Jurassic Coast.","Sold fossils to tourists to support her family.","Born in Lyme Regis in 1799."]},
+{"id":"r02","name":"William Smith","al":["smith","william smith","strata smith"],"clues":["Realised rock layers could be identified by their fossils.","Published a geological map of England and Wales in 1815.","Worked as a canal surveyor, cutting through rock layers.","Nicknamed Strata Smith.","Born in Oxfordshire in 1769."]},
+{"id":"r03","name":"James Hutton","al":["hutton","james hutton"],"clues":["Trained as a doctor before turning to farming and chemistry.","His 1788 book Theory of the Earth argued for deep time.","His unconformity at Siccar Point is a famous example.","Often called the Father of Modern Geology.","Born in Edinburgh in 1726."]},
+{"id":"r04","name":"Alfred Wegener","al":["wegener","alfred wegener"],"clues":["Wrote The Origin of Continents and Oceans in 1915.","Proposed in 1912 that the continents had once been joined.","His idea of continental drift was rejected for decades.","Died on an expedition across the Greenland ice sheet in 1930.","Trained in astronomy and meteorology in Berlin."]},
+{"id":"r05","name":"Inge Lehmann","al":["lehmann","inge lehmann"],"clues":["Her 1936 paper overturned an old model of Earth’s core.","Her name is on a boundary inside the Earth.","Worked out from seismic waves that Earth has a solid inner core.","Lived to be over a hundred.","Danish seismologist, born in Copenhagen in 1888."]},
+{"id":"r06","name":"Marie Tharp","al":["tharp","marie tharp"],"clues":["Her 1950s maps showed a rift valley running down the Atlantic.","Worked with Bruce Heezen at Columbia University.","Her work helped support plate tectonics.","Mapped the ocean floor using soundings collected at sea.","Born in Michigan in 1920."]},
+{"id":"r07","name":"Nicolas Steno","al":["steno","nicolas steno","niels stensen"],"clues":["Beatified by the Catholic Church in 1988.","Later became a bishop.","Formulated the laws of superposition and original horizontality.","Studied shark teeth, which he called tongue stones.","Born in Copenhagen in 1638."]},
+{"id":"r08","name":"Charles Lyell","al":["lyell","charles lyell"],"clues":["Coined the terms Eocene, Miocene and Pliocene.","His Principles of Geology argued for slow, gradual change.","Trained as a lawyer before turning to geology.","Hugely influenced Charles Darwin.","Born in Angus, Scotland, in 1797."]},
+{"id":"r09","name":"Diamond","al":["diamond","the diamond"],"clues":["Forms roughly 150 km or more below the surface.","Carried up to the surface by kimberlite eruptions.","Scores 10 on Mohs’ scale.","Its name comes from the Greek for unconquerable.","Made of pure carbon."]},
+{"id":"r10","name":"Obsidian","al":["obsidian","volcanic glass"],"clues":["Forms when lava cools so fast that crystals cannot grow.","Sharp flakes of it were used as blades by early toolmakers.","Found in volcanic regions around the world.","Usually black and glassy.","Is a volcanic rock."]},
+{"id":"r11","name":"Gypsum","al":["gypsum"],"clues":["Forms when shallow seas evaporate.","Its clear variety is called selenite.","Heated, it becomes plaster of Paris.","Can be scratched with a fingernail.","Scores 2 on Mohs’ scale."]},
+{"id":"r12","name":"Halite","al":["halite","rock salt"],"clues":["Thick beds formed in the Mediterranean during the Messinian salinity crisis.","Dissolves easily in water.","Its crystals are cubes.","Is the mineral behind table salt.","Tastes salty."]}
+]
+}</script>
+<script>
+// ---------- Maps ----------
+// Hand-drawn outlines from memory: approximate by design. Each map has its own frame and distance scale.
+const EU_MAIN=[[-1.8,43.4],[-3.8,43.45],[-5.8,43.6],[-7.7,43.75],[-8.9,43.3],[-9.3,42.9],[-8.9,42.1],[-8.8,41],[-9.5,38.8],[-8.8,38.5],[-8.8,37],[-7.4,37.2],[-6.3,36.6],[-5.6,36],[-4.4,36.7],[-2.1,36.7],[-0.8,37.6],[-0.3,38.4],[0.2,38.8],[-0.3,39.5],[0.9,41],[3.2,41.9],[3.1,42.5],[3,43.3],[4.5,43.45],[5.4,43.2],[6.6,43.1],[7.5,43.78],[7.8,43.8],[8.05,43.87],[8.25,44.05],[8.45,44.28],[8.9,44.4],[9.8,44.1],[10.2,43.9],[10.5,42.9],[11.2,42.4],[12.3,41.7],[13.6,41.2],[14.3,40.8],[15.6,40],[15.7,38.9],[15.6,38],[16.1,38],[16.6,38.4],[17.1,39],[16.5,39.7],[17.2,40.4],[18.5,40.1],[18,40.6],[16,41.4],[15.9,41.9],[14.2,42.4],[13.5,43.6],[12.3,44.5],[12.4,45.4],[13.6,45.7],[13.7,45.1],[14.3,45.2],[15.2,44.2],[16.4,43.5],[18.5,42.5],[19.4,41.8],[19.4,40.3],[20,39.6],[21.1,38.3],[21.6,37],[22.4,36.5],[23,37.4],[23.2,38],[24,38.2],[22.9,39.4],[22.9,40.6],[23.7,40.1],[24,40.7],[25.4,40.9],[26,40.7],[26.4,40.2],[27.5,41],[29.1,41.2],[28,41.6],[27.9,42],[27.7,42.7],[28,43.4],[28.6,44.3],[29.6,45.2],[30.7,46.5],[31.5,46.6],[33.5,46.1],[40,47],[40,66],[33,69.5],[28,71],[24,71],[19,70],[15,68.5],[12.5,66],[10.5,64],[5.3,62.3],[5,60.5],[5.3,59],[6.5,58.1],[8,58.1],[10,59],[10.7,59.9],[11.2,59.2],[11.8,58.3],[12.6,56.6],[12.9,55.5],[14.2,55.4],[16,56.2],[16.6,57.5],[16.7,58.6],[18.2,59.4],[17.5,60.6],[17.3,61.7],[18.5,63],[20.5,63.8],[22.4,65.8],[25.4,65],[24.6,64],[21.5,62.5],[21.4,61],[22.5,60.2],[25,60.2],[28,60.5],[29.8,59.9],[28,59.5],[23.5,59.2],[23.5,58.2],[24.3,57.2],[23.2,57],[21.6,57.4],[21,56.5],[21.2,55.3],[19.9,54.6],[18.6,54.4],[16.5,54.5],[14.2,53.9],[12.3,54.2],[11,54],[10.9,54.5],[9.9,54.8],[10.6,56.5],[10.5,57.6],[8.6,57.1],[8.1,56.5],[8.1,55.5],[8.6,54.9],[8.9,54],[8,53.6],[7,53.4],[6,53.45],[4.8,52.9],[4.4,52.1],[3.6,51.5],[2.5,51.1],[1.6,50.9],[1.5,50.2],[0.2,49.7],[-1.2,49.4],[-1.9,49.7],[-1.6,48.7],[-3.2,48.8],[-4.7,48.4],[-4.3,47.8],[-2.5,47.3],[-2.1,46.8],[-1.2,46],[-1.2,44.7],[-1.5,43.6]];
+const EU_ANAT=[[26.2,40],[27,40.4],[29.1,41.1],[31,41.1],[33,42],[35.2,42],[37.5,41],[40,41],[40,34],[35.8,34],[35.9,36],[34.5,36.8],[32.5,36.1],[30.6,36.7],[28.2,36.7],[27.3,37.4],[26.4,38.3],[26.7,39.3]];
+const EU_AFR=[[-6.8,33],[-6.8,34],[-6,35.7],[-5.3,35.9],[-3,35.3],[-2,35.1],[0,35.9],[3,36.8],[6.5,37],[8.6,36.9],[10.2,37.2],[11,36.9],[10.5,36.2],[11.1,35.2],[10.6,34],[10,33]];
+const GB=[[-5.7,50.05],[-4.2,50.35],[-3.4,50.6],[-1.9,50.7],[-0.8,50.75],[0.3,50.75],[1.4,51.15],[1,51.8],[1.75,52.6],[0.4,52.9],[0.2,53.5],[-0.3,54.1],[-1.2,54.6],[-1.6,55.6],[-2.1,56],[-2.6,56.3],[-1.8,57.5],[-3.3,57.7],[-4,57.9],[-3,58.6],[-5,58.6],[-5.8,57.8],[-5.7,56.8],[-6.2,56.3],[-5.5,55.7],[-4.9,55],[-5.1,54.7],[-3.5,54.9],[-3.4,54.4],[-3,53.8],[-3.1,53.3],[-4.6,53.3],[-4.2,52.9],[-4.1,52.3],[-5.1,51.8],[-4.2,51.6],[-3.1,51.5],[-3,51.2],[-4.3,51.2],[-5.2,50.6]];
+const IRL=[[-6,52.2],[-6.3,53.3],[-6.1,54],[-5.5,54.5],[-6.2,55.2],[-7.5,55.3],[-8.4,55.1],[-8.6,54.3],[-10,54.2],[-9.9,53.5],[-9.3,52.6],[-10.3,52],[-9.6,51.6],[-8.2,51.8],[-7,52.1]];
+const MED_ISLES=[[[9.4,43],[9.6,42.2],[9.2,41.4],[8.6,41.8],[8.7,42.6]],[[8.4,41],[9.6,41],[9.7,40],[9.5,39.1],[8.6,38.9],[8.4,39.8]],[[12.4,38.1],[15.6,38.3],[15.1,36.7],[14.3,37],[12.4,37.6]],[[11,55.4],[12.6,55.7],[12.2,56.1],[11.3,55.9]],[[2.4,39.6],[3.5,39.8],[3.2,39.3],[2.5,39.4]]];
+
+const NAM=[[-168,66],[-162,70],[-156,71.3],[-141,69.6],[-128,70],[-115,68.5],[-95,68],[-85,69.5],[-81,67],[-86,64],[-93,60],[-94,58.8],[-92,57],[-82,55],[-79,52],[-79,55],[-77,60],[-72,61],[-65,60],[-62,57],[-56,52],[-60,48],[-66,45],[-70,43.5],[-70,41.7],[-74,40.5],[-75.5,38],[-76.3,35],[-78.5,33.8],[-81,31.5],[-80.5,28],[-80.2,25.3],[-81.8,26.5],[-82.8,28.5],[-84,30],[-88,30.4],[-90,29.2],[-94,29.6],[-97.3,27.7],[-97.7,24],[-97.3,21.5],[-96,19],[-94.5,18.2],[-91,18.6],[-90.4,21],[-87,21.5],[-87.5,18.5],[-88.3,16],[-84,15.8],[-83.3,14.9],[-83.6,11],[-82.2,9],[-79.5,9.6],[-77.4,8.6],[-77.9,7.2],[-79.5,7.5],[-80.5,8.3],[-83.5,8.4],[-85.7,10],[-87.5,13],[-91.5,14],[-94,16],[-96.5,15.7],[-101,17.4],[-105.3,20.5],[-105.5,23],[-108,25.5],[-111,28.5],[-112.8,31.5],[-114.7,31.7],[-114.2,29],[-110,23],[-112,24.8],[-114,28],[-115.5,30],[-117.2,32.7],[-118.5,34],[-120.6,34.6],[-122.5,37.7],[-124,40.5],[-124.5,43],[-124,46.2],[-124.7,48.4],[-123,49],[-127,50.5],[-130,54.5],[-133,57.5],[-137,59],[-141,60],[-147,60.8],[-152,59],[-157,57.2],[-162,55],[-158,58.5],[-162,60],[-165,62.5],[-164.5,63.5],[-161,64.5],[-166,65.3]];
+const SAM=[[-77.3,8.6],[-75.5,10.5],[-72,12],[-71.5,10.8],[-68,10.5],[-63,10.7],[-60.5,8.5],[-57.5,6],[-53,5.5],[-51,4],[-50,1.8],[-48.5,-1],[-44,-2.5],[-40,-2.8],[-37,-4.8],[-35.2,-5.5],[-34.8,-7.5],[-35.5,-9.5],[-38.5,-13],[-39,-17.5],[-40.5,-20.5],[-42,-22.9],[-44.5,-23.3],[-48,-25.5],[-48.6,-28],[-50.5,-30.5],[-52.5,-33],[-54,-34.8],[-57.5,-35.5],[-56.7,-36.5],[-57.6,-38.2],[-62,-39],[-62.3,-40.5],[-65,-41],[-64,-42.5],[-65.3,-45],[-67.5,-46.5],[-65.8,-48],[-69,-51],[-68.5,-52.5],[-70,-54],[-74.5,-52],[-75.5,-48],[-74,-44],[-73.5,-40],[-73.5,-37],[-71.5,-32],[-71.4,-27],[-70.3,-22],[-70.3,-18.3],[-71.4,-17.6],[-75.5,-14.5],[-77,-12],[-78.7,-9],[-81,-6],[-81.2,-4.3],[-80,-2.5],[-80.9,-1],[-80,1],[-78.9,1.8],[-77.6,4],[-77.4,6.5],[-77.9,7.2]];
+const CUBA=[[-84.9,21.9],[-82,23.1],[-77,22.3],[-74.2,20.2],[-77.5,19.9],[-80,21.6],[-82,21.5]];
+const HISP=[[-74.4,18.5],[-72.8,19.9],[-69.9,19.6],[-68.4,18.6],[-71.3,17.8],[-74.2,18.2]];
+const GREENLAND=[[-73,78],[-60,82],[-30,83],[-20,80],[-18,76],[-22,70],[-26,68],[-35,65.5],[-43,60],[-48,61],[-52,64.5],[-54,67],[-55,70.5],[-58,75],[-68,76.5]];
+const BAFFIN=[[-80,73.5],[-71,70.7],[-67.5,69.5],[-61.5,66.5],[-65,62.5],[-71.5,63.2],[-73.5,65.5],[-77,65.3],[-74,68],[-80.5,70]];
+const NEWF=[[-59.4,47.6],[-55.5,46.7],[-52.7,47.5],[-53.5,49.3],[-55.6,51.6],[-57.3,50.4]];
+const AFRICA=[[-17,21],[-16.5,24],[-13,27.8],[-9.8,30],[-9.2,32.5],[-6.8,34],[-5.9,35.8],[-2,35.1],[3,36.8],[10.2,37.2],[11,35],[10.2,33.8],[11.5,33.1],[15.3,32.2],[19.9,30.5],[20,32],[23,32.6],[29,30.9],[32.3,31.3],[32.5,30],[34,27],[35.5,24],[37.3,21],[38.5,18],[39.7,15.5],[42,13],[43.3,12.6],[44.7,10.5],[51.2,11.9],[51,10.4],[49.5,6.5],[47.5,4],[43,-0.5],[40.2,-3],[39,-6],[39.5,-10.2],[40.5,-15],[36.9,-17.8],[35.3,-22.2],[32.7,-26],[31,-29.5],[28,-32.9],[25.5,-34],[22,-34.2],[18.5,-34.2],[17.8,-32.5],[15.3,-27],[14.3,-22.5],[11.8,-17],[12.3,-13],[13.6,-10.5],[12.2,-6],[9,-1],[9.6,3.3],[8.5,4.6],[6,4.3],[4.5,6.3],[1,5.9],[-2,4.8],[-7.5,4.4],[-11,6.8],[-13.2,8.5],[-15,11],[-16.8,13],[-17.4,14.7],[-16,18],[-16,19.8]];
+const MADA=[[49.3,-12],[50.4,-15.5],[49.2,-20],[47.1,-25],[44,-24.8],[43.3,-21.8],[44.4,-16.5],[47.3,-14.5]];
+const EURASIA=[[-9,43.2],[-9.5,38.8],[-8.8,37],[-6,36.2],[-2,36.7],[0.2,38.8],[3.2,41.9],[3,43.3],[7.5,43.8],[10.2,43.9],[12.3,41.7],[15.6,40],[16.1,38],[18.5,40.1],[16,41.4],[12.4,45.4],[13.6,45.7],[16.4,43.5],[19.4,41.8],[21.6,37],[23,37.4],[24,40.7],[26.4,40.2],[26.5,38.5],[28,36.7],[30.6,36.7],[33,36.1],[36,36.6],[35.8,34.5],[35,33],[34.3,31.3],[34.9,29.5],[35,28],[37,25],[39,21.5],[42.7,16.5],[43.4,12.7],[45,12.8],[52,15.5],[55,17.5],[57.8,19.5],[59.8,22.5],[56.4,26.2],[54,24.2],[51.6,25.8],[50.2,26.6],[48,30],[50,30],[51.5,27.8],[56,27],[57.3,25.5],[61.6,25.2],[66.5,25.4],[68.5,23.5],[70.3,20.8],[72.8,19],[73.5,16],[74.8,12.8],[76.4,9.5],[77.5,8.1],[78.2,8.9],[79.9,10.3],[80.3,13.3],[80.1,15.5],[82.3,17],[86.5,20],[87,21.5],[89,21.8],[91.8,22.3],[92.3,20.7],[94.3,18.3],[94.2,16],[97.6,16.6],[98.5,13],[98.7,10],[98.3,8],[100.4,3.3],[103.4,1.3],[104.2,1.4],[103.4,4.8],[102.3,6.2],[100.4,7.4],[99.8,9.5],[100,12.6],[102,12.2],[103.5,10.5],[105,8.6],[106.7,10.4],[109.2,11.6],[108.8,15.4],[106.5,17.8],[105.7,19],[106.7,20.7],[108,21.6],[110.5,21],[113.5,22.2],[117,23.5],[119.5,25.6],[121.6,28.5],[122,31.2],[121,32.5],[119.2,34.5],[120.3,36.2],[122.5,37.1],[121,37.7],[118.8,37.4],[117.8,38.9],[121,40.8],[122.2,40.5],[121.2,39],[125.2,39.6],[126.6,37.5],[126.4,34.5],[129.3,35.3],[129.6,37],[127.5,39.8],[129.7,40.9],[130.7,42.3],[133,42.8],[135.5,43.8],[138.2,46.5],[140.5,48.5],[141.4,52.5],[137.5,54],[136.7,55.7],[140.5,57.5],[143.2,59.3],[148,59.4],[152.3,58.8],[155.5,59.4],[154.7,61.6],[160,61.8],[157.5,57.9],[156.6,51],[158.6,52.8],[162,56.2],[163.2,57.8],[162,59],[166,60],[170.2,60],[173.5,61.6],[178,62.5],[180,65],[180,68.9],[172,69.7],[160,69.6],[150,71.5],[140,72.5],[130,71],[128,72.8],[118,73.3],[113,73.7],[110,76.5],[104,77.7],[95,76],[87,75],[82,72],[80,73.5],[72,72.8],[72.5,68],[69,68.9],[66,69.5],[60.5,69.8],[55,68.4],[45,68],[44.3,66],[40,66],[41.4,67.7],[35,69.2],[28,71],[24,71],[19,70],[15,68.5],[12.5,66],[10.5,64],[5.3,62.3],[5,60.5],[5.3,59],[6.5,58.1],[8,58.1],[10.7,59.9],[11.8,58.3],[12.9,55.5],[14.2,55.4],[16,56.2],[16.7,58.6],[18.2,59.4],[17.3,61.7],[18.5,63],[22.4,65.8],[25.4,65],[21.5,62.5],[21.4,61],[22.5,60.2],[29.8,59.9],[23.5,59.2],[24.3,57.2],[21.6,57.4],[21.2,55.3],[18.6,54.4],[14.2,53.9],[10.9,54.5],[9.9,54.8],[10.6,56.5],[10.5,57.6],[8.1,56.5],[8.6,54.9],[8,53.6],[4.8,52.9],[3.6,51.5],[1.6,50.9],[0.2,49.7],[-1.9,49.7],[-4.7,48.4],[-2.1,46.8],[-1.2,44.7],[-1.8,43.4]];
+const BLACKSEA=[[27.9,42],[28,43.4],[28.6,44.3],[29.6,45.2],[30.7,46.5],[31.5,46.6],[33.5,46.1],[32.5,45.3],[33.6,44.5],[35.5,45.1],[36.5,45.3],[38,46.6],[39.2,47.1],[38,45.5],[37.5,44.7],[39.5,43.5],[41.6,41.6],[40,41],[37.5,41],[35,42],[33,42],[31,41.1],[29.1,41.2]];
+const CASPIAN=[[47.5,45.5],[49.5,46.4],[51.2,47],[53,46.8],[53.2,45.3],[51.3,44.4],[52.8,41.7],[53.9,40.7],[53.9,38.8],[54,37.4],[51.5,36.8],[50,37.4],[49,38.4],[49.5,40.3],[48.5,41.8],[47.3,43],[46.7,44.5]];
+const ASIA_ISLES=[[[130,31],[131.4,31.4],[132,33.8],[135,33.5],[136.9,34.3],[139.9,35],[140.9,36.9],[141,38.3],[142,39.6],[141.4,41.4],[140,40.5],[139.9,38.5],[137,37],[133,35.5],[130.9,34],[129.7,33.2]],[[140,41.5],[141.5,42.6],[143.3,42],[145.6,43.3],[144.3,44.1],[141.8,45.4],[141.4,43.4]],[[79.9,9.8],[81.9,7.5],[81.2,6.1],[80,6.2]],[[120.1,23],[121,25.3],[122,25],[120.8,22]],[[120,18.5],[122.3,18.5],[121.7,14],[124,12.5],[120.6,14]],[[122,7],[126.6,7],[126.2,9.5],[123.6,8.7]],[[109,1.5],[111,1.5],[113,3.2],[116,6.9],[119.2,5.1],[118,1],[116.6,-1.5],[116,-3.8],[114.5,-4],[110.2,-2.9],[109,0]],[[95.3,5.6],[98,4.2],[100.4,0.6],[104,-1],[106,-3.3],[105.8,-5.8],[104,-5],[101,-2.5],[98.6,1.7]],[[105.2,-6.8],[108.3,-6.2],[111,-6.4],[114.6,-7.7],[114.4,-8.7],[110,-8.2],[106.4,-7.4]],[[131,-1.3],[134,-0.8],[138,-1.5],[141,-2.6],[145.7,-4.9],[147.5,-6],[150.8,-10.5],[147,-10],[144,-7.8],[141,-9.1],[138,-8.2],[137.6,-5.5],[133.5,-4.2],[132,-2.8]],[[-24,65.5],[-22,66.4],[-16,66.5],[-13.5,65.2],[-15,64.3],[-18.7,63.4],[-22.7,63.8]]];
+const AUS=[[113.4,-22],[114.2,-26],[115,-29.5],[115.7,-33.6],[117.9,-35.1],[121.9,-33.8],[124,-33],[126.2,-32.3],[129,-31.6],[131.2,-31.5],[134.2,-32.7],[135.9,-34.9],[137.7,-33],[138.1,-34.6],[140,-37.5],[143.5,-38.8],[146.4,-39.1],[149.9,-37.5],[150.2,-35.6],[151.3,-33.8],[153.3,-29],[153,-25.2],[150.6,-22.5],[146.3,-19],[145.3,-15],[143.5,-12.8],[142.5,-10.7],[141.6,-12.9],[141.5,-17.5],[139.3,-17.4],[136.6,-15.8],[135.8,-15],[137,-12.3],[136,-12],[133,-11.3],[130.4,-12.2],[129.4,-14.9],[127.8,-14.3],[125.1,-14.6],[123,-16.3],[122.2,-18],[119.5,-20],[116.7,-20.6]];
+const OCEANIA_ISLES=[[[144.6,-40.7],[148.3,-40.9],[148,-43.2],[146,-43.6],[145.2,-42.2]],[[172.7,-34.4],[174.6,-36],[175.9,-37.4],[178.5,-37.7],[177,-39.3],[176.8,-40.2],[175.2,-41.6],[174.6,-41.2],[175,-39.8],[173.8,-39.2],[174.6,-38],[174.4,-36.6]],[[172.6,-40.5],[174.3,-41.4],[173.2,-43],[172.8,-43.9],[171.2,-44.5],[170.6,-45.9],[169.2,-46.6],[166.5,-46],[166.6,-45.2],[168.4,-44],[170.8,-42.7],[172.1,-41.5]]];
+
+// Countries are approximated by seed points: a pin on land belongs to the country of its nearest seed, and borders are drawn from the same rule.
+const EU_SEEDS={
+France:[[46.6,2.4],[48.2,-2.5],[48.8,2.3],[44,0.5],[43.7,3.5],[45.8,4.8],[44,6.2],[48.6,6.2],[49.8,3.5],[47.5,-0.8],[42.2,9.1],[47.3,5]],
+Belgium:[[50.85,4.35],[51,3.7],[50.4,5.5],[50.5,4.5]],
+Netherlands:[[52.1,5.1],[52.8,6.3],[51.6,5.4],[53.1,5.9],[51.9,4.5]],
+Luxembourg:[[49.7,6.1]],
+Germany:[[51.2,10.3],[52.5,13.4],[48.5,10.5],[53.5,10],[50.6,7.3],[51.5,7.5],[49.2,8.5],[48.3,12.5],[51,13.7],[54,12]],
+Switzerland:[[46.8,8.2],[47.3,8.5],[46.3,6.5],[46.6,9.6],[47.4,7.4]],
+Austria:[[47.3,13.5],[48.2,16],[47.2,11.3],[47.4,9.8]],
+Italy:[[45.5,9.2],[45.6,11.8],[44.5,11],[43.5,11.5],[42,12.8],[41,15],[40.5,16.4],[38.9,16.4],[37.5,14.2],[40.1,9],[46.4,11.4],[45.1,7.6],[42.3,13.8]],
+Slovenia:[[46.1,14.6],[46.5,15.6]],
+Croatia:[[45.6,16.2],[43.5,16.5],[45.2,14]],
+'Bosnia and Herzegovina':[[44.2,17.8]],Serbia:[[44,20.8],[45.3,19.8]],Montenegro:[[42.8,19.2]],Albania:[[41.2,20],[40.3,20]],'North Macedonia':[[41.6,21.7]],
+Greece:[[39.5,22],[38,23.5],[40.8,23.5],[41,25.5],[37.5,22.3]],
+Bulgaria:[[42.7,25.3],[43.2,27.2],[42.2,23.5]],
+Romania:[[46,25],[44.5,26.5],[47,23],[46.5,22],[44.4,28.2]],
+Moldova:[[47.1,28.6]],Ukraine:[[49,31],[50.4,30.5],[48.5,24.5],[46.6,32.5],[48.5,35]],
+Hungary:[[47.2,19.3],[47,17.5],[47.8,21]],Slovakia:[[48.7,19.5],[48.5,17.5],[48.8,21.5]],Czechia:[[49.8,15.5],[50,14.4],[49.2,17]],
+Poland:[[52.2,19.5],[50.2,19.5],[53.4,16.5],[54.3,18.6],[51.2,16.5],[53,23]],
+Denmark:[[56,9.3],[55.5,12],[57,9.9],[55.3,9.5]],
+Norway:[[60,9.5],[59,6.5],[60.5,5.8],[59.3,10.6],[61,9]],
+Sweden:[[59.5,15],[57.5,14],[56,13.8],[60.5,15.5],[59.3,18],[61,16],[58.4,12.5]],
+Finland:[[60.5,25],[61,23],[61,28]],
+Estonia:[[58.7,25.5],[59.3,24.7]],Latvia:[[56.9,24.5],[57,22]],Lithuania:[[55.3,23.8],[55.8,21.3]],Belarus:[[53.5,28],[52.5,25],[55,28]],Russia:[[55,35],[57,33],[59,31],[54.7,20.5]],
+'United Kingdom':[[52.5,-1.5],[51.5,-0.1],[51.3,0.5],[53.8,-1.5],[54.8,-2.5],[55.9,-3.2],[56.5,-4],[57.5,-4.5],[58.3,-4.5],[52.4,-3.7],[51.6,-3.2],[50.5,-4.5],[52.6,1],[54.6,-6.5],[53.5,-2.5]],
+Ireland:[[53.3,-7.8],[52.3,-8.6],[54.5,-8.3],[53.5,-9.3],[52.5,-6.5],[51.9,-9.5]],
+Spain:[[40.4,-3.7],[42.3,-5.5],[41.6,0.9],[41.4,2.2],[37.4,-5],[39.5,-0.5],[43,-1.5],[43.3,-3.5],[42.9,-8.2],[38.9,-6.5],[37.2,-2.5],[39.5,2.9]],
+Portugal:[[39.6,-8.2],[41.3,-8.3],[37.3,-8.2],[38.7,-9.1],[40.6,-7.5]],
+Turkey:[[41.2,28.5],[41.3,26.8],[39.5,32],[38.5,27.5],[37.5,30]],
+Morocco:[[34.5,-5],[35.3,-3.5]],Algeria:[[36.3,3],[35.5,0.2],[36.5,6.5]],Tunisia:[[35.8,9.8],[36.7,10.2]]
+};
+const AM_SEEDS={
+Canada:[[50,-97],[49.5,-123],[46.8,-71.2],[45.5,-75.5],[48,-66],[44.8,-63.6],[47.8,-53.5],[51,-114],[51.5,-106],[49.5,-85],[51,-70],[50.5,-80]],
+'United States':[[39,-98],[40.7,-74],[34,-118],[47.4,-121],[41.9,-87.6],[29.8,-95.4],[33.7,-84.4],[27.9,-81.7],[39.7,-105],[35,-106],[44,-110],[37.5,-120],[43,-75],[38.9,-77],[46,-94],[36,-86],[32,-90],[42.3,-71],[45.3,-69],[31.5,-100],[33.5,-112],[42.8,-83.5],[46.5,-100],[44.5,-120.5]],
+Mexico:[[23,-102],[19.4,-99.1],[29,-110],[17,-96.7],[20.7,-103.4],[28.6,-106],[25.7,-100.3],[20.2,-89.3],[31.3,-115.6],[26,-111.5],[18.5,-92]],
+Guatemala:[[15.3,-90.3]],Belize:[[17.2,-88.7]],Honduras:[[14.8,-86.8]],'El Salvador':[[13.7,-89]],Nicaragua:[[12.8,-85.2]],'Costa Rica':[[9.9,-84.1]],Panama:[[8.6,-80.5],[8.9,-78.5]],
+Cuba:[[22,-79.5],[21,-76]],Haiti:[[19,-72.5]],'Dominican Republic':[[18.8,-70.2]],
+Colombia:[[4.6,-74.1],[6.2,-75.6],[3.4,-76.5],[10.4,-75.5],[7.9,-72.5],[3,-71],[-0.5,-72],[1.6,-75.6]],
+Venezuela:[[8,-66],[10.5,-66.9],[8.6,-71.2],[6.5,-63],[4,-65.5],[9.5,-62.5]],
+Guyana:[[5,-58.9]],Suriname:[[4,-56]],'French Guiana (France)':[[4,-53]],
+Ecuador:[[-1.5,-78.5],[-0.2,-78.5],[-2.2,-79.9]],
+Peru:[[-12,-77],[-9,-75.5],[-15.5,-72],[-6,-79],[-4,-74],[-11,-71]],
+Bolivia:[[-16.5,-68.1],[-17.8,-63.2],[-20,-65],[-14,-65.5],[-11.5,-67]],
+Brazil:[[-15.8,-47.9],[-23.5,-46.6],[-3,-60],[-8,-35],[-12.9,-38.5],[-30,-51.2],[-20,-44],[-10,-48],[-5,-52],[-9,-67],[-1.5,-48.5],[-6,-42],[-18,-55],[-12,-60],[-25.4,-49.3],[0,-65],[-4,-40]],
+Paraguay:[[-23.4,-58.4],[-25.3,-57.6],[-21,-60.5]],
+Uruguay:[[-33,-56],[-34.9,-56.2]],
+Argentina:[[-34.6,-58.4],[-31.4,-64.2],[-38,-63],[-45,-68.5],[-51,-70],[-27,-65],[-24.8,-65.4],[-32.9,-68.8],[-41,-70],[-36,-60],[-29,-59]],
+Chile:[[-33.4,-70.6],[-23.6,-70.4],[-20.2,-70.1],[-27.4,-70.3],[-37,-72.5],[-41.5,-72.9],[-46,-73],[-53,-71],[-30,-71.2]]
+};
+
+// Borders that matter most, traced as lines. Each line yields pairs of seeds either side of it, so the drawn border follows the line.
+// a = country on the left of the direction of travel, b = on the right.
+const EU_LINES=[
+{a:'France',b:'Spain',p:[[-1.78,43.36],[-1.3,43.1],[-0.7,42.85],[0.1,42.7],[0.7,42.85],[1.45,42.6],[2.2,42.4],[3.17,42.43]]},
+{a:'Spain',b:'Portugal',p:[[-8.9,41.9],[-8.2,42.1],[-6.6,41.95],[-6.9,41],[-6.9,40.25],[-7.5,39.6],[-7,39],[-7.3,38.2],[-7.4,37.2]]},
+{a:'Belgium',b:'France',p:[[2.55,51.08],[2.65,50.82],[2.9,50.7],[3.12,50.79],[3.3,50.68],[3.3,50.52],[3.68,50.41],[4.1,50.32],[4.2,50],[4.85,50.15],[4.9,49.85],[5.4,49.6],[5.8,49.55]]},
+{a:'Luxembourg',b:'France',p:[[5.8,49.55],[6.37,49.47]]},
+{a:'Germany',b:'France',p:[[6.37,49.47],[7,49.15],[7.6,49.05],[8.2,48.97],[7.8,48.5],[7.55,47.6]]},
+{a:'Switzerland',b:'France',p:[[7.55,47.6],[6.9,47.45],[6.1,46.6],[6.1,46.15],[6.8,46.4],[7,45.92]]},
+{a:'Italy',b:'France',p:[[7,45.92],[6.86,45.83],[7.1,45.5],[6.85,45.1],[7,44.85],[6.95,44.4],[7.7,44.1],[7.53,43.78]]},
+{a:'Switzerland',b:'Italy',p:[[7,45.92],[7.9,45.95],[8.4,46.3],[8.9,45.85],[9.1,46.25],[9.5,46.35],[10.1,46.25],[10.45,46.55]]},
+{a:'Germany',b:'Switzerland',p:[[7.55,47.6],[8.6,47.6],[9.6,47.55]]},
+{a:'Austria',b:'Switzerland',p:[[9.6,47.55],[9.55,47.05],[10.45,46.85],[10.45,46.55]]},
+{a:'Austria',b:'Italy',p:[[10.45,46.85],[11.1,46.75],[12.1,47.05],[12.7,46.65],[13.7,46.5]]},
+{a:'Slovenia',b:'Italy',p:[[13.7,46.5],[13.45,46.2],[13.6,45.9],[13.75,45.6]]},
+{a:'Austria',b:'Slovenia',p:[[13.7,46.5],[14.6,46.4],[15.6,46.7],[16,46.75]]},
+{a:'Germany',b:'Austria',p:[[9.6,47.55],[10.4,47.5],[11.3,47.4],[12.2,47.6],[13,47.5],[12.9,48.2],[13.8,48.6]]},
+{a:'Germany',b:'Czechia',p:[[13.8,48.6],[12.6,49.4],[12.1,50.3],[13,50.5],[14.3,50.9],[14.8,50.85]]},
+{a:'Germany',b:'Poland',p:[[14.8,50.85],[15,51.5],[14.7,52.1],[14.6,52.6],[14.2,53.3]]},
+{a:'Netherlands',b:'Germany',p:[[6,50.75],[6.1,51.2],[6,51.85],[6.8,51.95],[7,52.3],[7.2,53.2]]},
+{a:'Germany',b:'Belgium',p:[[6,50.75],[6.35,50.3],[6.1,50.15]]},
+{a:'Germany',b:'Luxembourg',p:[[6.1,50.15],[6.5,49.8],[6.37,49.47]]},
+{a:'Belgium',b:'Luxembourg',p:[[5.8,49.55],[5.9,50],[6.1,50.15]]},
+{a:'Netherlands',b:'Belgium',p:[[3.4,51.35],[4.3,51.35],[4.8,51.45],[5.5,51.25],[5.8,51],[5.7,50.75],[6,50.75]]},
+{a:'Denmark',b:'Germany',p:[[8.6,54.9],[9.4,54.85],[9.9,54.8]]},
+{a:'Ireland',b:'United Kingdom',p:[[-6.25,54.1],[-6.6,54.05],[-7.3,54.15],[-7.6,54.6],[-7.9,54.7],[-7.25,55.05]]}
+];
+const AM_LINES=[
+{a:'Canada',b:'United States',p:[[-123,49],[-110,49],[-95,49],[-89,48],[-84.5,46.5],[-82.5,45],[-82.5,42.8],[-79,43.2],[-76,44.2],[-74.7,45],[-71.5,45],[-70.5,45.8],[-69.2,47.4],[-67.8,47],[-67.8,45.7],[-67,44.9]]},
+{a:'United States',b:'Mexico',p:[[-117.1,32.5],[-114.7,32.7],[-111,31.33],[-108.2,31.33],[-106.5,31.8],[-104.5,29.6],[-103,29],[-101.5,29.8],[-99.5,27.5],[-97.15,25.95]]},
+{a:'Venezuela',b:'Colombia',p:[[-71.9,11.6],[-72.5,10.9],[-73,9.2],[-72.4,8],[-72.4,7.4],[-70.1,7],[-67.5,6.2],[-67.8,4],[-67.3,2]]},
+{a:'Colombia',b:'Ecuador',p:[[-78.85,1.45],[-77.4,0.8],[-75.3,-0.1]]},
+{a:'Colombia',b:'Peru',p:[[-75.3,-0.1],[-73.6,-1.3],[-70,-4.2]]},
+{a:'Ecuador',b:'Peru',p:[[-80.3,-3.4],[-79.4,-4.6],[-78.4,-3.5],[-77,-2.6],[-75.3,-0.1]]},
+{a:'Panama',b:'Colombia',p:[[-77.9,7.2],[-77.2,8.6]]}
+];
+const WORLD_SEEDS={
+Russia:[[55.7,37.6],[60,60],[62,90],[65,120],[60,140],[68,160],[52,105],[55,83],[58,50],[50,130],[67,75],[70,100]],
+Kazakhstan:[[48,67],[43.2,76.9],[50,80],[47,53]],Mongolia:[[47,104],[46,95]],
+China:[[39.9,116.4],[31.2,121.5],[23,113],[30,104],[35,103],[40,90],[32,88],[45,125],[25,100],[36,112],[42,85]],
+India:[[28.6,77.2],[19,73],[13,80],[22.5,88],[23,78],[12,77],[26,73],[26,92]],
+Pakistan:[[30,70],[24.9,67],[33.7,73]],Afghanistan:[[34.5,69],[33,64]],
+Iran:[[35.7,51.4],[32,54],[29.6,52.5],[37,57],[38,46]],Iraq:[[33.3,44.4],[36,43],[31,47]],
+'Saudi Arabia':[[24.7,46.7],[21.5,39.2],[27,44],[22,50],[18,45]],Yemen:[[15.3,44.2],[16,49]],Oman:[[23.6,58.4],[20,56.5]],'United Arab Emirates':[[24.4,54.4]],Qatar:[[25.3,51.2]],
+Syria:[[35,38],[33.5,36.3]],Jordan:[[31.5,36.5]],Israel:[[31.8,35]],
+Turkey:[[39,40],[38,36]],Georgia:[[42,43.5]],Armenia:[[40.2,44.5]],Azerbaijan:[[40.4,48]],
+Turkmenistan:[[38,58.4],[40,55]],Uzbekistan:[[41.3,69.2],[41,63]],Kyrgyzstan:[[41.5,74.5]],Tajikistan:[[38.6,70.5]],
+Nepal:[[28,84]],Bangladesh:[[23.8,90.4]],Myanmar:[[20,96],[17,96],[25,97]],Thailand:[[15,101],[13.7,100.5],[8,99]],Laos:[[19,103]],Cambodia:[[12.5,105]],Vietnam:[[21,105.8],[16,108],[10.8,106.7]],
+Malaysia:[[3.1,101.7],[5,117]],Indonesia:[[-6.2,106.8],[0,102],[-2,114],[-4,138],[-7.5,112]],Philippines:[[14.6,121],[8,125]],Taiwan:[[23.7,121]],
+'South Korea':[[37.5,127],[35.5,128.5]],'North Korea':[[39,126],[41,128]],Japan:[[35.7,139.7],[34.7,135.5],[43,142],[33,131],[38.3,140.9]],'Sri Lanka':[[7.5,80.7]],'Papua New Guinea':[[-6,145]],
+Australia:[[-33.9,151.2],[-37.8,145],[-27.5,153],[-31.9,115.9],[-34.9,138.6],[-12.5,131],[-23.7,133.9],[-20,120],[-17,145],[-42,147]],'New Zealand':[[-41.3,174.8],[-36.8,174.8],[-43.5,172.6],[-45.9,170.5]],
+Egypt:[[30,31.2],[26,31],[25,28]],Libya:[[32.9,13.2],[27,17],[31,20]],'Western Sahara':[[24,-13]],Mauritania:[[20,-11],[18,-15.9]],Mali:[[17,-2],[12.6,-8]],Niger:[[17,9],[13.5,2.1]],Chad:[[15,19],[12,15]],
+Sudan:[[15.6,32.5],[19,30],[12,25]],'South Sudan':[[7,30]],Ethiopia:[[9,38.7],[7,40],[12,39]],Eritrea:[[15.3,38.9]],Somalia:[[2,45.3],[8,47],[10.5,49]],Kenya:[[-1.3,36.8],[1,38],[-3,39.5]],Uganda:[[0.3,32.6]],
+Rwanda:[[-1.95,30.06],[-2,29.9]],Burundi:[[-3.4,29.9]],Tanzania:[[-6.8,39.3],[-6,35],[-3,33]],'DR Congo':[[-4.3,15.3],[0,22],[-3,26],[-10,26],[2,26]],Congo:[[-0.5,15],[-3,13]],Gabon:[[-0.5,11.5]],Cameroon:[[6,12],[4,10],[9,13.5]],
+'Central African Republic':[[6.5,20]],Nigeria:[[9,7.5],[6.5,3.4],[12,8.5],[7,5.5]],Benin:[[9.5,2.3]],Togo:[[8,1.1]],Ghana:[[7,-1.2],[5.6,-0.2]],"Côte d’Ivoire":[[7.5,-5.5]],'Burkina Faso':[[12.4,-1.5]],Liberia:[[6.4,-9.5]],'Sierra Leone':[[8.5,-11.8]],Guinea:[[10.5,-11]],Senegal:[[14.7,-17.2],[14,-15]],
+Angola:[[-12,17.5],[-8.8,13.2],[-15,15]],Zambia:[[-15.4,28.3],[-13,26]],Malawi:[[-13.5,34]],Mozambique:[[-18,35],[-25.9,32.6],[-14,39]],Zimbabwe:[[-18,30.5]],Botswana:[[-22,24]],Namibia:[[-22.5,17],[-19,15],[-26,18]],'South Africa':[[-26.2,28],[-33.9,18.4],[-29.8,31],[-30,24],[-33,26]],Madagascar:[[-19,47],[-15,49],[-23,45]],
+Algeria:[[28,3],[24,6]],Morocco:[[31.6,-8],[30,-9]],
+Greenland:[[70,-40],[65,-45],[75,-55]],Iceland:[[64.9,-19]],
+'United States':[[64,-150],[60,-155],[68,-155]],Canada:[[62,-100],[65,-120],[60,-135],[68,-75],[70,-72],[54,-62]]
+};
+function addLineSeeds(seeds,lines){
+const out={};for(const [k,v] of Object.entries(seeds))out[k]=v.slice();
+const add=(c,ll)=>(out[c]=out[c]||[]).push(ll);
+for(const {a,b,p} of lines)for(let i=0;i<p.length-1;i++){
+const [lo1,la1]=p[i],[lo2,la2]=p[i+1],k=Math.cos((la1+la2)/2*Math.PI/180);
+const dx=(lo2-lo1)*k,dy=la2-la1,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len,steps=Math.max(1,Math.ceil(len/.3)),d=.18;
+for(let s=0;s<=steps;s++){const t=s/steps,lo=lo1+(lo2-lo1)*t,la=la1+(la2-la1)*t;add(a,[la+ny*d,lo+nx*d/k]);add(b,[la-ny*d,lo-nx*d/k])}}
+return out;
+}
+const mergeSeeds=(...ss)=>{const o={};for(const s of ss)for(const [k,v] of Object.entries(s))(o[k]=o[k]||[]).push(...v);return o};
+const EU_ALL=addLineSeeds(EU_SEEDS,EU_LINES),AM_ALL=addLineSeeds(AM_SEEDS,AM_LINES);
+const EU_POLYS=[EU_MAIN,EU_ANAT,EU_AFR,GB,IRL,...MED_ISLES];
+const WEST_REFS=[['Paris',48.86,2.35],['Lyon',45.76,4.84],['Marseille',43.3,5.37],['Bordeaux',44.84,-0.58],['Brussels',50.85,4.35],['Amsterdam',52.37,4.9],['Munich',48.14,11.58],['Milan',45.46,9.19],['Turin',45.07,7.69],['Venice',45.44,12.33],['Zürich',47.37,8.54],['Barcelona',41.39,2.17],['Florence',43.77,11.25]];
+const WORLD_REFS=[['London',51.5,-0.13],['New York',40.7,-74],['Los Angeles',34.05,-118.2],['Bogotá',4.6,-74.1],['Rio',-22.9,-43.2],['Buenos Aires',-34.6,-58.4],['Cairo',30,31.2],['Lagos',6.5,3.4],['Nairobi',-1.3,36.8],['Johannesburg',-26.2,28],['Moscow',55.7,37.6],['Delhi',28.6,77.2],['Beijing',39.9,116.4],['Tokyo',35.7,139.7],['Sydney',-33.9,151.2],['Perth',-31.9,115.9]];
+
+// D is the distance (km) at which a pin's score has dropped to about a third.
+const MAPDEF={
+europe:{lon0:-11,lat1:61,sx:600/41,sy:600/41/0.64,H:595,polys:EU_POLYS,lakes:[],seeds:EU_ALL,D:220,compass:[46,50],refs:[]},
+west:{lon0:-6,lat1:54,sx:600/23,sy:600/23/0.66,H:514,polys:EU_POLYS,lakes:[],seeds:EU_ALL,D:110,compass:[560,470],refs:WEST_REFS},
+americas:{lon0:-125,lat1:52,sx:600/93,sy:600/93*1.05,H:732,polys:[NAM,SAM,CUBA,HISP,GREENLAND,BAFFIN,NEWF],lakes:[],seeds:AM_ALL,D:500,compass:[550,90],refs:[]},
+world:{lon0:-170,lat1:75,sx:600/350,sy:600/350*1.45,H:311,polys:[NAM,SAM,EURASIA,AFRICA,MADA,GB,IRL,AUS,CUBA,HISP,GREENLAND,BAFFIN,NEWF,...ASIA_ISLES,...OCEANIA_ISLES,...MED_ISLES],lakes:[BLACKSEA,CASPIAN],seeds:mergeSeeds(EU_ALL,AM_ALL,WORLD_SEEDS),D:700,compass:[36,250],refs:WORLD_REFS}
+};
+const MAPNAME={europe:'Europe',west:'Western Europe',americas:'The Americas',world:'The world'};
+const proj=(def,lat,lon)=>[(lon-def.lon0)*def.sx,(def.lat1-lat)*def.sy];
+const unproj=(def,x,y)=>[def.lat1-y/def.sy,x/def.sx+def.lon0];
+const polyPath=(def,list)=>list.map(poly=>'M'+poly.map(([lo,la])=>proj(def,la,lo).map(v=>v.toFixed(1)).join(' ')).join('L')+'Z').join('');
+for(const def of Object.values(MAPDEF)){
+def.land=polyPath(def,def.polys);def.water=polyPath(def,def.lakes);
+def.bbox=[...def.polys,...def.lakes].map(p=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const [lo,la] of p){a=Math.min(a,lo);b=Math.max(b,lo);c=Math.min(c,la);d=Math.max(d,la)}return [a,b,c,d]});
+if(def.seeds){def.pts=[];for(const [name,arr] of Object.entries(def.seeds))for(const [la,lo] of arr){const [x,y]=proj(def,la,lo);def.pts.push([x,y,name])}}
+}
+function inPoly(lon,lat,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>lat)!==(yj>lat)&&lon<(xj-xi)*(lat-yi)/(yj-yi)+xi)c=!c}return c}
+function onLand(def,lat,lon){
+const all=[...def.polys,...def.lakes],n=def.polys.length;let land=false;
+for(let i=0;i<all.length;i++){const [a,b,c,d]=def.bbox[i];if(lon<a||lon>b||lat<c||lat>d)continue;if(inPoly(lon,lat,all[i])){if(i>=n)return false;land=true}}
+return land;
+}
+// Nearest seed, searched ring by ring through a coarse bucket grid so the border pass stays fast.
+function nearestCountry(def,x,y){
+const B=def.B,cx=Math.floor(x/B),cy=Math.floor(y/B);let best=null,bd=1e18;
+const look=(i,j)=>{const L=def.bk.get(i*4096+j);if(L)for(const [px,py,n] of L){const d=(px-x)**2+(py-y)**2;if(d<bd){bd=d;best=n}}};
+for(let r=0;r<30;r++){
+if(r===0)look(cx,cy);else{for(let i=cx-r;i<=cx+r;i++){look(i,cy-r);look(i,cy+r)}for(let j=cy-r+1;j<cy+r;j++){look(cx-r,j);look(cx+r,j)}}
+if(best&&bd<(r*B)**2)break}
+return best;
+}
+for(const def of Object.values(MAPDEF)){def.B=24;def.bk=new Map();for(const p of def.pts){const k=Math.floor(p[0]/24)*4096+Math.floor(p[1]/24);if(!def.bk.has(k))def.bk.set(k,[]);def.bk.get(k).push(p)}}
+function countryAt(def,[lat,lon]){if(!onLand(def,lat,lon))return null;const [x,y]=proj(def,lat,lon);return nearestCountry(def,x,y)}
+// Border lines: sample the map on a fine grid and draw an edge wherever neighbouring land cells fall in different countries.
+function grid(def){
+if(def._g)return def._g;
+const st=2,nx=Math.ceil(600/st),ny=Math.ceil(def.H/st),mask=new Uint8Array(nx*ny),lab=new Array(nx*ny).fill(null);
+// Rasterise the land outlines row by row, then cut out the lakes.
+const fill=(polys,val)=>{for(let j=0;j<ny;j++){const lat=def.lat1-(j+.5)*st/def.sy;
+for(const poly of polys){const xs=[];for(let a=0,b=poly.length-1;a<poly.length;b=a++){const [x1,y1]=poly[a],[x2,y2]=poly[b];if((y1>lat)!==(y2>lat))xs.push(((x1+(lat-y1)*(x2-x1)/(y2-y1))-def.lon0)*def.sx)}
+xs.sort((p,q)=>p-q);for(let k=0;k+1<xs.length;k+=2){const i0=Math.max(0,Math.ceil(xs[k]/st-.5)),i1=Math.min(nx-1,Math.floor(xs[k+1]/st-.5));for(let i=i0;i<=i1;i++)mask[j*nx+i]=val}}}};
+fill(def.polys,1);fill(def.lakes,0);
+for(let c=0;c<nx*ny;c++)if(mask[c])lab[c]=nearestCountry(def,(c%nx+.5)*st,(Math.floor(c/nx)+.5)*st);
+const isLand=c=>mask[c]===1;
+return def._g={st,nx,ny,lab,isLand};
+}
+function borders(def){
+if(def._b!=null)return def._b;
+const {st,nx,ny,lab,isLand}=grid(def);let d='';
+for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const c=j*nx+i,a=lab[c];
+if(i+1<nx&&lab[c+1]!==a&&isLand(c)&&isLand(c+1))d+=`M${(i+1)*st} ${j*st}v${st}`;
+if(j+1<ny&&lab[c+nx]!==a&&isLand(c)&&isLand(c+nx))d+=`M${i*st} ${(j+1)*st}h${st}`}
+return def._b=d;
+}
+// A country's area on the map, as horizontal runs of grid cells, plus its bounding box.
+function regionOf(def,name){
+const {st,nx,ny,lab,isLand}=grid(def);let d='',x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+for(let j=0;j<ny;j++){let run=-1;
+for(let i=0;i<=nx;i++){const c=j*nx+i,inside=i<nx&&lab[c]===name&&isLand(c);
+if(inside&&run<0)run=i;
+if(!inside&&run>=0){d+=`M${run*st} ${j*st}h${(i-run)*st}v${st}h${-(i-run)*st}Z`;x0=Math.min(x0,run*st);x1=Math.max(x1,i*st);y0=Math.min(y0,j*st);y1=Math.max(y1,(j+1)*st);run=-1}}}
+return d?{d,box:[x0,y0,x1-x0,y1-y0]}:null;
+}
+// Simplified flags, stretched to fill a country's bounding box.
+const FLAGS={France:['v','#0055a4','#fff','#ef4135'],Italy:['v','#009246','#fff','#ce2b37'],Belgium:['v','#111','#fdda24','#ef3340'],Ireland:['v','#169b62','#fff','#ff883e'],Mexico:['v','#006847','#fff','#ce1126'],Romania:['v','#002b7f','#fcd116','#ce1126'],Moldova:['v','#0046ae','#ffd200','#cc092f'],Peru:['v','#d91023','#fff','#d91023'],
+Germany:['h','#111','#dd0000','#ffce00'],Netherlands:['h','#ae1c28','#fff','#21468b'],Luxembourg:['h','#ed2939','#fff','#00a1de'],Austria:['h','#ed2939','#fff','#ed2939'],Hungary:['h','#ce2939','#fff','#477050'],Bulgaria:['h','#fff','#00966e','#d62612'],Slovenia:['h','#fff','#005da4','#ed1c24'],Russia:['h','#fff','#0039a6','#d52b1e'],Croatia:['h','#ff0000','#fff','#171796'],Serbia:['h','#c6363c','#0c4076','#fff'],Slovakia:['h','#fff','#0b4ea2','#ee1c25'],Lithuania:['h','#fdb913','#006a44','#c1272d'],Estonia:['h','#0072ce','#111','#fff'],Poland:['h','#fff','#dc143c'],Czechia:['h','#fff','#11457e','#d7141a'],Ukraine:['h','#0057b7','#ffd700'],Venezuela:['h','#ffcc00','#00247d','#cf142b'],Bolivia:['h','#d52b1e','#f9e300','#007934'],Paraguay:['h','#d52b1e','#fff','#0038a8'],Argentina:['h','#74acdf','#fff','#74acdf'],Chile:['h','#fff','#d52b1e'],Albania:['h','#e41e20'],Turkey:['h','#e30a17'],Morocco:['h','#c1272d'],Tunisia:['h','#e70013'],Montenegro:['h','#c40308'],'North Macedonia':['h','#d20000'],'Bosnia and Herzegovina':['h','#002395'],Latvia:['h','#9e3039','#9e3039','#fff','#9e3039','#9e3039'],Belarus:['h','#c8313e','#c8313e','#4aa657'],
+Spain:['h','#aa151b','#f1bf00','#f1bf00','#aa151b'],Colombia:['h','#fcd116','#fcd116','#003893','#ce1126'],Ecuador:['h','#ffdd00','#ffdd00','#034ea2','#ed1c24'],Portugal:['v','#046a38','#046a38','#da291c','#da291c','#da291c'],Algeria:['v','#006633','#fff'],Greece:['h','#0d5eaf','#fff','#0d5eaf','#fff','#0d5eaf','#fff','#0d5eaf','#fff','#0d5eaf'],Uruguay:['h','#fff','#0038a8','#fff','#0038a8','#fff','#0038a8','#fff','#0038a8','#fff'],
+Denmark:['x','#c8102e','#fff'],Sweden:['x','#006aa7','#fecc00'],Finland:['x','#fff','#002f6c'],Norway:['x2','#ba0c2f','#fff','#00205b'],Switzerland:['ch'],'United Kingdom':['uk'],'United States':['us'],Canada:['ca'],Brazil:['br'],Japan:['jp'],China:['h','#de2910'],Australia:['h','#012169'],'New Zealand':['h','#012169'],Rwanda:['h','#00a1de','#00a1de','#fad201','#20603d'],Qatar:['v','#fff','#8a1538','#8a1538','#8a1538'],Kenya:['h','#111','#bb0000','#006600'],'South Africa':['h','#e03c31','#007749','#001489'],India:['h','#ff9933','#fff','#138808'],Kazakhstan:['h','#00afca']};
+function flagSVG(name,[x,y,w,h]){
+const f=FLAGS[name];
+if(!f)return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${RED}" opacity=".35"/>`;
+const r=(X,Y,W,H,c)=>`<rect x="${X.toFixed(1)}" y="${Y.toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" fill="${c}"/>`;
+const [t,...c]=f;
+if(t==='v')return c.map((col,i)=>r(x+w*i/c.length,y,w/c.length+.5,h,col)).join('');
+if(t==='h')return c.map((col,i)=>r(x,y+h*i/c.length,w,h/c.length+.5,col)).join('');
+if(t==='x'||t==='x2'){const vx=x+w*.33,bw=Math.min(w,h)*.16;let s=r(x,y,w,h,c[0])+r(vx-bw/2,y,bw,h,c[1])+r(x,y+h/2-bw/2,w,bw,c[1]);if(t==='x2')s+=r(vx-bw/4,y,bw/2,h,c[2])+r(x,y+h/2-bw/4,w,bw/2,c[2]);return s}
+if(t==='ch'){const s=Math.min(w,h)*.5;return r(x,y,w,h,'#d52b1e')+r(x+w/2-s*.1,y+h/2-s/2,s*.2,s,'#fff')+r(x+w/2-s/2,y+h/2-s*.1,s,s*.2,'#fff')}
+if(t==='uk')return r(x,y,w,h,'#012169')+`<path d="M${x} ${y}L${x+w} ${y+h}M${x+w} ${y}L${x} ${y+h}" stroke="#fff" stroke-width="${Math.min(w,h)*.12}"/><path d="M${x} ${y}L${x+w} ${y+h}M${x+w} ${y}L${x} ${y+h}" stroke="#c8102e" stroke-width="${Math.min(w,h)*.05}"/>`+r(x,y+h*.4,w,h*.2,'#fff')+r(x+w/2-h*.1,y,h*.2,h,'#fff')+r(x,y+h*.44,w,h*.12,'#c8102e')+r(x+w/2-h*.06,y,h*.12,h,'#c8102e');
+if(t==='us'){let s='';for(let i=0;i<13;i++)s+=r(x,y+h*i/13,w,h/13+.5,i%2?'#fff':'#b22234');return s+r(x,y,w*.4,h*7/13,'#3c3b6e')}
+if(t==='ca')return r(x,y,w,h,'#fff')+r(x,y,w/4,h,'#d80621')+r(x+w*.75,y,w/4,h,'#d80621')+`<path d="M${x+w/2} ${y+h*.25}L${x+w*.6} ${y+h*.5}L${x+w/2} ${y+h*.72}L${x+w*.4} ${y+h*.5}Z" fill="#d80621"/>`;
+if(t==='jp')return r(x,y,w,h,'#fff')+`<circle cx="${x+w/2}" cy="${y+h/2}" r="${Math.min(w,h)*.3}" fill="#bc002d"/>`;
+if(t==='br')return r(x,y,w,h,'#009c3b')+`<path d="M${x+w*.08} ${y+h/2}L${x+w/2} ${y+h*.1}L${x+w*.92} ${y+h/2}L${x+w/2} ${y+h*.9}Z" fill="#ffdf00"/><circle cx="${x+w/2}" cy="${y+h/2}" r="${Math.min(w,h)*.2}" fill="#002776"/>`;
+return '';
+}
+
+
+
+// ---------- Map drawing ----------
+const PIN='M0 0C-4 -6 -10 -12 -10 -19A10 10 0 1 1 10 -19C10 -12 4 -6 0 0Z';
+function mapSVG(def){
+const [cx,cy]=def.compass;
+const refs=def.refs.map(([n,la,lo])=>{const [x,y]=proj(def,la,lo);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="${INK}"/><text x="${(x+5).toFixed(1)}" y="${(y+3.5).toFixed(1)}" class="ref">${n}</text>`}).join('');
+return `<svg viewBox="0 0 600 ${def.H}" role="img" aria-label="Hand-drawn map of ${MAPNAME[Object.keys(MAPDEF).find(k=>MAPDEF[k]===def)]}">
+<defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#4a2d7a" stroke-width="1.2"/></pattern><clipPath id="mclip"><path id="mclipd" d=""/></clipPath></defs>
+<rect width="600" height="${def.H}" fill="#2a1447"/><rect width="600" height="${def.H}" fill="url(#hatch)"/>
+<path d="${def.land}" fill="${CREAM}"/>
+<g id="mflag" clip-path="url(#mclip)"></g>
+<path d="${def.land}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>
+${def.water?`<path d="${def.water}" fill="#2a1447" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>`:''}
+<path d="${borders(def)}" fill="none" stroke="${INK}" stroke-width=".9" stroke-opacity=".4"/>
+<g>${refs}</g>
+<g transform="translate(${cx} ${cy})" stroke="${INK}" stroke-linejoin="round">
+<circle r="20" fill="${CREAM}" stroke-width="1.5"/>
+<path d="M-15 0L0 -3L15 0L0 3Z" fill="${CREAM}" stroke-width="1.1"/>
+<path d="M0 -16L4 0L0 16L-4 0Z" fill="${NAVY}" stroke-width="1.1"/>
+<path d="M0 -16L4 0L-4 0Z" fill="${RED}" stroke-width="1.1"/>
+<text y="-25" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="11" fill="${INK}" stroke="none">N</text>
+</g>
+<g id="mtruth"></g>
+<g id="mpins"></g>
+</svg>`;
+}
+function pinSVG(x,y,col){return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="${PIN}" fill="${col}" stroke="${INK}" stroke-width="2"/><circle cy="-19" r="3.8" fill="${CREAM}" stroke="${INK}" stroke-width="1.4"/></g>`}
+function drawPins(){const g=document.getElementById('mpins');if(!g)return;const def=MAPDEF[ROUND[S.i].map];g.innerHTML=S.guess?pinSVG(...proj(def,...S.guess),RED):''}
+// After locking: flag-fill the pinned country, and for a place, show where it really is.
+function revealMap(cur,def,country){
+if(country){const reg=regionOf(def,country);if(reg){$('mclipd').setAttribute('d',reg.d);$('mflag').innerHTML=flagSVG(country,reg.box)}}
+if(cur.ll){
+const [tx,ty]=proj(def,...cur.ll);let s='';
+if(S.guess){const [gx,gy]=proj(def,...S.guess);s+=`<line x1="${gx.toFixed(1)}" y1="${(gy-12).toFixed(1)}" x2="${tx.toFixed(1)}" y2="${(ty-12).toFixed(1)}" stroke="${INK}" stroke-width="1.8" stroke-dasharray="5 5"/>`}
+const lw=cur.name.length*7.2+16,lx=Math.min(596-lw,Math.max(4,tx-lw/2)),ly=Math.max(4,ty-58);
+s+=pinSVG(tx,ty,NAVY)+`<rect x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${lw.toFixed(1)}" height="22" rx="11" fill="${INK}"/><text x="${(lx+lw/2).toFixed(1)}" y="${(ly+15).toFixed(1)}" text-anchor="middle" class="tlabel">${cur.name}</text>`;
+$('mtruth').innerHTML=s;
+}
+}
+
+
+// ---------- Geoly engine (rules ported from Huez) ----------
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const NOW=new Date();
+const TODAY=`${NOW.getFullYear()}-${pad(NOW.getMonth()+1)}-${pad(NOW.getDate())}`;
+const EPOCH=Date.UTC(2026,11,17); // launch: stage 1 is the day the game goes live
+const dayIdx=ds=>{const [y,m,d]=ds.split('-').map(Number);return Math.round((Date.UTC(y,m-1,d)-EPOCH)/864e5)};
+const dateOf=i=>{const t=new Date(EPOCH+i*864e5);return `${t.getUTCFullYear()}-${pad(t.getUTCMonth()+1)}-${pad(t.getUTCDate())}`};
+const labelOf=ds=>{const [y,m,d]=ds.split('-').map(Number);return new Date(Date.UTC(y,m-1,d)).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})};
+const PER=25, TIME=25;
+const INK='#140a24',NAVY='#ffe066',RED='#ff4fa3',CREAM='#7dffb2';
+const TODAY_N=Math.max(0,dayIdx(TODAY));
+const SEED=JSON.parse(document.getElementById('seed').textContent);
+
+// Leaderboard and question bank: a Google Sheet behind an Apps Script web app (see apps-script/README.md).
+// Until you paste the web app URL, Geoly uses the bank built into this page and has no leaderboard.
+const API_URL='PASTE_APPS_SCRIPT_WEB_APP_URL_HERE';
+const API_ON=/^https:\/\/script\.google\.com\//.test(API_URL);
+
+// ---------- Bank: prompts, map rounds and riders, from the Sheet (or the built-in copy) ----------
+let TEXT=[],MAPQS=[],RIDERS=[],SCHEDULE=[],PEOPLE=[];
+function apply(bank){
+TEXT=bank.prompts.map(p=>({q:p.q,themes:p.themes||[],a:p.a}));
+MAPQS=bank.maps.map(m=>({map:m.map,q:m.q,ll:m.ll||null,name:m.name||null,countries:m.countries||null,themes:m.themes||[]}));
+RIDERS=bank.riders.map(r=>({name:r.name,al:r.al||[],clues:r.clues}));
+// Every name a player might type for the mystery rider gets the full spelling back.
+const seen=new Map();
+for(const q of TEXT)for(const a of q.a)if(/ /.test(a.n))seen.set(a.n,{n:a.n,al:a.al||[]});
+for(const r of RIDERS)seen.set(r.name,{n:r.name,al:r.al});
+PEOPLE=[...seen.values()];
+buildSchedule();
+}
+// Variety rules: a stage never repeats a theme, and its map round never shares a theme with that stage’s prompts.
+// The bank is dealt in its own order (sheet row order), so a stage that has been played never changes when rows are added at the end.
+function buildSchedule(){
+const pool=TEXT.slice(),maps=MAPQS.slice(),days=[];let prevMap=null;
+while(pool.length>=5){
+const picks=[],used=new Set();
+for(const strict of [true,false])for(let k=0;k<pool.length&&picks.length<5;k++){
+const q=pool[k];
+if(strict&&q.themes.some(t=>used.has(t)))continue;
+picks.push(q);q.themes.forEach(t=>used.add(t));pool.splice(k,1);k=-1;
+}
+let mi=maps.findIndex(m=>!m.themes.some(t=>used.has(t))&&m.map!==prevMap);
+if(mi<0)mi=0;
+const m=maps.length?maps.splice(mi,1)[0]:(MAPQS.length?MAPQS[days.length%MAPQS.length]:null);
+if(m)prevMap=m.map;
+days.push({round:[picks[0],picks[1],picks[2],m,picks[3],picks[4]].filter(Boolean),rider:RIDERS.length?RIDERS[days.length%RIDERS.length]:null});
+}
+SCHEDULE=days;
+}
+function stageFor(ds){const n=Math.max(0,dayIdx(ds));const s=SCHEDULE.length?SCHEDULE[n%SCHEDULE.length]:{round:[],rider:null};return {n,...s}}
+let ROUND,RIDER,STAGE_DAY,STAGE_N;
+function setStage(ds){const s=stageFor(ds);ROUND=s.round;RIDER=s.rider;STAGE_DAY=ds;STAGE_N=s.n}
+
+// ---------- Matching ----------
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[łŁ]/g,'l').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+// Every alias and spelling maps to one canonical answer, so a niche variant scores the same as the common one.
+const keys=a=>[a.n,...(a.al||[])].map(norm);
+const find=(list,n)=>list.find(a=>keys(a).includes(n));
+function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function cands(list,n){
+if(n.length<3)return[];
+const out=[];
+for(const a of list){let bd=1e9;
+for(const k of keys(a))for(const s of new Set([k,...k.split(' ').filter(w=>w.length>=4)])){if(s.length<3)continue;const d=lev(n,s),tol=Math.max(1,Math.floor(s.length/3));if(d<=tol&&d<bd)bd=d}
+if(bd<1e9)out.push([bd,a]);}
+return out.sort((x,y)=>x[0]-y[0]).slice(0,3).map(x=>x[1]);
+}
+const TIERS=[[0,'Missed','⚫'],[10,'Common','⚪'],[30,'Uncommon','🟡'],[50,'Rare','🟠'],[80,'Very rare','🔴'],[100,'Meteorite','🟣']];
+const tierOf=p=>p<=0?TIERS[0]:TIERS.find((t,i)=>i>0&&p<=t[0])||TIERS[5];
+function hav(a,b){const t=x=>x*Math.PI/180;const dl=t(b[0]-a[0]),dn=t(b[1]-a[1]);const q=Math.sin(dl/2)**2+Math.cos(t(a[0]))*Math.cos(t(b[0]))*Math.sin(dn/2)**2;return 2*6371*Math.asin(Math.sqrt(q))}
+
+// ---------- The descent: a stratigraphic column from today down to Earth’s origin ----------
+// 21 steps, as in Huez. Each band is drawn with its icon; an icon appears when the drill reaches that layer.
+const BANDS=[
+{n:'Quaternary',age:'2.6 Ma to now',c:'#ffe066',ic:'volcano',f:'Ice ages and the first people.'},
+{n:'Neogene',age:'23 to 2.6 Ma',c:'#7dffb2',ic:'fern',f:'Grasslands spread.'},
+{n:'Palaeogene',age:'66 to 23 Ma',c:'#c9b8ff',ic:'fern',f:'Mammals take over.'},
+{n:'Cretaceous',age:'145 to 66 Ma',c:'#ff4fa3',ic:'meteor',f:'Dinosaurs, then a huge impact.'},
+{n:'Jurassic',age:'201 to 145 Ma',c:'#7dffb2',ic:'ammonite',f:'Ichthyosaurs in the Dorset seas.'},
+{n:'Triassic',age:'252 to 201 Ma',c:'#c9b8ff',ic:'ammonite',f:'The first dinosaurs appear.'},
+{n:'Permian',age:'298 to 252 Ma',c:'#ffe066',ic:'fern',f:'Pangaea, then the Great Dying.'},
+{n:'Carboniferous',age:'359 to 298 Ma',c:'#7dffb2',ic:'fern',f:'Vast swamps become coal.'},
+{n:'Devonian',age:'419 to 359 Ma',c:'#ff4fa3',ic:'fish',f:'Fish with limbs step onto land.'},
+{n:'Silurian',age:'444 to 419 Ma',c:'#c9b8ff',ic:'fish',f:'Reefs and early plants.'},
+{n:'Ordovician',age:'485 to 444 Ma',c:'#7dffb2',ic:'trilobite',f:'Life spreads through the seas.'},
+{n:'Cambrian',age:'539 to 485 Ma',c:'#ffe066',ic:'trilobite',f:'The Burgess Shale and the explosion of animals.'},
+{n:'Proterozoic',age:'2.5 Ga to 539 Ma',c:'#c9b8ff',ic:'crystal',f:'Snowball Earth, then Ediacaran life.'},
+{n:'Hadean',age:'4.6 to 2.5 Ga',c:'#ff4fa3',ic:'geode',f:'Earth forms from dust and debris.'}
+];
+const UNLOCK=BANDS.map((_,i)=>Math.round(i*21/(BANDS.length-1)));
+const SPR={
+volcano:['...y....','..yp....','.pppp...','pppppp..','pppppppp','llllllll','llllllll','........'],
+fern:['...g....','..gggg..','.gg..gg.','..gggg..','...g....','..gg....','.gg.....','g.......'],
+meteor:['w.......','.w......','..ww..y.','...wyyy.','....yyyy','.....yy.','........','........'],
+ammonite:['..pppp..','.pl..lp.','pl.pp.lp','pl.lll.p','p..l..lp','.pppppp.','........','........'],
+trilobite:['...gg...','.gggggg.','gg.gg.gg','gggggggg','.gggggg.','g.gggg.g','g......g','........'],
+fish:['........','..yyy...','.yyyyyy.','yyyyyyy.','yyyyyyy.','.yyyyy..','..yyy...','........'],
+crystal:['...l....','..lwl...','.lwwwl..','lwwwwwl.','.lwwwl..','..lwl...','...l....','........'],
+geode:['..kkkk..','.kllllk.','klpppllk','klpwwplk','klpppllk','.kllllk.','..kkkk..','........']
+};
+const PXC={k:INK,p:RED,g:CREAM,l:'#c9b8ff',w:'#ffffff',y:NAVY};
+function spriteSVG(name,x,y,s){
+const rows=SPR[name];let out='';
+rows.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch!=='.'&&PXC[ch])out+=`<rect x="${x+i*s}" y="${y+j*s}" width="${s}" height="${s}" fill="${PXC[ch]}"/>`}));
+return out;
+}
+function bandAt(hp){const i=Math.min(BANDS.length-1,Math.max(0,Math.round((1-Math.min(hp,21)/21)*(BANDS.length-1))));return {...BANDS[i],i}}
+function placeName(hp){if(hp<=0)return 'the surface, '+BANDS[0].n;if(hp>=21)return 'Earth’s origin';return bandAt(hp).n}
+function drawClimb(hp){
+const top=36,bh=30,W=600,H=top+BANDS.length*bh+28;
+let s='';
+BANDS.forEach((b,i)=>{
+const y=top+i*bh,open=hp>=UNLOCK[i];
+s+=`<rect x="0" y="${y}" width="${W}" height="${bh}" fill="${open?b.c:'#0d0519'}" opacity="${open?.22:1}"/>`;
+s+=`<rect x="0" y="${y+bh-2}" width="${W}" height="2" fill="${INK}"/>`;
+s+=`<text x="16" y="${y+14}" font-family="Press Start 2P,monospace" font-size="9" fill="${open?'#f1e9ff':'#4a2d7a'}">${open?b.n:'? ? ?'}</text>`;
+s+=`<text x="16" y="${y+26}" font-family="VT323,monospace" font-size="15" fill="${open?'#c9b8ff':'#2a1447'}">${open?b.age:'locked'}</text>`;
+if(open)s+=spriteSVG(b.ic,W-44,y+3,3);
+else s+=`<rect x="${W-40}" y="${y+6}" width="24" height="18" fill="#2a1447"/><text x="${W-28}" y="${y+20}" text-anchor="middle" font-family="Press Start 2P,monospace" font-size="9" fill="#4a2d7a">?</text>`;
+});
+const band=bandAt(hp);
+const dy=top+Math.min(21,Math.max(0,hp))/21*(BANDS.length*bh);
+s+=`<g transform="translate(6 ${dy.toFixed(1)})"><rect x="0" y="-6" width="18" height="12" fill="${RED}" stroke="${INK}" stroke-width="2"/><rect x="18" y="-2" width="10" height="4" fill="#ffffff"/></g>`;
+$('climb').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Descent through Earth’s history, drill at ${placeName(hp)}"><rect width="${W}" height="${H}" fill="#0d0519"/>${s}<text x="16" y="22" font-family="Press Start 2P,monospace" font-size="10" fill="${YELLOW_T}">${hp>=21?'ORIGIN REACHED':'DEPTH '+Math.min(hp,21)+' / 21'}</text></svg><p class="muted" style="margin-top:8px">${hp>=21?'You have reached Earth’s origin.':'The drill is in the '+band.n+'. Icons appear as you reach each layer.'}</p>`;
+}
+const YELLOW_T='#ffe066';
+
+// ---------- Maps ----------
+// (Map outlines and flags are the Huez map engine; see src/maps-data.js.)
+
+// ---------- Game flow ----------
+let S={};
+const fresh=()=>({mode:'prompt',i:0,score:0,log:[],k:0,mys:null,wrong:[]});
+const keyFor=ds=>'geoly:'+ds;
+const saved=ds=>{try{return JSON.parse(localStorage.getItem(keyFor(ds)))}catch(e){return null}};
+const save=v=>{try{localStorage.setItem(keyFor(v.day),JSON.stringify(v))}catch(e){}};
+function show(id){['home','play','result'].forEach(s=>$(s).hidden=s!==id);$('archive').hidden=$('bonus').hidden=id==='play'}
+
+function renderPast(){
+const rows=[];
+for(let n=TODAY_N-1;n>=0;n--){const ds=dateOf(n),v=saved(ds);
+rows.push(`<li><span class="d">Stage ${n+1}<small>${labelOf(ds)}</small></span>${v?`<span class="muted">${v.score} pts · ${placeName(v.hp)}</span><button class="ghost" data-day="${ds}">Answers</button>`:`<button data-day="${ds}">Dig</button>`}</li>`)}
+$('past').innerHTML=rows.join('')||'<li class="muted">No past stages yet.</li>';
+$('past').querySelectorAll('button').forEach(b=>b.onclick=()=>openStage(b.dataset.day));
+}
+function home(){
+setStage(TODAY);
+show('home');
+$('hdrStage').innerHTML=`Stage ${TODAY_N+1}<br>${labelOf(TODAY)}`;
+$('homeLabel').textContent=`Today · Stage ${TODAY_N+1}`;
+const v=saved(TODAY);
+$('homemsg').textContent=v?`You dug today’s stage: ${v.score} points, ${placeName(v.hp)}.`:'';
+$('start').textContent=v?'See your stage':'Start the dig';
+drawClimb(v?v.hp:0);
+renderPast();bonusBest();
+$('homelb').hidden=!API_ON;if(API_ON)loadBoard(TODAY_N+1,'homeboard',5);
+try{window.scrollTo(0,0)}catch(e){}
+}
+function openStage(ds){
+setStage(ds);
+const v=saved(ds);
+if(v)showResult(v);else{S=fresh();S.day=ds;nextPrompt()}
+try{window.scrollTo(0,0)}catch(e){}
+}
+
+function nextPrompt(){
+if(S.i>=ROUND.length){if(S.bonus)return finishBonus();startMystery(0);return}
+const cur=ROUND[S.i];
+Object.assign(S,{mode:'prompt',t:TIME,ended:false,guess:null});
+show('play');
+$('pnum').innerHTML=`${pad(S.i+1)}<span> / ${pad(ROUND.length+1)}</span>`;
+$('pkind').textContent=S.bonus?`Where on Earth is Geoly? · ${MAPNAME[cur.map]}`:cur.map?`Map round · ${MAPNAME[cur.map]}`:(STAGE_DAY===TODAY?'Prompt':`Stage ${STAGE_N+1} · prompt`);
+$('barwrap').hidden=false;
+$('prompt').textContent=cur.q;
+$('fb').innerHTML='';
+$('clues').hidden=true;$('wrong').innerHTML='';$('giveup').hidden=true;$('next').hidden=true;
+$('mapwrap').hidden=!cur.map;$('answerrow').hidden=!!cur.map;
+if(cur.map){const def=MAPDEF[cur.map];$('mapbox').innerHTML=mapSVG(def);$('lockpin').disabled=true;$('mapbox').querySelector('svg').addEventListener('click',onMapTap)}
+else{$('ans').disabled=false;$('go').disabled=false;$('ans').value='';$('ans').placeholder='Your one answer';$('ans').focus()}
+tickUI();clearInterval(S.tid);S.tid=setInterval(tick,100);
+}
+function tickUI(){$('tbar').style.width=Math.max(0,S.t/TIME*100)+'%';$('ptimer').textContent=Math.ceil(Math.max(0,S.t))+'s'}
+function tick(){S.t-=.1;tickUI();if(S.t<=0){clearInterval(S.tid);timeUp()}}
+function timeUp(){
+if(S.ended)return;const cur=ROUND[S.i];
+if(cur.map&&S.guess)return finishMap();
+lock({qi:S.i,a:cur.map?'No pin':'No answer',p:0},`<span class="tier">Out of time</span>`);
+if(cur.map)revealMap(cur,MAPDEF[cur.map],null);
+}
+function lock(entry,html){
+S.ended=true;clearInterval(S.tid);
+S.log.push(entry);S.score+=entry.p;
+$('fb').innerHTML=html;
+$('ans').disabled=true;$('go').disabled=true;$('lockpin').disabled=true;
+$('next').hidden=false;$('next').textContent=S.i>=ROUND.length-1?(S.bonus?'See your score →':'Mystery rider →'):'Next →';
+if(!S.bonus)drawClimb(hpOf(S.score));
+}
+const hpOf=s=>Math.min(21,Math.floor(s/PER));
+// During play only the score shows. Every answer comes out on the results card.
+function lockText(a,typed){
+const t=tierOf(a.p);
+const as=typed&&norm(typed)!==norm(a.n)?` <span class="muted">(counted as ${a.n})</span>`:'';
+lock({qi:S.i,a:a.n,p:a.p},`<span class="tier">${t[2]} ${t[1]}</span> · ${a.n} · +${a.p}${as}`);
+}
+function submitText(){
+if(S.ended)return;const cur=ROUND[S.i];
+const raw=$('ans').value,n=norm(raw);if(!n)return;
+const m=find(cur.a,n);if(m)return lockText(m,raw);
+const c=cands(cur.a,n);
+if(c.length){
+$('fb').innerHTML='Did you mean…<div class="picks">'+c.map((a,i)=>`<button data-i="${i}">${a.n}</button>`).join('')+'</div>';
+$('fb').querySelectorAll('.picks button').forEach(b=>b.onclick=()=>lockText(c[+b.dataset.i],null));
+}else $('fb').textContent='Not in the bank. Your answer is still open.';
+$('ans').select();
+}
+function onMapTap(e){
+if(S.ended)return;
+const def=MAPDEF[ROUND[S.i].map];
+const r=e.currentTarget.getBoundingClientRect();
+const x=(e.clientX-r.left)/r.width*600,y=(e.clientY-r.top)/r.height*def.H;
+S.guess=unproj(def,x,y);
+drawPins();$('lockpin').disabled=false;
+}
+function finishMap(){
+if(S.ended||!S.guess)return;const cur=ROUND[S.i],def=MAPDEF[cur.map];
+const c=countryAt(def,S.guess);
+if(cur.countries){
+const p=c&&cur.countries[c]!=null?cur.countries[c]:0;const t=tierOf(p);
+lock({qi:S.i,a:c?`Pinned ${c}`:'Pinned the sea',p,c},`<span class="tier">${t[2]} ${t[1]}</span> · ${c?(p?c:`${c}, not one of them`):'That’s the sea'} · +${p}`);
+return revealMap(cur,def,c);
+}
+// Score falls away smoothly with distance; landing in the right country adds a small bonus.
+const d=Math.round(hav(S.guess,cur.ll)),same=c&&c===countryAt(def,cur.ll);
+const p=Math.round(80*Math.exp(-d/def.D)/5)*5+(same?5:0);const t=tierOf(p);
+lock({qi:S.i,a:`${d.toLocaleString('en-GB')} km off`,p},`<span class="tier">${t[2]} ${t[1]}</span> · ${d.toLocaleString('en-GB')} km off${same?' · right country +5':''} · +${p}`);
+revealMap(cur,def,same?c:null);
+}
+
+function startMystery(k){
+if(!RIDER){finishMystery(false);return}
+Object.assign(S,{mode:'mystery',k:k||0,ended:false});clearInterval(S.tid);
+show('play');
+$('pnum').innerHTML=`${pad(ROUND.length+1)}<span> / ${pad(ROUND.length+1)}</span>`;
+$('pkind').textContent='Mystery';$('ptimer').textContent='';$('barwrap').hidden=true;
+$('prompt').textContent='Who or what is it? Each wrong guess reveals another clue, hardest first.';
+$('mapwrap').hidden=true;$('answerrow').hidden=false;$('fb').innerHTML='';
+$('ans').disabled=false;$('go').disabled=false;$('ans').value='';$('ans').placeholder='Name it';
+$('next').hidden=true;$('giveup').hidden=false;
+S.wrong=S.wrong||[];renderClues();$('ans').focus();
+}
+function renderClues(){$('clues').hidden=false;$('clues').innerHTML=RIDER.clues.slice(0,S.k+1).map(c=>`<li>${c}</li>`).join('');$('wrong').innerHTML=(S.wrong||[]).map(w=>`<s>${w}</s>`).join('')}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fullName(raw){const n=norm(raw),m=find(PEOPLE,n)||cands(PEOPLE,n)[0];return m?m.n:esc(raw.trim())}
+function mysterySubmit(){
+if(S.ended)return;const n=norm($('ans').value);if(!n)return;
+const list=[{n:RIDER.name,al:RIDER.al}];
+if(find(list,n)||cands(list,n).length)return finishMystery(true);
+S.wrong.push(fullName($('ans').value));
+S.k++;
+if(S.k>=RIDER.clues.length){S.k=RIDER.clues.length-1;renderClues();return finishMystery(false)}
+$('fb').textContent='Not that. Here’s another clue.';$('ans').value='';renderClues();
+}
+function finishMystery(won){
+if(S.ended)return;S.ended=true;
+const name=RIDER?RIDER.name:'the mystery';
+const p=won?Math.max(25,100-15*S.k):0;
+S.mys={won,k:S.k,p,name};S.score+=p;
+S.log.push({qi:-1,a:won?`${name} in ${S.k+1} clue${S.k?'s':''}`:`It was ${name}`,p,wrong:S.wrong||[]});
+$('clues').innerHTML=RIDER?RIDER.clues.map(c=>`<li>${c}</li>`).join(''):'';
+$('fb').innerHTML=won?`<span class="tier">Identified</span> · ${name} · +${p}`:`<span class="tier">Unlucky</span> · it was ${name}.`;
+$('ans').disabled=true;$('go').disabled=true;$('giveup').hidden=true;
+$('next').hidden=false;$('next').textContent='See the descent →';
+drawClimb(hpOf(S.score));
+}
+
+// ---------- Bonus: Where on Earth is Geoly? ----------
+const BONUS_KEY='geoly:bonusbest';
+function startBonus(){
+STAGE_DAY=null;ROUND=shuffled(MAPQS,'bonus-'+Date.now()).slice(0,10);
+S=fresh();S.bonus=true;nextPrompt();try{window.scrollTo(0,0)}catch(e){}
+}
+function shuffled(list,seed){let h=2166136261;for(const c of String(seed)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}const R=()=>{h|=0;h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function finishBonus(){
+S.mode='bonusdone';clearInterval(S.tid);
+let best=0;try{best=+localStorage.getItem(BONUS_KEY)||0;if(S.score>best)localStorage.setItem(BONUS_KEY,S.score)}catch(e){}
+show('play');
+$('pnum').innerHTML='';$('ptimer').textContent='';$('barwrap').hidden=true;$('pkind').textContent='Where on Earth is Geoly?';
+$('prompt').textContent=`${S.score} points from ten pins.`;
+$('mapwrap').hidden=true;$('answerrow').hidden=true;
+$('fb').innerHTML=(S.score>best?'<span class="tier">New best</span> · ':'')+S.log.map(e=>`${tierOf(e.p)[2]}`).join('')+(best&&S.score<=best?` · your best is ${best}`:'');
+$('next').hidden=false;$('next').textContent='Play again';$('giveup').hidden=false;$('giveup').textContent='Back to Geoly';
+}
+function bonusBest(){let b=0;try{b=+localStorage.getItem(BONUS_KEY)||0}catch(e){}$('bonusbest').textContent=b?`Your best: ${b} points.`:''}
+
+// ---------- Leaderboard ----------
+const NICK_KEY='geoly:nick';
+function boardHTML(rows,me){return rows.map((r,i)=>`<li class="${me&&r.name===me?'me':''}"><span data-r="${i+1}">${esc(String(r.name))}</span><span>${r.score} pts</span></li>`).join('')||'<li class="muted">No scores yet. Be the first.</li>'}
+async function loadBoard(stage,el,limit){
+if(!API_ON)return;
+try{const r=await fetch(`${API_URL}?stage=${stage}`);const d=await r.json();let me='';try{me=localStorage.getItem(NICK_KEY)||''}catch(e){}$(el).innerHTML=boardHTML((d.rows||[]).slice(0,limit||20),me)}
+catch(e){$(el).innerHTML='<li class="muted">Leaderboard unavailable right now.</li>'}
+}
+async function postScore(rec){
+const name=$('nick').value.trim().slice(0,20);if(!name){$('lbmsg').textContent='Add a nickname first.';return}
+try{localStorage.setItem(NICK_KEY,name)}catch(e){}
+$('post').disabled=true;$('lbmsg').textContent='Posting…';
+try{await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({stage:dayIdx(rec.day)+1,name,score:rec.score,hp:rec.hp})});
+rec.posted=name;save(rec);$('postrow').hidden=true;$('lbmsg').textContent=`Posted as ${name}.`;loadBoard(dayIdx(rec.day)+1,'board')}
+catch(e){$('post').disabled=false;$('lbmsg').textContent='Couldn’t post just now. Try again in a moment.'}
+}
+function showBoard(rec){
+$('lb').hidden=!API_ON;if(!API_ON)return;
+try{$('nick').value=localStorage.getItem(NICK_KEY)||''}catch(e){}
+$('postrow').hidden=!!rec.posted;$('post').disabled=false;$('lbmsg').textContent=rec.posted?`Posted as ${rec.posted}.`:'';
+$('post').onclick=()=>postScore(rec);
+loadBoard(dayIdx(rec.day)+1,'board');
+}
+
+function complete(){
+const rec={day:STAGE_DAY,score:S.score,hp:hpOf(S.score),log:S.log,mys:S.mys};
+save(rec);S.mode='done';showResult(rec);try{window.scrollTo(0,0)}catch(e){}
+}
+function shareText(rec){
+const dots=rec.log.filter(e=>e.qi>=0).map(e=>tierOf(e.p)[2]).join('');
+const m=rec.mys?(rec.mys.won?`🔎 ${rec.mys.k+1} clue${rec.mys.k?'s':''}`:'🔎 ✗'):'';
+return `Geoly · Stage ${dayIdx(rec.day)+1} · ${labelOf(rec.day)}\n${dots}  ${m}\n${rec.score} pts · ${placeName(rec.hp)} ⛏️`;
+}
+function answersFor(q,e){
+if(q.a)return q.a.slice().sort((x,y)=>x.p-y.p).map(a=>`<span class="${a.n===e.a?'on':''}">${a.n}<b>${a.p}</b></span>`).join('');
+if(q.countries)return Object.entries(q.countries).sort((x,y)=>x[1]-y[1]).map(([c,p])=>`<span class="${e.c===c?'on':''}">${c}<b>${p}</b></span>`).join('');
+return `<span class="on">${q.name||'Pinned'}</span>`;
+}
+function showResult(rec){
+setStage(rec.day);
+show('result');
+$('resLabel').textContent=`Stage ${STAGE_N+1} · ${labelOf(rec.day)}`;
+$('finalscore').textContent=rec.score+' pts';
+$('finalvirage').textContent=rec.hp>=21?'You reached Earth’s origin.':`You reached ${placeName(rec.hp)}, ${rec.hp} of 21 steps down.`;
+$('review').innerHTML=rec.log.map(e=>{
+const t=tierOf(e.p)[2];
+if(e.qi<0)return `<li><p class="rq">Mystery</p><p class="ra"><span>${t} ${e.a}</span><span>+${e.p}</span></p>${e.wrong&&e.wrong.length?`<p class="wrong">${e.wrong.map(w=>`<s>${w}</s>`).join('')}</p>`:''}</li>`;
+const q=ROUND[e.qi];
+return `<li><p class="rq">${q.q}</p><p class="ra"><span>${t} ${e.a}</span><span>+${e.p}</span></p><div class="chips">${answersFor(q,e)}</div></li>`;
+}).join('');
+$('sharebox').textContent=shareText(rec);$('sharemsg').textContent='';
+showBoard(rec);
+drawClimb(rec.hp);
+renderPast();
+}
+
+$('start').onclick=()=>openStage(TODAY);
+$('back').onclick=home;
+$('go').onclick=()=>S.mode==='mystery'?mysterySubmit():submitText();
+$('ans').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('go').click()}});
+$('lockpin').onclick=finishMap;
+$('giveup').onclick=()=>{if(S.mode==='bonusdone')home();else finishMystery(false)};
+$('next').onclick=()=>{if(S.mode==='bonusdone')startBonus();else if(S.mode==='mystery')complete();else{S.i++;nextPrompt()}};
+$('bonusgo').onclick=startBonus;
+$('share').onclick=async()=>{try{await navigator.clipboard.writeText($('sharebox').textContent);$('sharemsg').textContent='Copied.'}catch(e){$('sharemsg').textContent='Copy the text above.'}};
+
+// ---------- Boot: built-in bank first, then the Sheet if it is set up ----------
+async function boot(){
+apply(SEED);
+if(API_ON){
+try{const r=await fetch(`${API_URL}?bank=1`,{cache:'no-store'});const d=await r.json();
+if(d&&Array.isArray(d.prompts)&&d.prompts.length>=5&&Array.isArray(d.maps)&&Array.isArray(d.riders))apply(d)}catch(e){}
+}
+home();
+}
+boot();
+
+</script>
+</body>
+</html>
