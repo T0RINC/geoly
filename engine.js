@@ -308,10 +308,21 @@ function bonusBest(){let b=0;try{b=+localStorage.getItem(BONUS_KEY)||0}catch(e){
 
 // ---------- Leaderboard ----------
 const NICK_KEY='geoly:nick';
-function boardHTML(rows,me){return rows.map((r,i)=>`<li class="${me&&r.name===me?'me':''}"><span data-r="${i+1}">${esc(String(r.name))}</span><span>${r.score} pts</span></li>`).join('')||'<li class="muted">No scores yet. Be the first.</li>'}
+// Practice players for the first week (test only): shown in pink, never written to the Sheet, gone after DEMO_UNTIL.
+const DEMO_UNTIL='2026-12-24';
+const DEMO_NAMES=['Drillbit','Captain Schist','Gneiss Guy','Feldspar Fan','Basalt Barry','Lava Lamp','Quartzy','Ammonite Amy'];
+function demoRows(stage){
+const ds=dateOf(stage-1);if(ds>DEMO_UNTIL||ds>TODAY)return [];
+let h=2166136261;for(const c of 'demo'+stage){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}
+const R=()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return (h>>>0)/4294967296};
+const names=DEMO_NAMES.slice().sort(()=>R()-.5).slice(0,3+Math.floor(R()*3));
+const nowMin=NOW.getHours()*60+NOW.getMinutes();
+return names.map(n=>({name:n,score:60+5*Math.floor(R()*53),at:7*60+Math.floor(R()*15*60),demo:true})).filter(r=>ds<TODAY||r.at<=nowMin);
+}
+function boardHTML(rows,me){return rows.map((r,i)=>`<li class="${me&&r.name===me?'me':''}${r.demo?' demo':''}"><span data-r="${i+1}">${esc(String(r.name))}</span><span>${r.score} pts</span></li>`).join('')||'<li class="muted">No scores yet. Be the first.</li>'}
 async function loadBoard(stage,el,limit){
 if(!API_ON)return;
-try{const r=await fetch(`${API_URL}?stage=${stage}`);const d=await r.json();let me='';try{me=localStorage.getItem(NICK_KEY)||''}catch(e){}$(el).innerHTML=boardHTML((d.rows||[]).slice(0,limit||20),me)}
+try{const r=await fetch(`${API_URL}?stage=${stage}`);const d=await r.json();let me='';try{me=localStorage.getItem(NICK_KEY)||''}catch(e){}$(el).innerHTML=boardHTML((d.rows||[]).concat(demoRows(stage)).sort((a,b)=>b.score-a.score).slice(0,limit||20),me)}
 catch(e){$(el).innerHTML='<li class="muted">Leaderboard unavailable right now.</li>'}
 }
 async function postScore(rec){
