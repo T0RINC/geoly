@@ -180,282 +180,5920 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
 </main>
 
 <script id="seed" type="application/json">{
-"prompts":[
-{"id":"p01","q":"Name a mineral that scores 7 or more on Mohs’ scale.","themes":["minerals"],"a":[
-{"n":"Quartz","p":5,"al":["quartz","rock crystal"]},
-{"n":"Diamond","p":10,"al":["diamond","carbon"]},
-{"n":"Topaz","p":15,"al":["topaz"]},
-{"n":"Garnet","p":25,"al":["garnet","almandine","pyrope"]},
-{"n":"Corundum","p":30,"al":["corundum","ruby","sapphire","emery"]},
-{"n":"Beryl","p":40,"al":["beryl","emerald","aquamarine","morganite"]},
-{"n":"Zircon","p":60,"al":["zircon"]},
-{"n":"Tourmaline","p":55,"al":["tourmaline","schorl","elbaite"]},
-{"n":"Spinel","p":70,"al":["spinel"]},
-{"n":"Chrysoberyl","p":90,"al":["chrysoberyl","alexandrite","cymophane"]},
-{"n":"Moissanite","p":95,"al":["moissanite","silicon carbide"]}]},
-{"id":"p02","q":"Name a mineral with a Mohs hardness of 3 or 4.","themes":["minerals"],"a":[
-{"n":"Calcite","p":10,"al":["calcite","iceland spar"]},
-{"n":"Fluorite","p":10,"al":["fluorite","fluorspar","fluor"]},
-{"n":"Malachite","p":25,"al":["malachite"]},
-{"n":"Azurite","p":40,"al":["azurite"]},
-{"n":"Sphalerite","p":35,"al":["sphalerite","zinc blende","blende"]},
-{"n":"Chalcopyrite","p":65,"al":["chalcopyrite","copper pyrites"]},
-{"n":"Rhodochrosite","p":60,"al":["rhodochrosite","inca rose"]},
-{"n":"Aragonite","p":70,"al":["aragonite"]},
-{"n":"Siderite","p":80,"al":["siderite","chalybite"]}]},
-{"id":"p03","q":"Name a geological period of the Palaeozoic era.","themes":["periods"],"a":[
-{"n":"Cambrian","p":5,"al":["cambrian"]},
-{"n":"Ordovician","p":10,"al":["ordovician"]},
-{"n":"Silurian","p":15,"al":["silurian"]},
-{"n":"Devonian","p":10,"al":["devonian"]},
-{"n":"Carboniferous","p":15,"al":["carboniferous","carbon"]},
-{"n":"Permian","p":15,"al":["permian","perm"]}]},
-{"id":"p04","q":"Name a period of the Proterozoic eon.","themes":["periods"],"a":[
-{"n":"Ediacaran","p":40,"al":["ediacaran","vendian"]},
-{"n":"Cryogenian","p":70,"al":["cryogenian","snowball earth period"]},
-{"n":"Tonian","p":85,"al":["tonian"]},
-{"n":"Stenian","p":95,"al":["stenian"]},
-{"n":"Ectasian","p":98,"al":["ectasian"]},
-{"n":"Calymmian","p":98,"al":["calymmian"]},
-{"n":"Statherian","p":98,"al":["statherian"]},
-{"n":"Orosirian","p":98,"al":["orosirian"]},
-{"n":"Rhyacian","p":98,"al":["rhyacian"]},
-{"n":"Siderian","p":98,"al":["siderian"]}]},
-{"id":"p05","q":"Name a mass extinction event in Earth history.","themes":["extinction"],"a":[
-{"n":"End-Permian","p":5,"al":["great dying","permian triassic","p t","permian extinction","end permian","p-t"]},
-{"n":"End-Cretaceous","p":5,"al":["k pg","k-pg","cretaceous palaeogene","cretaceous paleogene","k t","chicxulub","dinosaur extinction","end cretaceous"]},
-{"n":"End-Triassic","p":25,"al":["triassic jurassic","tj","end triassic"]},
-{"n":"Late Devonian","p":40,"al":["kellwasser","frasnian famennian","late devonian"]},
-{"n":"End-Ordovician","p":45,"al":["ordovician silurian","hirnantian","end ordovician"]},
-{"n":"Pleistocene megafauna","p":60,"al":["megafauna","ice age extinction","megafaunal"]},
-{"n":"Capitanian","p":75,"al":["guadalupian","capitanian"]},
-{"n":"Toarcian","p":80,"al":["toarcian","early jurassic event"]},
-{"n":"Eocene–Oligocene","p":90,"al":["eocene oligocene","grande coupure","eocene extinction"]}]},
-{"id":"p06","q":"Name an animal from the Burgess Shale.","themes":["fossils"],"a":[
-{"n":"Anomalocaris","p":5,"al":["anomalocaris"]},
-{"n":"Marrella","p":10,"al":["marrella"]},
-{"n":"Hallucigenia","p":20,"al":["hallucigenia"]},
-{"n":"Opabinia","p":15,"al":["opabinia"]},
-{"n":"Wiwaxia","p":45,"al":["wiwaxia"]},
-{"n":"Pikaia","p":50,"al":["pikaia"]},
-{"n":"Canadaspis","p":75,"al":["canadaspis"]},
-{"n":"Waptia","p":70,"al":["waptia"]},
-{"n":"Yohoia","p":80,"al":["yohoia"]},
-{"n":"Sanctacaris","p":85,"al":["sanctacaris"]}]},
-{"id":"p07","q":"Name a famous fossil from the Jurassic Coast of Dorset.","themes":["fossils","uk"],"a":[
-{"n":"Ichthyosaur","p":5,"al":["ichthyosaur","ichthyosaurus","fish lizard"]},
-{"n":"Plesiosaur","p":5,"al":["plesiosaur","plesiosaurus"]},
-{"n":"Ammonite","p":10,"al":["ammonite","ammonites"]},
-{"n":"Pterosaur","p":30,"al":["pterosaur","pterodactyl"]},
-{"n":"Belemnite","p":35,"al":["belemnite","belemnites","thunderbolt"]},
-{"n":"Megalosaurus","p":45,"al":["megalosaurus"]},
-{"n":"Crinoid","p":40,"al":["crinoid","sea lily"]},
-{"n":"Lepidotes","p":85,"al":["lepidotes"]},
-{"n":"Dapedium","p":90,"al":["dapedium"]}]},
-{"id":"p08","q":"Name a dinosaur named before 1900.","themes":["dinosaurs"],"a":[
-{"n":"Megalosaurus","p":10,"al":["megalosaurus"]},
-{"n":"Iguanodon","p":10,"al":["iguanodon"]},
-{"n":"Stegosaurus","p":15,"al":["stegosaurus"]},
-{"n":"Allosaurus","p":25,"al":["allosaurus"]},
-{"n":"Hylaeosaurus","p":35,"al":["hylaeosaurus"]},
-{"n":"Camarasaurus","p":40,"al":["camarasaurus"]},
-{"n":"Compsognathus","p":45,"al":["compsognathus"]},
-{"n":"Plateosaurus","p":50,"al":["plateosaurus"]},
-{"n":"Hadrosaurus","p":70,"al":["hadrosaurus"]},
-{"n":"Scelidosaurus","p":65,"al":["scelidosaurus"]},
-{"n":"Dryosaurus","p":85,"al":["dryosaurus"]}]},
-{"id":"p09","q":"Name an igneous rock that forms from volcanic lava.","themes":["rocks"],"a":[
-{"n":"Basalt","p":5,"al":["basalt"]},
-{"n":"Andesite","p":15,"al":["andesite"]},
-{"n":"Rhyolite","p":20,"al":["rhyolite"]},
-{"n":"Obsidian","p":30,"al":["obsidian","volcanic glass"]},
-{"n":"Pumice","p":35,"al":["pumice"]},
-{"n":"Dacite","p":60,"al":["dacite"]},
-{"n":"Trachyte","p":75,"al":["trachyte"]},
-{"n":"Phonolite","p":90,"al":["phonolite","clinkstone"]},
-{"n":"Komatiite","p":95,"al":["komatiite"]}]},
-{"id":"p10","q":"Name a sedimentary rock.","themes":["rocks"],"a":[
-{"n":"Limestone","p":3,"al":["limestone"]},
-{"n":"Sandstone","p":5,"al":["sandstone"]},
-{"n":"Shale","p":5,"al":["shale"]},
-{"n":"Conglomerate","p":10,"al":["conglomerate"]},
-{"n":"Chalk","p":15,"al":["chalk"]},
-{"n":"Coal","p":25,"al":["coal","lignite"]},
-{"n":"Breccia","p":40,"al":["breccia"]},
-{"n":"Rock salt","p":50,"al":["rock salt","halite rock","halite"]},
-{"n":"Oolite","p":55,"al":["oolite","oolitic limestone","oolitic"]},
-{"n":"Travertine","p":60,"al":["travertine","tufa"]},
-{"n":"Banded iron formation","p":80,"al":["banded iron formation","bif","ironstone"]},
-{"n":"Diatomite","p":85,"al":["diatomite","diatomaceous earth"]}]},
-{"id":"p11","q":"Name a metamorphic rock.","themes":["rocks"],"a":[
-{"n":"Slate","p":5,"al":["slate"]},
-{"n":"Marble","p":5,"al":["marble"]},
-{"n":"Schist","p":10,"al":["schist"]},
-{"n":"Gneiss","p":10,"al":["gneiss"]},
-{"n":"Quartzite","p":20,"al":["quartzite"]},
-{"n":"Hornfels","p":50,"al":["hornfels"]},
-{"n":"Serpentinite","p":55,"al":["serpentinite","serpentine"]},
-{"n":"Eclogite","p":65,"al":["eclogite"]},
-{"n":"Amphibolite","p":75,"al":["amphibolite"]},
-{"n":"Migmatite","p":75,"al":["migmatite"]},
-{"n":"Greenschist","p":80,"al":["greenschist"]},
-{"n":"Granulite","p":85,"al":["granulite"]},
-{"n":"Mylonite","p":88,"al":["mylonite"]}]},
-{"id":"p12","q":"Name a geologist who worked on stratigraphy before 1850.","themes":["history","stratigraphy"],"a":[
-{"n":"William Smith","p":5,"al":["smith","william smith","strata smith"]},
-{"n":"Nicolas Steno","p":10,"al":["steno","niels stensen","nicolas steno"]},
-{"n":"Charles Lyell","p":10,"al":["lyell","charles lyell"]},
-{"n":"James Hutton","p":15,"al":["hutton","james hutton"]},
-{"n":"Georges Cuvier","p":25,"al":["cuvier","georges cuvier"]},
-{"n":"Abraham Werner","p":30,"al":["werner","abraham werner"]},
-{"n":"Adam Sedgwick","p":40,"al":["sedgwick","adam sedgwick"]},
-{"n":"Roderick Murchison","p":40,"al":["murchison","roderick murchison"]},
-{"n":"Gideon Mantell","p":45,"al":["mantell","gideon mantell"]},
-{"n":"Hugh Miller","p":70,"al":["hugh miller"]},
-{"n":"Giovanni Arduino","p":90,"al":["arduino","giovanni arduino"]}]},
-{"id":"p13","q":"Name a famous geology book published before 1900.","themes":["history"],"a":[
-{"n":"Principles of Geology","p":10,"al":["principles of geology","lyell principles","principles"]},
-{"n":"Theory of the Earth","p":25,"al":["theory of the earth","hutton theory"]},
-{"n":"Strata Identified by Organized Fossils","p":70,"al":["strata identified by organized fossils","strata identified","smith 1816"]},
-{"n":"Discours sur les révolutions de la surface du globe","p":85,"al":["discours sur les revolutions","cuvier discours","revolutions of the surface of the globe"]},
-{"n":"Geological Observations on South America","p":90,"al":["geological observations on south america","darwin geology south america"]},
-{"n":"De Solido intra Solidum","p":95,"al":["de solido","prodromus","steno 1669"]}]},
-{"id":"p14","q":"Name a layer or boundary inside the Earth.","themes":["interior"],"a":[
-{"n":"Crust","p":5,"al":["crust","continental crust"]},
-{"n":"Mantle","p":5,"al":["mantle"]},
-{"n":"Core","p":5,"al":["core","earth's core"]},
-{"n":"Lithosphere","p":20,"al":["lithosphere"]},
-{"n":"Outer core","p":25,"al":["outer core"]},
-{"n":"Inner core","p":30,"al":["inner core"]},
-{"n":"Asthenosphere","p":30,"al":["asthenosphere"]},
-{"n":"Moho","p":40,"al":["moho","mohorovicic discontinuity","mohorovicic"]},
-{"n":"Transition zone","p":60,"al":["transition zone","mantle transition zone"]},
-{"n":"Gutenberg discontinuity","p":75,"al":["gutenberg discontinuity","gutenberg"]},
-{"n":"Lehmann discontinuity","p":85,"al":["lehmann discontinuity","lehmann"]},
-{"n":"D double prime layer","p":90,"al":["d double prime","d double prime layer","dpp layer","d layer"]}]},
-{"id":"p15","q":"Name a seismologist or geophysicist who studied Earth’s interior before 1960.","themes":["interior","history"],"a":[
-{"n":"Charles Richter","p":10,"al":["richter","charles richter"]},
-{"n":"Inge Lehmann","p":20,"al":["lehmann","inge lehmann"]},
-{"n":"Beno Gutenberg","p":40,"al":["gutenberg","beno gutenberg"]},
-{"n":"Harold Jeffreys","p":45,"al":["jeffreys","harold jeffreys"]},
-{"n":"Andrija Mohorovičić","p":60,"al":["mohorovicic","andrija mohorovicic","mohorovicic"]},
-{"n":"John Milne","p":70,"al":["milne","john milne"]},
-{"n":"Richard Dixon Oldham","p":85,"al":["oldham","richard oldham","dixon oldham"]},
-{"n":"Emil Wiechert","p":85,"al":["wiechert","emil wiechert"]},
-{"n":"Robert Mallet","p":92,"al":["mallet","robert mallet"]}]},
-{"id":"p16","q":"Name a major tectonic plate.","themes":["tectonics"],"a":[
-{"n":"Pacific","p":5,"al":["pacific","pacific plate"]},
-{"n":"North American","p":5,"al":["north america","north american plate"]},
-{"n":"Eurasian","p":5,"al":["eurasia","eurasian plate"]},
-{"n":"African","p":5,"al":["africa","african plate"]},
-{"n":"Antarctic","p":10,"al":["antarctica","antarctic plate"]},
-{"n":"Indo-Australian","p":10,"al":["indo australian","australian plate","indian plate"]},
-{"n":"South American","p":10,"al":["south america","south american plate"]},
-{"n":"Arabian","p":45,"al":["arabian plate","arabia"]},
-{"n":"Nazca","p":40,"al":["nazca plate"]},
-{"n":"Cocos","p":60,"al":["cocos plate"]},
-{"n":"Somali","p":60,"al":["somali plate"]},
-{"n":"Caribbean","p":65,"al":["caribbean plate"]},
-{"n":"Scotia","p":75,"al":["scotia plate"]},
-{"n":"Philippine Sea","p":80,"al":["philippine sea plate"]},
-{"n":"Juan de Fuca","p":85,"al":["juan de fuca plate","juan de fuca"]}]},
-{"id":"p17","q":"Name a type of fault.","themes":["structure"],"a":[
-{"n":"Normal","p":5,"al":["normal fault","normal"]},
-{"n":"Reverse","p":5,"al":["reverse fault","reverse"]},
-{"n":"Strike-slip","p":5,"al":["strike slip","strike slip fault","lateral fault"]},
-{"n":"Thrust","p":15,"al":["thrust fault","thrust"]},
-{"n":"Oblique","p":25,"al":["oblique","oblique slip"]},
-{"n":"Transform","p":25,"al":["transform fault","transform"]},
-{"n":"Detachment","p":40,"al":["detachment fault","detachment"]},
-{"n":"Listric","p":60,"al":["listric","listric fault"]},
-{"n":"Tear fault","p":70,"al":["tear fault","tear"]},
-{"n":"Growth fault","p":80,"al":["growth fault"]},
-{"n":"Blind thrust","p":85,"al":["blind thrust","blind thrust fault"]}]},
-{"id":"p18","q":"Name a landform carved or left by glaciers.","themes":["glacial"],"a":[
-{"n":"Moraine","p":5,"al":["moraine"]},
-{"n":"Cirque","p":5,"al":["cirque","corrie","cwm"]},
-{"n":"Arête","p":10,"al":["arete","arête","aretes"]},
-{"n":"U-shaped valley","p":10,"al":["u shaped valley","glacial trough","u valley"]},
-{"n":"Fjord","p":15,"al":["fjord","fiord"]},
-{"n":"Horn","p":20,"al":["horn","matterhorn type horn"]},
-{"n":"Drumlin","p":25,"al":["drumlin"]},
-{"n":"Erratic","p":30,"al":["erratic","glacial erratic"]},
-{"n":"Tarn","p":40,"al":["tarn"]},
-{"n":"Roche moutonnée","p":60,"al":["roche moutonnee","roche moutonnée","sheepback"]},
-{"n":"Esker","p":65,"al":["esker"]},
-{"n":"Kame","p":75,"al":["kame"]},
-{"n":"Nunatak","p":85,"al":["nunatak"]}]},
-{"id":"p19","q":"Name a glaciation or interglacial of the Quaternary.","themes":["glacial"],"a":[
-{"n":"Wisconsin","p":25,"al":["wisconsin","wisconsinan"]},
-{"n":"Devensian","p":35,"al":["devensian"]},
-{"n":"Würm","p":30,"al":["wurm","würm","wurmian"]},
-{"n":"Saalian","p":55,"al":["saalian","riss"]},
-{"n":"Eemian","p":60,"al":["eemian","last interglacial"]},
-{"n":"Mindel","p":70,"al":["mindel"]},
-{"n":"Elsterian","p":70,"al":["elsterian"]},
-{"n":"Günz","p":80,"al":["gunz","günz"]},
-{"n":"Holsteinian","p":85,"al":["holsteinian"]},
-{"n":"Cromerian","p":85,"al":["cromerian"]}]},
-{"id":"p20","q":"Name a volcano in Indonesia.","themes":["volcano"],"a":[
-{"n":"Krakatoa","p":5,"al":["krakatoa","krakatau","anak krakatau"]},
-{"n":"Tambora","p":15,"al":["tambora"]},
-{"n":"Toba","p":25,"al":["toba","lake toba","supervolcano"]},
-{"n":"Merapi","p":30,"al":["merapi","mount merapi"]},
-{"n":"Agung","p":40,"al":["agung","gunung agung"]},
-{"n":"Semeru","p":60,"al":["semeru"]},
-{"n":"Kelud","p":70,"al":["kelud"]},
-{"n":"Sinabung","p":80,"al":["sinabung"]},
-{"n":"Ijen","p":85,"al":["ijen","kawah ijen"]},
-{"n":"Rinjani","p":90,"al":["rinjani"]}]},
-{"id":"p21","q":"Name a volcano in Iceland.","themes":["volcano"],"a":[
-{"n":"Hekla","p":10,"al":["hekla"]},
-{"n":"Eyjafjallajökull","p":10,"al":["eyjafjallajokull","eyjafjallajökull","eyjafjalla"]},
-{"n":"Katla","p":25,"al":["katla"]},
-{"n":"Laki","p":35,"al":["laki","lakagigar"]},
-{"n":"Krafla","p":60,"al":["krafla"]},
-{"n":"Grímsvötn","p":50,"al":["grimsvotn","grímsvötn","grimsvoetn"]},
-{"n":"Askja","p":70,"al":["askja"]},
-{"n":"Surtsey","p":75,"al":["surtsey"]},
-{"n":"Bárðarbunga","p":80,"al":["bardarbunga","bárðarbunga"]},
-{"n":"Eldfell","p":85,"al":["eldfell"]}]}
-],
-"maps":[
-{"id":"m01","map":"europe","q":"Drop a pin on Mount Vesuvius.","ll":[40.82,14.43],"name":"Mount Vesuvius, Italy","themes":["volcano"]},
-{"id":"m02","map":"europe","q":"Drop a pin on Mount Etna.","ll":[37.75,15.0],"name":"Mount Etna, Sicily","themes":["volcano"]},
-{"id":"m03","map":"europe","q":"Drop a pin on Santorini, the drowned caldera of Thera.","ll":[36.4,25.4],"name":"Santorini, Greece","themes":["volcano"]},
-{"id":"m04","map":"europe","q":"Drop a pin on the Puy de Dôme, a dormant volcano in the Massif Central.","ll":[45.77,2.96],"name":"Puy de Dôme, France","themes":["volcano"]},
-{"id":"m05","map":"europe","q":"Drop a pin on Siccar Point, where James Hutton saw an unconformity.","ll":[55.96,-2.27],"name":"Siccar Point, Scotland","themes":["outcrop","uk","history"]},
-{"id":"m06","map":"europe","q":"Drop a pin on the Giant’s Causeway of basalt columns.","ll":[55.24,-6.51],"name":"Giant’s Causeway, Northern Ireland","themes":["outcrop","uk"]},
-{"id":"m07","map":"europe","q":"Drop a pin on the Messel Pit, a Eocene fossil lake.","ll":[49.87,8.77],"name":"Messel Pit, Germany","themes":["fossils"]},
-{"id":"m08","map":"europe","q":"Drop a pin on Solnhofen, home of the famous Jurassic limestone plates.","ll":[48.88,10.99],"name":"Solnhofen, Germany","themes":["fossils"]},
-{"id":"m09","map":"europe","q":"Drop a pin on the Jura Mountains, the type locality of the Jurassic.","ll":[46.8,6.4],"name":"Jura Mountains, Switzerland and France","themes":["typeloc","periods"]},
-{"id":"m10","map":"europe","q":"Drop a pin on Devon, the type locality of the Devonian.","ll":[50.52,-3.9],"name":"Devon, England","themes":["typeloc","periods"]},
-{"id":"m11","map":"europe","q":"Drop a pin on Bala, in the Ordovician type area of North Wales.","ll":[52.91,-3.6],"name":"Bala, Wales","themes":["typeloc","periods"]},
-{"id":"m12","map":"americas","q":"Drop a pin on the Burgess Shale in the Canadian Rockies.","ll":[51.41,-116.44],"name":"Burgess Shale, British Columbia","themes":["fossils"]},
-{"id":"m13","map":"americas","q":"Drop a pin on Mount St Helens, which erupted in 1980.","ll":[46.2,-122.18],"name":"Mount St Helens, Washington","themes":["volcano"]},
-{"id":"m14","map":"americas","q":"Drop a pin on Popocatépetl, near Mexico City.","ll":[19.02,-98.62],"name":"Popocatépetl, Mexico","themes":["volcano"]},
-{"id":"m15","map":"americas","q":"Drop a pin on the Chicxulub crater, the end-Cretaceous impact site.","ll":[21.4,-89.52],"name":"Chicxulub crater, Mexico","themes":["impact"]},
-{"id":"m16","map":"world","q":"Drop a pin on Mount Fuji.","ll":[35.36,138.73],"name":"Mount Fuji, Japan","themes":["volcano"]},
-{"id":"m17","map":"world","q":"Drop a pin on Krakatoa.","ll":[-6.1,105.42],"name":"Krakatoa, Indonesia","themes":["volcano"]},
-{"id":"m18","map":"world","q":"Drop a pin on Tambora, whose 1815 eruption cooled the world.","ll":[-8.25,117.99],"name":"Tambora, Indonesia","themes":["volcano"]},
-{"id":"m19","map":"world","q":"Drop a pin on Mount Pinatubo.","ll":[15.13,120.35],"name":"Mount Pinatubo, Philippines","themes":["volcano"]},
-{"id":"m20","map":"world","q":"Pin a country with a volcano that erupted in the last 100 years.","countries":{"Indonesia":5,"Japan":10,"Italy":10,"Philippines":15,"United States":15,"Mexico":20,"Iceland":35,"Chile":35,"Colombia":55,"Ecuador":40,"Guatemala":45,"New Zealand":40,"Papua New Guinea":60,"Ethiopia":85},"themes":["volcano"]},
-{"id":"m21","map":"world","q":"Pin a country with a famous outcrop of Ediacaran or Cambrian fossils.","countries":{"Canada":5,"Australia":15,"China":35,"Russia":40,"Namibia":60,"United Kingdom":75},"themes":["fossils"]}
-],
-"riders":[
-{"id":"r01","name":"Mary Anning","al":["anning","mary anning"],"clues":["Found a huge ichthyosaur skeleton on the Dorset coast in 1811.","Her finds helped establish that extinction was real.","Lyme Regis is on the Jurassic Coast.","Sold fossils to tourists to support her family.","Born in Lyme Regis in 1799."]},
-{"id":"r02","name":"William Smith","al":["smith","william smith","strata smith"],"clues":["Realised rock layers could be identified by their fossils.","Published a geological map of England and Wales in 1815.","Worked as a canal surveyor, cutting through rock layers.","Nicknamed Strata Smith.","Born in Oxfordshire in 1769."]},
-{"id":"r03","name":"James Hutton","al":["hutton","james hutton"],"clues":["Trained as a doctor before turning to farming and chemistry.","His 1788 book Theory of the Earth argued for deep time.","His unconformity at Siccar Point is a famous example.","Often called the Father of Modern Geology.","Born in Edinburgh in 1726."]},
-{"id":"r04","name":"Alfred Wegener","al":["wegener","alfred wegener"],"clues":["Wrote The Origin of Continents and Oceans in 1915.","Proposed in 1912 that the continents had once been joined.","His idea of continental drift was rejected for decades.","Died on an expedition across the Greenland ice sheet in 1930.","Trained in astronomy and meteorology in Berlin."]},
-{"id":"r05","name":"Inge Lehmann","al":["lehmann","inge lehmann"],"clues":["Her 1936 paper overturned an old model of Earth’s core.","Her name is on a boundary inside the Earth.","Worked out from seismic waves that Earth has a solid inner core.","Lived to be over a hundred.","Danish seismologist, born in Copenhagen in 1888."]},
-{"id":"r06","name":"Marie Tharp","al":["tharp","marie tharp"],"clues":["Her 1950s maps showed a rift valley running down the Atlantic.","Worked with Bruce Heezen at Columbia University.","Her work helped support plate tectonics.","Mapped the ocean floor using soundings collected at sea.","Born in Michigan in 1920."]},
-{"id":"r07","name":"Nicolas Steno","al":["steno","nicolas steno","niels stensen"],"clues":["Beatified by the Catholic Church in 1988.","Later became a bishop.","Formulated the laws of superposition and original horizontality.","Studied shark teeth, which he called tongue stones.","Born in Copenhagen in 1638."]},
-{"id":"r08","name":"Charles Lyell","al":["lyell","charles lyell"],"clues":["Coined the terms Eocene, Miocene and Pliocene.","His Principles of Geology argued for slow, gradual change.","Trained as a lawyer before turning to geology.","Hugely influenced Charles Darwin.","Born in Angus, Scotland, in 1797."]},
-{"id":"r09","name":"Diamond","al":["diamond","the diamond"],"clues":["Forms roughly 150 km or more below the surface.","Carried up to the surface by kimberlite eruptions.","Scores 10 on Mohs’ scale.","Its name comes from the Greek for unconquerable.","Made of pure carbon."]},
-{"id":"r10","name":"Obsidian","al":["obsidian","volcanic glass"],"clues":["Forms when lava cools so fast that crystals cannot grow.","Sharp flakes of it were used as blades by early toolmakers.","Found in volcanic regions around the world.","Usually black and glassy.","Is a volcanic rock."]},
-{"id":"r11","name":"Gypsum","al":["gypsum"],"clues":["Forms when shallow seas evaporate.","Its clear variety is called selenite.","Heated, it becomes plaster of Paris.","Can be scratched with a fingernail.","Scores 2 on Mohs’ scale."]},
-{"id":"r12","name":"Halite","al":["halite","rock salt"],"clues":["Thick beds formed in the Mediterranean during the Messinian salinity crisis.","Dissolves easily in water.","Its crystals are cubes.","Is the mineral behind table salt.","Tastes salty."]}
-]
+ "prompts": [
+  {
+   "id": "p01",
+   "q": "Name a mineral that scores 7 or more on Mohs’ scale.",
+   "themes": [
+    "minerals"
+   ],
+   "a": [
+    {
+     "n": "Quartz",
+     "p": 5,
+     "al": [
+      "quartz",
+      "rock crystal"
+     ]
+    },
+    {
+     "n": "Diamond",
+     "p": 10,
+     "al": [
+      "diamond",
+      "carbon"
+     ]
+    },
+    {
+     "n": "Topaz",
+     "p": 15,
+     "al": [
+      "topaz"
+     ]
+    },
+    {
+     "n": "Garnet",
+     "p": 25,
+     "al": [
+      "garnet",
+      "almandine",
+      "pyrope"
+     ]
+    },
+    {
+     "n": "Corundum",
+     "p": 30,
+     "al": [
+      "corundum",
+      "ruby",
+      "sapphire",
+      "emery"
+     ]
+    },
+    {
+     "n": "Beryl",
+     "p": 40,
+     "al": [
+      "beryl",
+      "emerald",
+      "aquamarine",
+      "morganite"
+     ]
+    },
+    {
+     "n": "Zircon",
+     "p": 60,
+     "al": [
+      "zircon"
+     ]
+    },
+    {
+     "n": "Tourmaline",
+     "p": 55,
+     "al": [
+      "tourmaline",
+      "schorl",
+      "elbaite"
+     ]
+    },
+    {
+     "n": "Spinel",
+     "p": 70,
+     "al": [
+      "spinel"
+     ]
+    },
+    {
+     "n": "Chrysoberyl",
+     "p": 90,
+     "al": [
+      "chrysoberyl",
+      "alexandrite",
+      "cymophane"
+     ]
+    },
+    {
+     "n": "Moissanite",
+     "p": 95,
+     "al": [
+      "moissanite",
+      "silicon carbide"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "q": "Name a mineral with a Mohs hardness of 3 or 4.",
+   "themes": [
+    "minerals"
+   ],
+   "a": [
+    {
+     "n": "Calcite",
+     "p": 10,
+     "al": [
+      "calcite",
+      "iceland spar"
+     ]
+    },
+    {
+     "n": "Fluorite",
+     "p": 10,
+     "al": [
+      "fluorite",
+      "fluorspar",
+      "fluor"
+     ]
+    },
+    {
+     "n": "Malachite",
+     "p": 25,
+     "al": [
+      "malachite"
+     ]
+    },
+    {
+     "n": "Azurite",
+     "p": 40,
+     "al": [
+      "azurite"
+     ]
+    },
+    {
+     "n": "Sphalerite",
+     "p": 35,
+     "al": [
+      "sphalerite",
+      "zinc blende",
+      "blende"
+     ]
+    },
+    {
+     "n": "Chalcopyrite",
+     "p": 65,
+     "al": [
+      "chalcopyrite",
+      "copper pyrites"
+     ]
+    },
+    {
+     "n": "Rhodochrosite",
+     "p": 60,
+     "al": [
+      "rhodochrosite",
+      "inca rose"
+     ]
+    },
+    {
+     "n": "Aragonite",
+     "p": 70,
+     "al": [
+      "aragonite"
+     ]
+    },
+    {
+     "n": "Siderite",
+     "p": 80,
+     "al": [
+      "siderite",
+      "chalybite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "q": "Name a geological period of the Palaeozoic era.",
+   "themes": [
+    "periods"
+   ],
+   "a": [
+    {
+     "n": "Cambrian",
+     "p": 5,
+     "al": [
+      "cambrian"
+     ]
+    },
+    {
+     "n": "Ordovician",
+     "p": 10,
+     "al": [
+      "ordovician"
+     ]
+    },
+    {
+     "n": "Silurian",
+     "p": 15,
+     "al": [
+      "silurian"
+     ]
+    },
+    {
+     "n": "Devonian",
+     "p": 10,
+     "al": [
+      "devonian"
+     ]
+    },
+    {
+     "n": "Carboniferous",
+     "p": 15,
+     "al": [
+      "carboniferous",
+      "carbon"
+     ]
+    },
+    {
+     "n": "Permian",
+     "p": 15,
+     "al": [
+      "permian",
+      "perm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "q": "Name a period of the Proterozoic eon.",
+   "themes": [
+    "periods"
+   ],
+   "a": [
+    {
+     "n": "Ediacaran",
+     "p": 40,
+     "al": [
+      "ediacaran",
+      "vendian"
+     ]
+    },
+    {
+     "n": "Cryogenian",
+     "p": 70,
+     "al": [
+      "cryogenian",
+      "snowball earth period"
+     ]
+    },
+    {
+     "n": "Tonian",
+     "p": 85,
+     "al": [
+      "tonian"
+     ]
+    },
+    {
+     "n": "Stenian",
+     "p": 95,
+     "al": [
+      "stenian"
+     ]
+    },
+    {
+     "n": "Ectasian",
+     "p": 98,
+     "al": [
+      "ectasian"
+     ]
+    },
+    {
+     "n": "Calymmian",
+     "p": 98,
+     "al": [
+      "calymmian"
+     ]
+    },
+    {
+     "n": "Statherian",
+     "p": 98,
+     "al": [
+      "statherian"
+     ]
+    },
+    {
+     "n": "Orosirian",
+     "p": 98,
+     "al": [
+      "orosirian"
+     ]
+    },
+    {
+     "n": "Rhyacian",
+     "p": 98,
+     "al": [
+      "rhyacian"
+     ]
+    },
+    {
+     "n": "Siderian",
+     "p": 98,
+     "al": [
+      "siderian"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "q": "Name a mass extinction event in Earth history.",
+   "themes": [
+    "extinction"
+   ],
+   "a": [
+    {
+     "n": "End-Permian",
+     "p": 5,
+     "al": [
+      "great dying",
+      "permian triassic",
+      "p t",
+      "permian extinction",
+      "end permian",
+      "p-t"
+     ]
+    },
+    {
+     "n": "End-Cretaceous",
+     "p": 5,
+     "al": [
+      "k pg",
+      "k-pg",
+      "cretaceous palaeogene",
+      "cretaceous paleogene",
+      "k t",
+      "chicxulub",
+      "dinosaur extinction",
+      "end cretaceous"
+     ]
+    },
+    {
+     "n": "End-Triassic",
+     "p": 25,
+     "al": [
+      "triassic jurassic",
+      "tj",
+      "end triassic"
+     ]
+    },
+    {
+     "n": "Late Devonian",
+     "p": 40,
+     "al": [
+      "kellwasser",
+      "frasnian famennian",
+      "late devonian"
+     ]
+    },
+    {
+     "n": "End-Ordovician",
+     "p": 45,
+     "al": [
+      "ordovician silurian",
+      "hirnantian",
+      "end ordovician"
+     ]
+    },
+    {
+     "n": "Pleistocene megafauna",
+     "p": 60,
+     "al": [
+      "megafauna",
+      "ice age extinction",
+      "megafaunal"
+     ]
+    },
+    {
+     "n": "Capitanian",
+     "p": 75,
+     "al": [
+      "guadalupian",
+      "capitanian"
+     ]
+    },
+    {
+     "n": "Toarcian",
+     "p": 80,
+     "al": [
+      "toarcian",
+      "early jurassic event"
+     ]
+    },
+    {
+     "n": "Eocene–Oligocene",
+     "p": 90,
+     "al": [
+      "eocene oligocene",
+      "grande coupure",
+      "eocene extinction"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "q": "Name an animal from the Burgess Shale.",
+   "themes": [
+    "fossils"
+   ],
+   "a": [
+    {
+     "n": "Anomalocaris",
+     "p": 5,
+     "al": [
+      "anomalocaris"
+     ]
+    },
+    {
+     "n": "Marrella",
+     "p": 10,
+     "al": [
+      "marrella"
+     ]
+    },
+    {
+     "n": "Hallucigenia",
+     "p": 20,
+     "al": [
+      "hallucigenia"
+     ]
+    },
+    {
+     "n": "Opabinia",
+     "p": 15,
+     "al": [
+      "opabinia"
+     ]
+    },
+    {
+     "n": "Wiwaxia",
+     "p": 45,
+     "al": [
+      "wiwaxia"
+     ]
+    },
+    {
+     "n": "Pikaia",
+     "p": 50,
+     "al": [
+      "pikaia"
+     ]
+    },
+    {
+     "n": "Canadaspis",
+     "p": 75,
+     "al": [
+      "canadaspis"
+     ]
+    },
+    {
+     "n": "Waptia",
+     "p": 70,
+     "al": [
+      "waptia"
+     ]
+    },
+    {
+     "n": "Yohoia",
+     "p": 80,
+     "al": [
+      "yohoia"
+     ]
+    },
+    {
+     "n": "Sanctacaris",
+     "p": 85,
+     "al": [
+      "sanctacaris"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p07",
+   "q": "Name a famous fossil from the Jurassic Coast of Dorset.",
+   "themes": [
+    "fossils",
+    "uk"
+   ],
+   "a": [
+    {
+     "n": "Ichthyosaur",
+     "p": 5,
+     "al": [
+      "ichthyosaur",
+      "ichthyosaurus",
+      "fish lizard"
+     ]
+    },
+    {
+     "n": "Plesiosaur",
+     "p": 5,
+     "al": [
+      "plesiosaur",
+      "plesiosaurus"
+     ]
+    },
+    {
+     "n": "Ammonite",
+     "p": 10,
+     "al": [
+      "ammonite",
+      "ammonites"
+     ]
+    },
+    {
+     "n": "Pterosaur",
+     "p": 30,
+     "al": [
+      "pterosaur",
+      "pterodactyl"
+     ]
+    },
+    {
+     "n": "Belemnite",
+     "p": 35,
+     "al": [
+      "belemnite",
+      "belemnites",
+      "thunderbolt"
+     ]
+    },
+    {
+     "n": "Crinoid",
+     "p": 40,
+     "al": [
+      "crinoid",
+      "sea lily"
+     ]
+    },
+    {
+     "n": "Lepidotes",
+     "p": 85,
+     "al": [
+      "lepidotes"
+     ]
+    },
+    {
+     "n": "Dapedium",
+     "p": 90,
+     "al": [
+      "dapedium"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p08",
+   "q": "Name a dinosaur named before 1900.",
+   "themes": [
+    "dinosaurs"
+   ],
+   "a": [
+    {
+     "n": "Megalosaurus",
+     "p": 10,
+     "al": [
+      "megalosaurus"
+     ]
+    },
+    {
+     "n": "Iguanodon",
+     "p": 10,
+     "al": [
+      "iguanodon"
+     ]
+    },
+    {
+     "n": "Stegosaurus",
+     "p": 15,
+     "al": [
+      "stegosaurus"
+     ]
+    },
+    {
+     "n": "Allosaurus",
+     "p": 25,
+     "al": [
+      "allosaurus"
+     ]
+    },
+    {
+     "n": "Hylaeosaurus",
+     "p": 35,
+     "al": [
+      "hylaeosaurus"
+     ]
+    },
+    {
+     "n": "Camarasaurus",
+     "p": 40,
+     "al": [
+      "camarasaurus"
+     ]
+    },
+    {
+     "n": "Compsognathus",
+     "p": 45,
+     "al": [
+      "compsognathus"
+     ]
+    },
+    {
+     "n": "Plateosaurus",
+     "p": 50,
+     "al": [
+      "plateosaurus"
+     ]
+    },
+    {
+     "n": "Hadrosaurus",
+     "p": 70,
+     "al": [
+      "hadrosaurus"
+     ]
+    },
+    {
+     "n": "Scelidosaurus",
+     "p": 65,
+     "al": [
+      "scelidosaurus"
+     ]
+    },
+    {
+     "n": "Dryosaurus",
+     "p": 85,
+     "al": [
+      "dryosaurus"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p09",
+   "q": "Name an igneous rock that forms from volcanic lava.",
+   "themes": [
+    "rocks"
+   ],
+   "a": [
+    {
+     "n": "Basalt",
+     "p": 5,
+     "al": [
+      "basalt"
+     ]
+    },
+    {
+     "n": "Andesite",
+     "p": 15,
+     "al": [
+      "andesite"
+     ]
+    },
+    {
+     "n": "Rhyolite",
+     "p": 20,
+     "al": [
+      "rhyolite"
+     ]
+    },
+    {
+     "n": "Obsidian",
+     "p": 30,
+     "al": [
+      "obsidian",
+      "volcanic glass"
+     ]
+    },
+    {
+     "n": "Pumice",
+     "p": 35,
+     "al": [
+      "pumice"
+     ]
+    },
+    {
+     "n": "Dacite",
+     "p": 60,
+     "al": [
+      "dacite"
+     ]
+    },
+    {
+     "n": "Trachyte",
+     "p": 75,
+     "al": [
+      "trachyte"
+     ]
+    },
+    {
+     "n": "Phonolite",
+     "p": 90,
+     "al": [
+      "phonolite",
+      "clinkstone"
+     ]
+    },
+    {
+     "n": "Komatiite",
+     "p": 95,
+     "al": [
+      "komatiite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "q": "Name a sedimentary rock.",
+   "themes": [
+    "rocks"
+   ],
+   "a": [
+    {
+     "n": "Limestone",
+     "p": 3,
+     "al": [
+      "limestone"
+     ]
+    },
+    {
+     "n": "Sandstone",
+     "p": 5,
+     "al": [
+      "sandstone"
+     ]
+    },
+    {
+     "n": "Shale",
+     "p": 5,
+     "al": [
+      "shale"
+     ]
+    },
+    {
+     "n": "Conglomerate",
+     "p": 10,
+     "al": [
+      "conglomerate"
+     ]
+    },
+    {
+     "n": "Chalk",
+     "p": 15,
+     "al": [
+      "chalk"
+     ]
+    },
+    {
+     "n": "Coal",
+     "p": 25,
+     "al": [
+      "coal",
+      "lignite"
+     ]
+    },
+    {
+     "n": "Breccia",
+     "p": 40,
+     "al": [
+      "breccia"
+     ]
+    },
+    {
+     "n": "Rock salt",
+     "p": 50,
+     "al": [
+      "rock salt",
+      "halite rock",
+      "halite"
+     ]
+    },
+    {
+     "n": "Oolite",
+     "p": 55,
+     "al": [
+      "oolite",
+      "oolitic limestone",
+      "oolitic"
+     ]
+    },
+    {
+     "n": "Travertine",
+     "p": 60,
+     "al": [
+      "travertine",
+      "tufa"
+     ]
+    },
+    {
+     "n": "Banded iron formation",
+     "p": 80,
+     "al": [
+      "banded iron formation",
+      "bif",
+      "ironstone"
+     ]
+    },
+    {
+     "n": "Diatomite",
+     "p": 85,
+     "al": [
+      "diatomite",
+      "diatomaceous earth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "q": "Name a metamorphic rock.",
+   "themes": [
+    "rocks"
+   ],
+   "a": [
+    {
+     "n": "Slate",
+     "p": 5,
+     "al": [
+      "slate"
+     ]
+    },
+    {
+     "n": "Marble",
+     "p": 5,
+     "al": [
+      "marble"
+     ]
+    },
+    {
+     "n": "Schist",
+     "p": 10,
+     "al": [
+      "schist"
+     ]
+    },
+    {
+     "n": "Gneiss",
+     "p": 10,
+     "al": [
+      "gneiss"
+     ]
+    },
+    {
+     "n": "Quartzite",
+     "p": 20,
+     "al": [
+      "quartzite"
+     ]
+    },
+    {
+     "n": "Hornfels",
+     "p": 50,
+     "al": [
+      "hornfels"
+     ]
+    },
+    {
+     "n": "Serpentinite",
+     "p": 55,
+     "al": [
+      "serpentinite",
+      "serpentine"
+     ]
+    },
+    {
+     "n": "Eclogite",
+     "p": 65,
+     "al": [
+      "eclogite"
+     ]
+    },
+    {
+     "n": "Amphibolite",
+     "p": 75,
+     "al": [
+      "amphibolite"
+     ]
+    },
+    {
+     "n": "Migmatite",
+     "p": 75,
+     "al": [
+      "migmatite"
+     ]
+    },
+    {
+     "n": "Greenschist",
+     "p": 80,
+     "al": [
+      "greenschist"
+     ]
+    },
+    {
+     "n": "Granulite",
+     "p": 85,
+     "al": [
+      "granulite"
+     ]
+    },
+    {
+     "n": "Mylonite",
+     "p": 88,
+     "al": [
+      "mylonite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "q": "Name a geologist who worked on stratigraphy before 1850.",
+   "themes": [
+    "history",
+    "stratigraphy"
+   ],
+   "a": [
+    {
+     "n": "William Smith",
+     "p": 5,
+     "al": [
+      "smith",
+      "william smith",
+      "strata smith"
+     ]
+    },
+    {
+     "n": "Nicolas Steno",
+     "p": 10,
+     "al": [
+      "steno",
+      "niels stensen",
+      "nicolas steno"
+     ]
+    },
+    {
+     "n": "Charles Lyell",
+     "p": 10,
+     "al": [
+      "lyell",
+      "charles lyell"
+     ]
+    },
+    {
+     "n": "James Hutton",
+     "p": 15,
+     "al": [
+      "hutton",
+      "james hutton"
+     ]
+    },
+    {
+     "n": "Georges Cuvier",
+     "p": 25,
+     "al": [
+      "cuvier",
+      "georges cuvier"
+     ]
+    },
+    {
+     "n": "Abraham Werner",
+     "p": 30,
+     "al": [
+      "werner",
+      "abraham werner"
+     ]
+    },
+    {
+     "n": "Adam Sedgwick",
+     "p": 40,
+     "al": [
+      "sedgwick",
+      "adam sedgwick"
+     ]
+    },
+    {
+     "n": "Roderick Murchison",
+     "p": 40,
+     "al": [
+      "murchison",
+      "roderick murchison"
+     ]
+    },
+    {
+     "n": "Gideon Mantell",
+     "p": 45,
+     "al": [
+      "mantell",
+      "gideon mantell"
+     ]
+    },
+    {
+     "n": "Hugh Miller",
+     "p": 70,
+     "al": [
+      "hugh miller"
+     ]
+    },
+    {
+     "n": "Giovanni Arduino",
+     "p": 90,
+     "al": [
+      "arduino",
+      "giovanni arduino"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "q": "Name a famous geology book published before 1900.",
+   "themes": [
+    "history"
+   ],
+   "a": [
+    {
+     "n": "Principles of Geology",
+     "p": 10,
+     "al": [
+      "principles of geology",
+      "lyell principles",
+      "principles"
+     ]
+    },
+    {
+     "n": "Theory of the Earth",
+     "p": 25,
+     "al": [
+      "theory of the earth",
+      "hutton theory"
+     ]
+    },
+    {
+     "n": "Strata Identified by Organized Fossils",
+     "p": 70,
+     "al": [
+      "strata identified by organized fossils",
+      "strata identified",
+      "smith 1816"
+     ]
+    },
+    {
+     "n": "Discours sur les révolutions de la surface du globe",
+     "p": 85,
+     "al": [
+      "discours sur les revolutions",
+      "cuvier discours",
+      "revolutions of the surface of the globe"
+     ]
+    },
+    {
+     "n": "Geological Observations on South America",
+     "p": 90,
+     "al": [
+      "geological observations on south america",
+      "darwin geology south america"
+     ]
+    },
+    {
+     "n": "De Solido intra Solidum",
+     "p": 95,
+     "al": [
+      "de solido",
+      "prodromus",
+      "steno 1669"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "q": "Name a layer or boundary inside the Earth.",
+   "themes": [
+    "interior"
+   ],
+   "a": [
+    {
+     "n": "Crust",
+     "p": 5,
+     "al": [
+      "crust",
+      "continental crust"
+     ]
+    },
+    {
+     "n": "Mantle",
+     "p": 5,
+     "al": [
+      "mantle"
+     ]
+    },
+    {
+     "n": "Core",
+     "p": 5,
+     "al": [
+      "core",
+      "earth's core"
+     ]
+    },
+    {
+     "n": "Lithosphere",
+     "p": 20,
+     "al": [
+      "lithosphere"
+     ]
+    },
+    {
+     "n": "Outer core",
+     "p": 25,
+     "al": [
+      "outer core"
+     ]
+    },
+    {
+     "n": "Inner core",
+     "p": 30,
+     "al": [
+      "inner core"
+     ]
+    },
+    {
+     "n": "Asthenosphere",
+     "p": 30,
+     "al": [
+      "asthenosphere"
+     ]
+    },
+    {
+     "n": "Moho",
+     "p": 40,
+     "al": [
+      "moho",
+      "mohorovicic discontinuity",
+      "mohorovicic"
+     ]
+    },
+    {
+     "n": "Transition zone",
+     "p": 60,
+     "al": [
+      "transition zone",
+      "mantle transition zone"
+     ]
+    },
+    {
+     "n": "Gutenberg discontinuity",
+     "p": 75,
+     "al": [
+      "gutenberg discontinuity",
+      "gutenberg"
+     ]
+    },
+    {
+     "n": "Lehmann discontinuity",
+     "p": 85,
+     "al": [
+      "lehmann discontinuity",
+      "lehmann"
+     ]
+    },
+    {
+     "n": "D double prime layer",
+     "p": 90,
+     "al": [
+      "d double prime",
+      "d double prime layer",
+      "dpp layer",
+      "d layer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "q": "Name a seismologist or geophysicist who studied Earth’s interior before 1960.",
+   "themes": [
+    "interior",
+    "history"
+   ],
+   "a": [
+    {
+     "n": "Charles Richter",
+     "p": 10,
+     "al": [
+      "richter",
+      "charles richter"
+     ]
+    },
+    {
+     "n": "Inge Lehmann",
+     "p": 20,
+     "al": [
+      "lehmann",
+      "inge lehmann"
+     ]
+    },
+    {
+     "n": "Beno Gutenberg",
+     "p": 40,
+     "al": [
+      "gutenberg",
+      "beno gutenberg"
+     ]
+    },
+    {
+     "n": "Harold Jeffreys",
+     "p": 45,
+     "al": [
+      "jeffreys",
+      "harold jeffreys"
+     ]
+    },
+    {
+     "n": "Andrija Mohorovičić",
+     "p": 60,
+     "al": [
+      "mohorovicic",
+      "andrija mohorovicic",
+      "mohorovicic"
+     ]
+    },
+    {
+     "n": "John Milne",
+     "p": 70,
+     "al": [
+      "milne",
+      "john milne"
+     ]
+    },
+    {
+     "n": "Richard Dixon Oldham",
+     "p": 85,
+     "al": [
+      "oldham",
+      "richard oldham",
+      "dixon oldham"
+     ]
+    },
+    {
+     "n": "Emil Wiechert",
+     "p": 85,
+     "al": [
+      "wiechert",
+      "emil wiechert"
+     ]
+    },
+    {
+     "n": "Robert Mallet",
+     "p": 92,
+     "al": [
+      "mallet",
+      "robert mallet"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "q": "Name a major tectonic plate.",
+   "themes": [
+    "tectonics"
+   ],
+   "a": [
+    {
+     "n": "Pacific",
+     "p": 5,
+     "al": [
+      "pacific",
+      "pacific plate"
+     ]
+    },
+    {
+     "n": "North American",
+     "p": 5,
+     "al": [
+      "north america",
+      "north american plate"
+     ]
+    },
+    {
+     "n": "Eurasian",
+     "p": 5,
+     "al": [
+      "eurasia",
+      "eurasian plate"
+     ]
+    },
+    {
+     "n": "African",
+     "p": 5,
+     "al": [
+      "africa",
+      "african plate"
+     ]
+    },
+    {
+     "n": "Antarctic",
+     "p": 10,
+     "al": [
+      "antarctica",
+      "antarctic plate"
+     ]
+    },
+    {
+     "n": "Indo-Australian",
+     "p": 10,
+     "al": [
+      "indo australian",
+      "australian plate",
+      "indian plate"
+     ]
+    },
+    {
+     "n": "South American",
+     "p": 10,
+     "al": [
+      "south america",
+      "south american plate"
+     ]
+    },
+    {
+     "n": "Arabian",
+     "p": 45,
+     "al": [
+      "arabian plate",
+      "arabia"
+     ]
+    },
+    {
+     "n": "Nazca",
+     "p": 40,
+     "al": [
+      "nazca plate"
+     ]
+    },
+    {
+     "n": "Cocos",
+     "p": 60,
+     "al": [
+      "cocos plate"
+     ]
+    },
+    {
+     "n": "Somali",
+     "p": 60,
+     "al": [
+      "somali plate"
+     ]
+    },
+    {
+     "n": "Caribbean",
+     "p": 65,
+     "al": [
+      "caribbean plate"
+     ]
+    },
+    {
+     "n": "Scotia",
+     "p": 75,
+     "al": [
+      "scotia plate"
+     ]
+    },
+    {
+     "n": "Philippine Sea",
+     "p": 80,
+     "al": [
+      "philippine sea plate"
+     ]
+    },
+    {
+     "n": "Juan de Fuca",
+     "p": 85,
+     "al": [
+      "juan de fuca plate",
+      "juan de fuca"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p17",
+   "q": "Name a type of fault.",
+   "themes": [
+    "structure"
+   ],
+   "a": [
+    {
+     "n": "Normal",
+     "p": 5,
+     "al": [
+      "normal fault",
+      "normal"
+     ]
+    },
+    {
+     "n": "Reverse",
+     "p": 5,
+     "al": [
+      "reverse fault",
+      "reverse"
+     ]
+    },
+    {
+     "n": "Strike-slip",
+     "p": 5,
+     "al": [
+      "strike slip",
+      "strike slip fault",
+      "lateral fault"
+     ]
+    },
+    {
+     "n": "Thrust",
+     "p": 15,
+     "al": [
+      "thrust fault",
+      "thrust"
+     ]
+    },
+    {
+     "n": "Oblique",
+     "p": 25,
+     "al": [
+      "oblique",
+      "oblique slip"
+     ]
+    },
+    {
+     "n": "Transform",
+     "p": 25,
+     "al": [
+      "transform fault",
+      "transform"
+     ]
+    },
+    {
+     "n": "Detachment",
+     "p": 40,
+     "al": [
+      "detachment fault",
+      "detachment"
+     ]
+    },
+    {
+     "n": "Listric",
+     "p": 60,
+     "al": [
+      "listric",
+      "listric fault"
+     ]
+    },
+    {
+     "n": "Tear fault",
+     "p": 70,
+     "al": [
+      "tear fault",
+      "tear"
+     ]
+    },
+    {
+     "n": "Growth fault",
+     "p": 80,
+     "al": [
+      "growth fault"
+     ]
+    },
+    {
+     "n": "Blind thrust",
+     "p": 85,
+     "al": [
+      "blind thrust",
+      "blind thrust fault"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p18",
+   "q": "Name a landform carved or left by glaciers.",
+   "themes": [
+    "glacial"
+   ],
+   "a": [
+    {
+     "n": "Moraine",
+     "p": 5,
+     "al": [
+      "moraine"
+     ]
+    },
+    {
+     "n": "Cirque",
+     "p": 5,
+     "al": [
+      "cirque",
+      "corrie",
+      "cwm"
+     ]
+    },
+    {
+     "n": "Arête",
+     "p": 10,
+     "al": [
+      "arete",
+      "arête",
+      "aretes"
+     ]
+    },
+    {
+     "n": "U-shaped valley",
+     "p": 10,
+     "al": [
+      "u shaped valley",
+      "glacial trough",
+      "u valley"
+     ]
+    },
+    {
+     "n": "Fjord",
+     "p": 15,
+     "al": [
+      "fjord",
+      "fiord"
+     ]
+    },
+    {
+     "n": "Horn",
+     "p": 20,
+     "al": [
+      "horn",
+      "matterhorn type horn"
+     ]
+    },
+    {
+     "n": "Drumlin",
+     "p": 25,
+     "al": [
+      "drumlin"
+     ]
+    },
+    {
+     "n": "Erratic",
+     "p": 30,
+     "al": [
+      "erratic",
+      "glacial erratic"
+     ]
+    },
+    {
+     "n": "Tarn",
+     "p": 40,
+     "al": [
+      "tarn"
+     ]
+    },
+    {
+     "n": "Roche moutonnée",
+     "p": 60,
+     "al": [
+      "roche moutonnee",
+      "roche moutonnée",
+      "sheepback"
+     ]
+    },
+    {
+     "n": "Esker",
+     "p": 65,
+     "al": [
+      "esker"
+     ]
+    },
+    {
+     "n": "Kame",
+     "p": 75,
+     "al": [
+      "kame"
+     ]
+    },
+    {
+     "n": "Nunatak",
+     "p": 85,
+     "al": [
+      "nunatak"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p19",
+   "q": "Name a glaciation or interglacial of the Quaternary.",
+   "themes": [
+    "glacial"
+   ],
+   "a": [
+    {
+     "n": "Wisconsin",
+     "p": 25,
+     "al": [
+      "wisconsin",
+      "wisconsinan"
+     ]
+    },
+    {
+     "n": "Devensian",
+     "p": 35,
+     "al": [
+      "devensian"
+     ]
+    },
+    {
+     "n": "Würm",
+     "p": 30,
+     "al": [
+      "wurm",
+      "würm",
+      "wurmian"
+     ]
+    },
+    {
+     "n": "Saalian",
+     "p": 55,
+     "al": [
+      "saalian",
+      "riss"
+     ]
+    },
+    {
+     "n": "Eemian",
+     "p": 60,
+     "al": [
+      "eemian",
+      "last interglacial"
+     ]
+    },
+    {
+     "n": "Mindel",
+     "p": 70,
+     "al": [
+      "mindel"
+     ]
+    },
+    {
+     "n": "Elsterian",
+     "p": 70,
+     "al": [
+      "elsterian"
+     ]
+    },
+    {
+     "n": "Günz",
+     "p": 80,
+     "al": [
+      "gunz",
+      "günz"
+     ]
+    },
+    {
+     "n": "Holsteinian",
+     "p": 85,
+     "al": [
+      "holsteinian"
+     ]
+    },
+    {
+     "n": "Cromerian",
+     "p": 85,
+     "al": [
+      "cromerian"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p20",
+   "q": "Name a volcano in Indonesia.",
+   "themes": [
+    "volcano"
+   ],
+   "a": [
+    {
+     "n": "Krakatoa",
+     "p": 5,
+     "al": [
+      "krakatoa",
+      "krakatau",
+      "anak krakatau"
+     ]
+    },
+    {
+     "n": "Tambora",
+     "p": 15,
+     "al": [
+      "tambora"
+     ]
+    },
+    {
+     "n": "Toba",
+     "p": 25,
+     "al": [
+      "toba",
+      "lake toba",
+      "supervolcano"
+     ]
+    },
+    {
+     "n": "Merapi",
+     "p": 30,
+     "al": [
+      "merapi",
+      "mount merapi"
+     ]
+    },
+    {
+     "n": "Agung",
+     "p": 40,
+     "al": [
+      "agung",
+      "gunung agung"
+     ]
+    },
+    {
+     "n": "Semeru",
+     "p": 60,
+     "al": [
+      "semeru"
+     ]
+    },
+    {
+     "n": "Kelud",
+     "p": 70,
+     "al": [
+      "kelud"
+     ]
+    },
+    {
+     "n": "Sinabung",
+     "p": 80,
+     "al": [
+      "sinabung"
+     ]
+    },
+    {
+     "n": "Ijen",
+     "p": 85,
+     "al": [
+      "ijen",
+      "kawah ijen"
+     ]
+    },
+    {
+     "n": "Rinjani",
+     "p": 90,
+     "al": [
+      "rinjani"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p21",
+   "q": "Name a volcano in Iceland.",
+   "themes": [
+    "volcano"
+   ],
+   "a": [
+    {
+     "n": "Hekla",
+     "p": 10,
+     "al": [
+      "hekla"
+     ]
+    },
+    {
+     "n": "Eyjafjallajökull",
+     "p": 10,
+     "al": [
+      "eyjafjallajokull",
+      "eyjafjallajökull",
+      "eyjafjalla"
+     ]
+    },
+    {
+     "n": "Katla",
+     "p": 25,
+     "al": [
+      "katla"
+     ]
+    },
+    {
+     "n": "Laki",
+     "p": 35,
+     "al": [
+      "laki",
+      "lakagigar"
+     ]
+    },
+    {
+     "n": "Krafla",
+     "p": 60,
+     "al": [
+      "krafla"
+     ]
+    },
+    {
+     "n": "Grímsvötn",
+     "p": 50,
+     "al": [
+      "grimsvotn",
+      "grímsvötn",
+      "grimsvoetn"
+     ]
+    },
+    {
+     "n": "Askja",
+     "p": 70,
+     "al": [
+      "askja"
+     ]
+    },
+    {
+     "n": "Surtsey",
+     "p": 75,
+     "al": [
+      "surtsey"
+     ]
+    },
+    {
+     "n": "Bárðarbunga",
+     "p": 80,
+     "al": [
+      "bardarbunga",
+      "bárðarbunga"
+     ]
+    },
+    {
+     "n": "Eldfell",
+     "p": 85,
+     "al": [
+      "eldfell"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p22",
+   "q": "Name a feldspar mineral.",
+   "themes": [
+    "silicates"
+   ],
+   "a": [
+    {
+     "n": "Orthoclase",
+     "p": 10,
+     "al": [
+      "orthoclase",
+      "k feldspar",
+      "potassium feldspar"
+     ]
+    },
+    {
+     "n": "Albite",
+     "p": 10,
+     "al": [
+      "albite"
+     ]
+    },
+    {
+     "n": "Microcline",
+     "p": 25,
+     "al": [
+      "microcline"
+     ]
+    },
+    {
+     "n": "Sanidine",
+     "p": 40,
+     "al": [
+      "sanidine"
+     ]
+    },
+    {
+     "n": "Anorthite",
+     "p": 30,
+     "al": [
+      "anorthite"
+     ]
+    },
+    {
+     "n": "Labradorite",
+     "p": 35,
+     "al": [
+      "labradorite"
+     ]
+    },
+    {
+     "n": "Oligoclase",
+     "p": 45,
+     "al": [
+      "oligoclase"
+     ]
+    },
+    {
+     "n": "Bytownite",
+     "p": 60,
+     "al": [
+      "bytownite"
+     ]
+    },
+    {
+     "n": "Celsian",
+     "p": 95,
+     "al": [
+      "celsian"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p23",
+   "q": "Name a member of the garnet group.",
+   "themes": [
+    "silicates"
+   ],
+   "a": [
+    {
+     "n": "Almandine",
+     "p": 10,
+     "al": [
+      "almandine",
+      "almandite"
+     ]
+    },
+    {
+     "n": "Pyrope",
+     "p": 20,
+     "al": [
+      "pyrope"
+     ]
+    },
+    {
+     "n": "Grossular",
+     "p": 30,
+     "al": [
+      "grossular",
+      "grossularite",
+      "hessonite"
+     ]
+    },
+    {
+     "n": "Andradite",
+     "p": 40,
+     "al": [
+      "andradite",
+      "demantoid"
+     ]
+    },
+    {
+     "n": "Spessartine",
+     "p": 50,
+     "al": [
+      "spessartine",
+      "spessartite"
+     ]
+    },
+    {
+     "n": "Uvarovite",
+     "p": 85,
+     "al": [
+      "uvarovite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p24",
+   "q": "Name a pyroxene mineral.",
+   "themes": [
+    "silicates"
+   ],
+   "a": [
+    {
+     "n": "Augite",
+     "p": 10,
+     "al": [
+      "augite"
+     ]
+    },
+    {
+     "n": "Diopside",
+     "p": 15,
+     "al": [
+      "diopside"
+     ]
+    },
+    {
+     "n": "Enstatite",
+     "p": 25,
+     "al": [
+      "enstatite"
+     ]
+    },
+    {
+     "n": "Jadeite",
+     "p": 30,
+     "al": [
+      "jadeite",
+      "jade"
+     ]
+    },
+    {
+     "n": "Hedenbergite",
+     "p": 45,
+     "al": [
+      "hedenbergite"
+     ]
+    },
+    {
+     "n": "Spodumene",
+     "p": 40,
+     "al": [
+      "spodumene",
+      "kunzite"
+     ]
+    },
+    {
+     "n": "Aegirine",
+     "p": 60,
+     "al": [
+      "aegirine",
+      "aegirite"
+     ]
+    },
+    {
+     "n": "Omphacite",
+     "p": 70,
+     "al": [
+      "omphacite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p25",
+   "q": "Name a mica mineral.",
+   "themes": [
+    "silicates"
+   ],
+   "a": [
+    {
+     "n": "Muscovite",
+     "p": 5,
+     "al": [
+      "muscovite",
+      "white mica"
+     ]
+    },
+    {
+     "n": "Biotite",
+     "p": 5,
+     "al": [
+      "biotite"
+     ]
+    },
+    {
+     "n": "Phlogopite",
+     "p": 35,
+     "al": [
+      "phlogopite"
+     ]
+    },
+    {
+     "n": "Lepidolite",
+     "p": 40,
+     "al": [
+      "lepidolite"
+     ]
+    },
+    {
+     "n": "Glauconite",
+     "p": 45,
+     "al": [
+      "glauconite"
+     ]
+    },
+    {
+     "n": "Paragonite",
+     "p": 70,
+     "al": [
+      "paragonite"
+     ]
+    },
+    {
+     "n": "Margarite",
+     "p": 75,
+     "al": [
+      "margarite"
+     ]
+    },
+    {
+     "n": "Celadonite",
+     "p": 85,
+     "al": [
+      "celadonite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p26",
+   "q": "Name a carbonate mineral.",
+   "themes": [
+    "carbonates"
+   ],
+   "a": [
+    {
+     "n": "Calcite",
+     "p": 5,
+     "al": [
+      "calcite"
+     ]
+    },
+    {
+     "n": "Dolomite",
+     "p": 5,
+     "al": [
+      "dolomite mineral"
+     ]
+    },
+    {
+     "n": "Aragonite",
+     "p": 20,
+     "al": [
+      "aragonite"
+     ]
+    },
+    {
+     "n": "Siderite",
+     "p": 25,
+     "al": [
+      "siderite"
+     ]
+    },
+    {
+     "n": "Magnesite",
+     "p": 40,
+     "al": [
+      "magnesite"
+     ]
+    },
+    {
+     "n": "Cerussite",
+     "p": 60,
+     "al": [
+      "cerussite"
+     ]
+    },
+    {
+     "n": "Smithsonite",
+     "p": 55,
+     "al": [
+      "smithsonite"
+     ]
+    },
+    {
+     "n": "Witherite",
+     "p": 85,
+     "al": [
+      "witherite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p27",
+   "q": "Name a sulfide mineral.",
+   "themes": [
+    "sulfides"
+   ],
+   "a": [
+    {
+     "n": "Pyrite",
+     "p": 5,
+     "al": [
+      "pyrite",
+      "fools gold",
+      "fool’s gold"
+     ]
+    },
+    {
+     "n": "Galena",
+     "p": 10,
+     "al": [
+      "galena"
+     ]
+    },
+    {
+     "n": "Sphalerite",
+     "p": 15,
+     "al": [
+      "sphalerite",
+      "blende"
+     ]
+    },
+    {
+     "n": "Chalcopyrite",
+     "p": 15,
+     "al": [
+      "chalcopyrite"
+     ]
+    },
+    {
+     "n": "Molybdenite",
+     "p": 40,
+     "al": [
+      "molybdenite"
+     ]
+    },
+    {
+     "n": "Cinnabar",
+     "p": 50,
+     "al": [
+      "cinnabar"
+     ]
+    },
+    {
+     "n": "Stibnite",
+     "p": 60,
+     "al": [
+      "stibnite"
+     ]
+    },
+    {
+     "n": "Arsenopyrite",
+     "p": 70,
+     "al": [
+      "arsenopyrite"
+     ]
+    },
+    {
+     "n": "Pentlandite",
+     "p": 85,
+     "al": [
+      "pentlandite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p28",
+   "q": "Name an oxide mineral that is not quartz.",
+   "themes": [
+    "oxides"
+   ],
+   "a": [
+    {
+     "n": "Hematite",
+     "p": 5,
+     "al": [
+      "hematite"
+     ]
+    },
+    {
+     "n": "Magnetite",
+     "p": 10,
+     "al": [
+      "magnetite"
+     ]
+    },
+    {
+     "n": "Goethite",
+     "p": 35,
+     "al": [
+      "goethite"
+     ]
+    },
+    {
+     "n": "Rutile",
+     "p": 25,
+     "al": [
+      "rutile"
+     ]
+    },
+    {
+     "n": "Ilmenite",
+     "p": 30,
+     "al": [
+      "ilmenite"
+     ]
+    },
+    {
+     "n": "Cassiterite",
+     "p": 40,
+     "al": [
+      "cassiterite"
+     ]
+    },
+    {
+     "n": "Chromite",
+     "p": 55,
+     "al": [
+      "chromite"
+     ]
+    },
+    {
+     "n": "Gibbsite",
+     "p": 75,
+     "al": [
+      "gibbsite"
+     ]
+    },
+    {
+     "n": "Brucite",
+     "p": 90,
+     "al": [
+      "brucite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p29",
+   "q": "Name a phosphate mineral.",
+   "themes": [
+    "phosphates"
+   ],
+   "a": [
+    {
+     "n": "Apatite",
+     "p": 5,
+     "al": [
+      "apatite"
+     ]
+    },
+    {
+     "n": "Turquoise",
+     "p": 20,
+     "al": [
+      "turquoise"
+     ]
+    },
+    {
+     "n": "Monazite",
+     "p": 40,
+     "al": [
+      "monazite"
+     ]
+    },
+    {
+     "n": "Vivianite",
+     "p": 45,
+     "al": [
+      "vivianite"
+     ]
+    },
+    {
+     "n": "Xenotime",
+     "p": 60,
+     "al": [
+      "xenotime"
+     ]
+    },
+    {
+     "n": "Wavellite",
+     "p": 70,
+     "al": [
+      "wavellite"
+     ]
+    },
+    {
+     "n": "Pyromorphite",
+     "p": 80,
+     "al": [
+      "pyromorphite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p30",
+   "q": "Name a mineral that marks high-pressure metamorphism.",
+   "themes": [
+    "metamorphism"
+   ],
+   "a": [
+    {
+     "n": "Jadeite",
+     "p": 10,
+     "al": [
+      "jadeite"
+     ]
+    },
+    {
+     "n": "Glaucophane",
+     "p": 20,
+     "al": [
+      "glaucophane"
+     ]
+    },
+    {
+     "n": "Lawsonite",
+     "p": 40,
+     "al": [
+      "lawsonite"
+     ]
+    },
+    {
+     "n": "Coesite",
+     "p": 50,
+     "al": [
+      "coesite"
+     ]
+    },
+    {
+     "n": "Omphacite",
+     "p": 60,
+     "al": [
+      "omphacite"
+     ]
+    },
+    {
+     "n": "Phengite",
+     "p": 35,
+     "al": [
+      "phengite"
+     ]
+    },
+    {
+     "n": "Stishovite",
+     "p": 90,
+     "al": [
+      "stishovite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p31",
+   "q": "Name a radioactive isotope used to date rocks.",
+   "themes": [
+    "geochronology"
+   ],
+   "a": [
+    {
+     "n": "Uranium-238",
+     "p": 5,
+     "al": [
+      "uranium 238",
+      "u 238",
+      "u-238",
+      "uranium"
+     ]
+    },
+    {
+     "n": "Potassium-40",
+     "p": 10,
+     "al": [
+      "potassium 40",
+      "k 40",
+      "k-40"
+     ]
+    },
+    {
+     "n": "Rubidium-87",
+     "p": 15,
+     "al": [
+      "rubidium 87",
+      "rb 87",
+      "rb-87"
+     ]
+    },
+    {
+     "n": "Thorium-232",
+     "p": 35,
+     "al": [
+      "thorium 232",
+      "th 232",
+      "thorium"
+     ]
+    },
+    {
+     "n": "Samarium-147",
+     "p": 45,
+     "al": [
+      "samarium 147",
+      "sm 147",
+      "sm-147"
+     ]
+    },
+    {
+     "n": "Lutetium-176",
+     "p": 60,
+     "al": [
+      "lutetium 176",
+      "lu 176",
+      "lu-176"
+     ]
+    },
+    {
+     "n": "Beryllium-10",
+     "p": 70,
+     "al": [
+      "beryllium 10",
+      "be 10",
+      "be-10"
+     ]
+    },
+    {
+     "n": "Chlorine-36",
+     "p": 85,
+     "al": [
+      "chlorine 36",
+      "cl 36",
+      "cl-36"
+     ]
+    },
+    {
+     "n": "Aluminium-26",
+     "p": 90,
+     "al": [
+      "aluminium 26",
+      "aluminum 26",
+      "al 26",
+      "al-26"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p32",
+   "q": "Name a ratio or element measured in fossil shells to reconstruct past oceans.",
+   "themes": [
+    "geochemistry",
+    "palaeoclimate"
+   ],
+   "a": [
+    {
+     "n": "Magnesium",
+     "p": 5,
+     "al": [
+      "mg",
+      "mg/ca",
+      "magnesium",
+      "mg ca"
+     ]
+    },
+    {
+     "n": "Strontium",
+     "p": 15,
+     "al": [
+      "sr",
+      "sr/ca",
+      "strontium"
+     ]
+    },
+    {
+     "n": "Uranium",
+     "p": 50,
+     "al": [
+      "u/ca",
+      "uranium"
+     ]
+    },
+    {
+     "n": "Boron",
+     "p": 35,
+     "al": [
+      "b",
+      "boron isotopes",
+      "boron"
+     ]
+    },
+    {
+     "n": "Lithium",
+     "p": 55,
+     "al": [
+      "li",
+      "lithium"
+     ]
+    },
+    {
+     "n": "Cadmium",
+     "p": 60,
+     "al": [
+      "cd",
+      "cadmium"
+     ]
+    },
+    {
+     "n": "Barium",
+     "p": 70,
+     "al": [
+      "ba",
+      "barium"
+     ]
+    },
+    {
+     "n": "Zinc",
+     "p": 80,
+     "al": [
+      "zn",
+      "zinc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p33",
+   "q": "Name a plutonic (intrusive) igneous rock.",
+   "themes": [
+    "petrology"
+   ],
+   "a": [
+    {
+     "n": "Granite",
+     "p": 5,
+     "al": [
+      "granite"
+     ]
+    },
+    {
+     "n": "Diorite",
+     "p": 15,
+     "al": [
+      "diorite"
+     ]
+    },
+    {
+     "n": "Gabbro",
+     "p": 15,
+     "al": [
+      "gabbro"
+     ]
+    },
+    {
+     "n": "Granodiorite",
+     "p": 30,
+     "al": [
+      "granodiorite"
+     ]
+    },
+    {
+     "n": "Pegmatite",
+     "p": 45,
+     "al": [
+      "pegmatite"
+     ]
+    },
+    {
+     "n": "Syenite",
+     "p": 40,
+     "al": [
+      "syenite"
+     ]
+    },
+    {
+     "n": "Monzonite",
+     "p": 55,
+     "al": [
+      "monzonite"
+     ]
+    },
+    {
+     "n": "Anorthosite",
+     "p": 65,
+     "al": [
+      "anorthosite"
+     ]
+    },
+    {
+     "n": "Tonalite",
+     "p": 75,
+     "al": [
+      "tonalite"
+     ]
+    },
+    {
+     "n": "Peridotite",
+     "p": 60,
+     "al": [
+      "peridotite"
+     ]
+    },
+    {
+     "n": "Pyroxenite",
+     "p": 80,
+     "al": [
+      "pyroxenite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p34",
+   "q": "Name an ultramafic rock.",
+   "themes": [
+    "petrology"
+   ],
+   "a": [
+    {
+     "n": "Peridotite",
+     "p": 5,
+     "al": [
+      "peridotite"
+     ]
+    },
+    {
+     "n": "Dunite",
+     "p": 20,
+     "al": [
+      "dunite"
+     ]
+    },
+    {
+     "n": "Lherzolite",
+     "p": 45,
+     "al": [
+      "lherzolite"
+     ]
+    },
+    {
+     "n": "Harzburgite",
+     "p": 55,
+     "al": [
+      "harzburgite"
+     ]
+    },
+    {
+     "n": "Pyroxenite",
+     "p": 40,
+     "al": [
+      "pyroxenite"
+     ]
+    },
+    {
+     "n": "Wehrlite",
+     "p": 85,
+     "al": [
+      "wehrlite"
+     ]
+    },
+    {
+     "n": "Kimberlite",
+     "p": 35,
+     "al": [
+      "kimberlite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p35",
+   "q": "Name a pyroclastic rock.",
+   "themes": [
+    "petrology",
+    "volcano"
+   ],
+   "a": [
+    {
+     "n": "Tuff",
+     "p": 5,
+     "al": [
+      "tuff"
+     ]
+    },
+    {
+     "n": "Ignimbrite",
+     "p": 15,
+     "al": [
+      "ignimbrite"
+     ]
+    },
+    {
+     "n": "Scoria",
+     "p": 25,
+     "al": [
+      "scoria",
+      "cinder"
+     ]
+    },
+    {
+     "n": "Agglomerate",
+     "p": 30,
+     "al": [
+      "agglomerate",
+      "volcanic agglomerate"
+     ]
+    },
+    {
+     "n": "Volcanic breccia",
+     "p": 35,
+     "al": [
+      "volcanic breccia"
+     ]
+    },
+    {
+     "n": "Welded tuff",
+     "p": 40,
+     "al": [
+      "welded tuff"
+     ]
+    },
+    {
+     "n": "Lapilli tuff",
+     "p": 55,
+     "al": [
+      "lapilli tuff",
+      "lapillistone"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p36",
+   "q": "Name a type of fold.",
+   "themes": [
+    "structure"
+   ],
+   "a": [
+    {
+     "n": "Anticline",
+     "p": 5,
+     "al": [
+      "anticline"
+     ]
+    },
+    {
+     "n": "Syncline",
+     "p": 5,
+     "al": [
+      "syncline"
+     ]
+    },
+    {
+     "n": "Dome",
+     "p": 20,
+     "al": [
+      "dome"
+     ]
+    },
+    {
+     "n": "Monocline",
+     "p": 25,
+     "al": [
+      "monocline"
+     ]
+    },
+    {
+     "n": "Basin",
+     "p": 30,
+     "al": [
+      "basin",
+      "structural basin"
+     ]
+    },
+    {
+     "n": "Recumbent fold",
+     "p": 35,
+     "al": [
+      "recumbent"
+     ]
+    },
+    {
+     "n": "Chevron fold",
+     "p": 40,
+     "al": [
+      "chevron"
+     ]
+    },
+    {
+     "n": "Kink fold",
+     "p": 45,
+     "al": [
+      "kink fold",
+      "kink"
+     ]
+    },
+    {
+     "n": "Overturned fold",
+     "p": 55,
+     "al": [
+      "overturned"
+     ]
+    },
+    {
+     "n": "Isoclinal fold",
+     "p": 65,
+     "al": [
+      "isoclinal"
+     ]
+    },
+    {
+     "n": "Box fold",
+     "p": 75,
+     "al": [
+      "box fold"
+     ]
+    },
+    {
+     "n": "Sheath fold",
+     "p": 80,
+     "al": [
+      "sheath fold",
+      "sheath"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p37",
+   "q": "Name a fabric or texture produced by deformation in rocks.",
+   "themes": [
+    "structure",
+    "metamorphism"
+   ],
+   "a": [
+    {
+     "n": "Foliation",
+     "p": 5,
+     "al": [
+      "foliation"
+     ]
+    },
+    {
+     "n": "Cleavage",
+     "p": 5,
+     "al": [
+      "slaty cleavage",
+      "cleavage"
+     ]
+    },
+    {
+     "n": "Schistosity",
+     "p": 10,
+     "al": [
+      "schistosity"
+     ]
+    },
+    {
+     "n": "Lineation",
+     "p": 15,
+     "al": [
+      "stretching lineation",
+      "lineation"
+     ]
+    },
+    {
+     "n": "Boudinage",
+     "p": 25,
+     "al": [
+      "boudinage",
+      "boudins"
+     ]
+    },
+    {
+     "n": "Stylolite",
+     "p": 35,
+     "al": [
+      "stylolite",
+      "stylolites"
+     ]
+    },
+    {
+     "n": "Porphyroclast",
+     "p": 50,
+     "al": [
+      "porphyroclast",
+      "porphyroclasts"
+     ]
+    },
+    {
+     "n": "Pressure shadow",
+     "p": 65,
+     "al": [
+      "pressure shadows",
+      "pressure shadow"
+     ]
+    },
+    {
+     "n": "Kink band",
+     "p": 75,
+     "al": [
+      "kink band"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p38",
+   "q": "Name a fault rock.",
+   "themes": [
+    "structure"
+   ],
+   "a": [
+    {
+     "n": "Fault breccia",
+     "p": 10,
+     "al": [
+      "fault breccia"
+     ]
+    },
+    {
+     "n": "Fault gouge",
+     "p": 10,
+     "al": [
+      "gouge",
+      "fault gouge"
+     ]
+    },
+    {
+     "n": "Mylonite",
+     "p": 20,
+     "al": [
+      "mylonite"
+     ]
+    },
+    {
+     "n": "Cataclasite",
+     "p": 25,
+     "al": [
+      "cataclasite"
+     ]
+    },
+    {
+     "n": "Pseudotachylite",
+     "p": 50,
+     "al": [
+      "pseudotachylite",
+      "pseudotachylyte"
+     ]
+    },
+    {
+     "n": "Ultracataclasite",
+     "p": 75,
+     "al": [
+      "ultracataclasite"
+     ]
+    },
+    {
+     "n": "Phyllonite",
+     "p": 85,
+     "al": [
+      "phyllonite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p39",
+   "q": "Name a type of plate boundary.",
+   "themes": [
+    "tectonics"
+   ],
+   "a": [
+    {
+     "n": "Divergent",
+     "p": 5,
+     "al": [
+      "divergent",
+      "divergent boundary",
+      "constructive",
+      "spreading"
+     ]
+    },
+    {
+     "n": "Convergent",
+     "p": 5,
+     "al": [
+      "convergent",
+      "convergent boundary",
+      "destructive"
+     ]
+    },
+    {
+     "n": "Transform",
+     "p": 5,
+     "al": [
+      "transform",
+      "transform boundary",
+      "conservative"
+     ]
+    },
+    {
+     "n": "Collisional",
+     "p": 25,
+     "al": [
+      "collisional",
+      "continental collision"
+     ]
+    },
+    {
+     "n": "Accretionary",
+     "p": 40,
+     "al": [
+      "accretionary",
+      "accretionary margin"
+     ]
+    },
+    {
+     "n": "Obductional",
+     "p": 60,
+     "al": [
+      "obductional",
+      "obduction"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p40",
+   "q": "Name a type of seismic wave.",
+   "themes": [
+    "geophysics"
+   ],
+   "a": [
+    {
+     "n": "P-wave",
+     "p": 5,
+     "al": [
+      "p wave",
+      "primary wave",
+      "p"
+     ]
+    },
+    {
+     "n": "S-wave",
+     "p": 5,
+     "al": [
+      "s wave",
+      "secondary wave",
+      "s"
+     ]
+    },
+    {
+     "n": "Rayleigh wave",
+     "p": 15,
+     "al": [
+      "rayleigh",
+      "rayleigh wave"
+     ]
+    },
+    {
+     "n": "Love wave",
+     "p": 15,
+     "al": [
+      "love",
+      "love wave"
+     ]
+    },
+    {
+     "n": "Pn wave",
+     "p": 60,
+     "al": [
+      "pn"
+     ]
+    },
+    {
+     "n": "PKP wave",
+     "p": 70,
+     "al": [
+      "pkp"
+     ]
+    },
+    {
+     "n": "Lg wave",
+     "p": 80,
+     "al": [
+      "lg"
+     ]
+    },
+    {
+     "n": "Sn wave",
+     "p": 85,
+     "al": [
+      "sn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p41",
+   "q": "Name an earthquake magnitude or intensity scale.",
+   "themes": [
+    "geophysics"
+   ],
+   "a": [
+    {
+     "n": "Richter scale",
+     "p": 5,
+     "al": [
+      "richter",
+      "richter scale",
+      "local magnitude"
+     ]
+    },
+    {
+     "n": "Mercalli scale",
+     "p": 10,
+     "al": [
+      "mercalli",
+      "modified mercalli",
+      "mmi"
+     ]
+    },
+    {
+     "n": "Moment magnitude scale",
+     "p": 15,
+     "al": [
+      "moment magnitude",
+      "mw",
+      "moment magnitude scale"
+     ]
+    },
+    {
+     "n": "Shindo scale",
+     "p": 70,
+     "al": [
+      "shindo",
+      "jma intensity"
+     ]
+    },
+    {
+     "n": "Rossi-Forel scale",
+     "p": 85,
+     "al": [
+      "rossi forel",
+      "rossi-forel"
+     ]
+    },
+    {
+     "n": "MSK scale",
+     "p": 90,
+     "al": [
+      "msk",
+      "medvedev sponheuer karnik"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p42",
+   "q": "Name a body in the Solar System, other than Earth, that is volcanically active.",
+   "themes": [
+    "planetary"
+   ],
+   "a": [
+    {
+     "n": "Io",
+     "p": 5,
+     "al": [
+      "io"
+     ]
+    },
+    {
+     "n": "Venus",
+     "p": 25,
+     "al": [
+      "venus"
+     ]
+    },
+    {
+     "n": "Enceladus",
+     "p": 35,
+     "al": [
+      "enceladus"
+     ]
+    },
+    {
+     "n": "Titan",
+     "p": 70,
+     "al": [
+      "titan"
+     ]
+    },
+    {
+     "n": "Triton",
+     "p": 60,
+     "al": [
+      "triton"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p43",
+   "q": "Name a class of meteorite.",
+   "themes": [
+    "planetary"
+   ],
+   "a": [
+    {
+     "n": "Chondrite",
+     "p": 5,
+     "al": [
+      "chondrite",
+      "chondrites",
+      "ordinary chondrite"
+     ]
+    },
+    {
+     "n": "Iron meteorite",
+     "p": 10,
+     "al": [
+      "iron",
+      "iron meteorite"
+     ]
+    },
+    {
+     "n": "Achondrite",
+     "p": 15,
+     "al": [
+      "achondrite"
+     ]
+    },
+    {
+     "n": "Stony-iron",
+     "p": 25,
+     "al": [
+      "stony iron",
+      "stony-iron",
+      "pallasite",
+      "mesosiderite"
+     ]
+    },
+    {
+     "n": "Carbonaceous chondrite",
+     "p": 30,
+     "al": [
+      "carbonaceous chondrite",
+      "carbonaceous"
+     ]
+    },
+    {
+     "n": "Lunar meteorite",
+     "p": 70,
+     "al": [
+      "lunar meteorite",
+      "lunar"
+     ]
+    },
+    {
+     "n": "Angrite",
+     "p": 85,
+     "al": [
+      "angrite"
+     ]
+    },
+    {
+     "n": "Ureilite",
+     "p": 85,
+     "al": [
+      "ureilite"
+     ]
+    },
+    {
+     "n": "Howardite",
+     "p": 90,
+     "al": [
+      "howardite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p44",
+   "q": "Name a type of aquifer.",
+   "themes": [
+    "hydrogeology"
+   ],
+   "a": [
+    {
+     "n": "Confined aquifer",
+     "p": 5,
+     "al": [
+      "confined aquifer",
+      "confined"
+     ]
+    },
+    {
+     "n": "Unconfined aquifer",
+     "p": 5,
+     "al": [
+      "unconfined aquifer",
+      "unconfined",
+      "water table aquifer"
+     ]
+    },
+    {
+     "n": "Artesian aquifer",
+     "p": 15,
+     "al": [
+      "artesian aquifer",
+      "artesian"
+     ]
+    },
+    {
+     "n": "Perched aquifer",
+     "p": 25,
+     "al": [
+      "perched aquifer",
+      "perched"
+     ]
+    },
+    {
+     "n": "Karst aquifer",
+     "p": 30,
+     "al": [
+      "karst aquifer",
+      "karst"
+     ]
+    },
+    {
+     "n": "Fractured-rock aquifer",
+     "p": 45,
+     "al": [
+      "fractured rock aquifer",
+      "fractured aquifer",
+      "fissured aquifer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p45",
+   "q": "Name a karst landform.",
+   "themes": [
+    "geomorphology"
+   ],
+   "a": [
+    {
+     "n": "Cave",
+     "p": 5,
+     "al": [
+      "cave",
+      "caves"
+     ]
+    },
+    {
+     "n": "Sinkhole",
+     "p": 5,
+     "al": [
+      "sinkhole",
+      "sink hole"
+     ]
+    },
+    {
+     "n": "Swallow hole",
+     "p": 30,
+     "al": [
+      "swallow hole",
+      "swallet",
+      "ponor"
+     ]
+    },
+    {
+     "n": "Doline",
+     "p": 20,
+     "al": [
+      "doline",
+      "dolina"
+     ]
+    },
+    {
+     "n": "Cenote",
+     "p": 35,
+     "al": [
+      "cenote",
+      "cenotes"
+     ]
+    },
+    {
+     "n": "Tower karst",
+     "p": 45,
+     "al": [
+      "tower karst",
+      "fengcong"
+     ]
+    },
+    {
+     "n": "Uvala",
+     "p": 60,
+     "al": [
+      "uvala"
+     ]
+    },
+    {
+     "n": "Polje",
+     "p": 55,
+     "al": [
+      "polje"
+     ]
+    },
+    {
+     "n": "Karren",
+     "p": 70,
+     "al": [
+      "karren",
+      "lapiaz",
+      "clints"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p46",
+   "q": "Name a river landform.",
+   "themes": [
+    "geomorphology"
+   ],
+   "a": [
+    {
+     "n": "Meander",
+     "p": 5,
+     "al": [
+      "meander",
+      "meanders"
+     ]
+    },
+    {
+     "n": "Floodplain",
+     "p": 5,
+     "al": [
+      "floodplain",
+      "flood plain"
+     ]
+    },
+    {
+     "n": "Delta",
+     "p": 5,
+     "al": [
+      "delta"
+     ]
+    },
+    {
+     "n": "Oxbow lake",
+     "p": 10,
+     "al": [
+      "oxbow lake",
+      "oxbow"
+     ]
+    },
+    {
+     "n": "Alluvial fan",
+     "p": 15,
+     "al": [
+      "alluvial fan"
+     ]
+    },
+    {
+     "n": "Levee",
+     "p": 20,
+     "al": [
+      "levee",
+      "natural levee"
+     ]
+    },
+    {
+     "n": "River terrace",
+     "p": 25,
+     "al": [
+      "river terrace",
+      "terrace"
+     ]
+    },
+    {
+     "n": "Knickpoint",
+     "p": 50,
+     "al": [
+      "knickpoint",
+      "nick point"
+     ]
+    },
+    {
+     "n": "Ria",
+     "p": 65,
+     "al": [
+      "ria"
+     ]
+    },
+    {
+     "n": "Yardang",
+     "p": 70,
+     "al": [
+      "yardang"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p47",
+   "q": "Name a coastal landform.",
+   "themes": [
+    "coast"
+   ],
+   "a": [
+    {
+     "n": "Sea stack",
+     "p": 5,
+     "al": [
+      "sea stack",
+      "stack"
+     ]
+    },
+    {
+     "n": "Sea arch",
+     "p": 5,
+     "al": [
+      "sea arch",
+      "arch"
+     ]
+    },
+    {
+     "n": "Spit",
+     "p": 30,
+     "al": [
+      "spit",
+      "sand spit"
+     ]
+    },
+    {
+     "n": "Wave-cut platform",
+     "p": 20,
+     "al": [
+      "wave cut platform",
+      "wave-cut platform",
+      "shore platform"
+     ]
+    },
+    {
+     "n": "Blowhole",
+     "p": 25,
+     "al": [
+      "blowhole"
+     ]
+    },
+    {
+     "n": "Geo",
+     "p": 40,
+     "al": [
+      "geo",
+      "geos"
+     ]
+    },
+    {
+     "n": "Tombolo",
+     "p": 55,
+     "al": [
+      "tombolo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p48",
+   "q": "Name a sedimentary structure.",
+   "themes": [
+    "sedimentology"
+   ],
+   "a": [
+    {
+     "n": "Ripple marks",
+     "p": 5,
+     "al": [
+      "ripples",
+      "ripple marks"
+     ]
+    },
+    {
+     "n": "Cross-bedding",
+     "p": 10,
+     "al": [
+      "cross bedding",
+      "crossbedding",
+      "cross-stratification"
+     ]
+    },
+    {
+     "n": "Mud cracks",
+     "p": 10,
+     "al": [
+      "mud cracks",
+      "desiccation cracks"
+     ]
+    },
+    {
+     "n": "Graded bedding",
+     "p": 15,
+     "al": [
+      "graded bedding",
+      "normal grading"
+     ]
+    },
+    {
+     "n": "Bioturbation",
+     "p": 45,
+     "al": [
+      "bioturbation",
+      "burrows"
+     ]
+    },
+    {
+     "n": "Load casts",
+     "p": 25,
+     "al": [
+      "load casts",
+      "load cast"
+     ]
+    },
+    {
+     "n": "Flute casts",
+     "p": 35,
+     "al": [
+      "flute casts",
+      "flutes"
+     ]
+    },
+    {
+     "n": "Scour marks",
+     "p": 40,
+     "al": [
+      "scour marks",
+      "scour"
+     ]
+    },
+    {
+     "n": "Dewatering pipes",
+     "p": 60,
+     "al": [
+      "dewatering pipes"
+     ]
+    },
+    {
+     "n": "Herringbone cross-stratification",
+     "p": 80,
+     "al": [
+      "herringbone cross stratification",
+      "herringbone"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p49",
+   "q": "Name a sedimentary depositional environment.",
+   "themes": [
+    "sedimentology"
+   ],
+   "a": [
+    {
+     "n": "Alluvial fan",
+     "p": 10,
+     "al": [
+      "alluvial fan"
+     ]
+    },
+    {
+     "n": "Delta",
+     "p": 10,
+     "al": [
+      "deltaic",
+      "delta"
+     ]
+    },
+    {
+     "n": "Reef",
+     "p": 15,
+     "al": [
+      "reef",
+      "coral reef"
+     ]
+    },
+    {
+     "n": "Lagoon",
+     "p": 20,
+     "al": [
+      "lagoon"
+     ]
+    },
+    {
+     "n": "Aeolian dune field",
+     "p": 25,
+     "al": [
+      "aeolian",
+      "dune field",
+      "sand dunes"
+     ]
+    },
+    {
+     "n": "Tidal flat",
+     "p": 25,
+     "al": [
+      "tidal flat",
+      "mudflat"
+     ]
+    },
+    {
+     "n": "Lacustrine",
+     "p": 35,
+     "al": [
+      "lacustrine",
+      "lake"
+     ]
+    },
+    {
+     "n": "Evaporite basin",
+     "p": 40,
+     "al": [
+      "evaporite basin",
+      "evaporite"
+     ]
+    },
+    {
+     "n": "Turbidite fan",
+     "p": 45,
+     "al": [
+      "turbidite fan",
+      "submarine fan"
+     ]
+    },
+    {
+     "n": "Glacial outwash",
+     "p": 50,
+     "al": [
+      "outwash",
+      "glacial outwash plain"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p50",
+   "q": "Name a limestone texture in the Dunham classification.",
+   "themes": [
+    "sedimentology",
+    "carbonates"
+   ],
+   "a": [
+    {
+     "n": "Mudstone",
+     "p": 10,
+     "al": [
+      "mudstone"
+     ]
+    },
+    {
+     "n": "Wackestone",
+     "p": 10,
+     "al": [
+      "wackestone"
+     ]
+    },
+    {
+     "n": "Packstone",
+     "p": 15,
+     "al": [
+      "packstone"
+     ]
+    },
+    {
+     "n": "Grainstone",
+     "p": 15,
+     "al": [
+      "grainstone"
+     ]
+    },
+    {
+     "n": "Boundstone",
+     "p": 25,
+     "al": [
+      "boundstone"
+     ]
+    },
+    {
+     "n": "Floatstone",
+     "p": 40,
+     "al": [
+      "floatstone"
+     ]
+    },
+    {
+     "n": "Rudstone",
+     "p": 45,
+     "al": [
+      "rudstone"
+     ]
+    },
+    {
+     "n": "Bindstone",
+     "p": 65,
+     "al": [
+      "bindstone"
+     ]
+    },
+    {
+     "n": "Framestone",
+     "p": 70,
+     "al": [
+      "framestone"
+     ]
+    },
+    {
+     "n": "Bafflestone",
+     "p": 80,
+     "al": [
+      "bafflestone"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p51",
+   "q": "Name a grain-size class in the sedimentary grain-size scale.",
+   "themes": [
+    "sedimentology"
+   ],
+   "a": [
+    {
+     "n": "Sand",
+     "p": 5,
+     "al": [
+      "sand"
+     ]
+    },
+    {
+     "n": "Clay",
+     "p": 5,
+     "al": [
+      "clay"
+     ]
+    },
+    {
+     "n": "Pebble",
+     "p": 5,
+     "al": [
+      "pebble"
+     ]
+    },
+    {
+     "n": "Gravel",
+     "p": 10,
+     "al": [
+      "gravel"
+     ]
+    },
+    {
+     "n": "Cobble",
+     "p": 10,
+     "al": [
+      "cobble"
+     ]
+    },
+    {
+     "n": "Boulder",
+     "p": 10,
+     "al": [
+      "boulder"
+     ]
+    },
+    {
+     "n": "Silt",
+     "p": 15,
+     "al": [
+      "silt"
+     ]
+    },
+    {
+     "n": "Granule",
+     "p": 25,
+     "al": [
+      "granule"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p52",
+   "q": "Name a geochronological dating method.",
+   "themes": [
+    "geochronology"
+   ],
+   "a": [
+    {
+     "n": "Uranium–lead dating",
+     "p": 10,
+     "al": [
+      "uranium lead",
+      "u pb",
+      "uranium-lead",
+      "u-pb"
+     ]
+    },
+    {
+     "n": "Radiocarbon dating",
+     "p": 15,
+     "al": [
+      "carbon 14",
+      "radiocarbon",
+      "c14"
+     ]
+    },
+    {
+     "n": "Argon–argon dating",
+     "p": 20,
+     "al": [
+      "argon argon",
+      "ar ar",
+      "40ar 39ar"
+     ]
+    },
+    {
+     "n": "Potassium–argon dating",
+     "p": 25,
+     "al": [
+      "potassium argon",
+      "k ar"
+     ]
+    },
+    {
+     "n": "Fission-track dating",
+     "p": 30,
+     "al": [
+      "fission track",
+      "fission-track"
+     ]
+    },
+    {
+     "n": "Luminescence dating",
+     "p": 35,
+     "al": [
+      "luminescence",
+      "optically stimulated luminescence",
+      "osl"
+     ]
+    },
+    {
+     "n": "Rubidium–strontium dating",
+     "p": 40,
+     "al": [
+      "rubidium strontium",
+      "rb sr"
+     ]
+    },
+    {
+     "n": "Cosmogenic nuclide dating",
+     "p": 45,
+     "al": [
+      "cosmogenic nuclide",
+      "cosmogenic"
+     ]
+    },
+    {
+     "n": "Thermoluminescence dating",
+     "p": 50,
+     "al": [
+      "thermoluminescence",
+      "tl dating"
+     ]
+    },
+    {
+     "n": "Lutetium–hafnium dating",
+     "p": 80,
+     "al": [
+      "lu hf",
+      "lutetium hafnium"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p53",
+   "q": "Name a copper ore mineral.",
+   "themes": [
+    "economic"
+   ],
+   "a": [
+    {
+     "n": "Chalcopyrite",
+     "p": 5,
+     "al": [
+      "chalcopyrite",
+      "copper pyrites"
+     ]
+    },
+    {
+     "n": "Bornite",
+     "p": 15,
+     "al": [
+      "bornite",
+      "peacock ore"
+     ]
+    },
+    {
+     "n": "Malachite",
+     "p": 15,
+     "al": [
+      "malachite"
+     ]
+    },
+    {
+     "n": "Chalcocite",
+     "p": 20,
+     "al": [
+      "chalcocite"
+     ]
+    },
+    {
+     "n": "Azurite",
+     "p": 30,
+     "al": [
+      "azurite"
+     ]
+    },
+    {
+     "n": "Tetrahedrite",
+     "p": 40,
+     "al": [
+      "tetrahedrite",
+      "fahlerz"
+     ]
+    },
+    {
+     "n": "Cuprite",
+     "p": 45,
+     "al": [
+      "cuprite"
+     ]
+    },
+    {
+     "n": "Chrysocolla",
+     "p": 60,
+     "al": [
+      "chrysocolla"
+     ]
+    },
+    {
+     "n": "Enargite",
+     "p": 65,
+     "al": [
+      "enargite"
+     ]
+    },
+    {
+     "n": "Covellite",
+     "p": 70,
+     "al": [
+      "covellite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p54",
+   "q": "Name a rock or mineral used as an aluminium ore.",
+   "themes": [
+    "economic"
+   ],
+   "a": [
+    {
+     "n": "Bauxite",
+     "p": 5,
+     "al": [
+      "bauxite"
+     ]
+    },
+    {
+     "n": "Laterite",
+     "p": 25,
+     "al": [
+      "laterite"
+     ]
+    },
+    {
+     "n": "Gibbsite",
+     "p": 50,
+     "al": [
+      "gibbsite"
+     ]
+    },
+    {
+     "n": "Boehmite",
+     "p": 70,
+     "al": [
+      "boehmite"
+     ]
+    },
+    {
+     "n": "Diaspore",
+     "p": 75,
+     "al": [
+      "diaspore"
+     ]
+    },
+    {
+     "n": "Nepheline syenite",
+     "p": 85,
+     "al": [
+      "nepheline syenite",
+      "nepheline"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p55",
+   "q": "Name a lithium-bearing mineral.",
+   "themes": [
+    "economic"
+   ],
+   "a": [
+    {
+     "n": "Spodumene",
+     "p": 5,
+     "al": [
+      "spodumene"
+     ]
+    },
+    {
+     "n": "Lepidolite",
+     "p": 15,
+     "al": [
+      "lepidolite"
+     ]
+    },
+    {
+     "n": "Petalite",
+     "p": 35,
+     "al": [
+      "petalite"
+     ]
+    },
+    {
+     "n": "Amblygonite",
+     "p": 60,
+     "al": [
+      "amblygonite"
+     ]
+    },
+    {
+     "n": "Zinnwaldite",
+     "p": 75,
+     "al": [
+      "zinnwaldite"
+     ]
+    },
+    {
+     "n": "Hectorite",
+     "p": 80,
+     "al": [
+      "hectorite"
+     ]
+    },
+    {
+     "n": "Jadarite",
+     "p": 90,
+     "al": [
+      "jadarite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p56",
+   "q": "Name a rare earth element.",
+   "themes": [
+    "economic",
+    "geochemistry"
+   ],
+   "a": [
+    {
+     "n": "Neodymium",
+     "p": 5,
+     "al": [
+      "neodymium",
+      "nd"
+     ]
+    },
+    {
+     "n": "Cerium",
+     "p": 10,
+     "al": [
+      "cerium",
+      "ce"
+     ]
+    },
+    {
+     "n": "Lanthanum",
+     "p": 10,
+     "al": [
+      "lanthanum",
+      "la"
+     ]
+    },
+    {
+     "n": "Yttrium",
+     "p": 25,
+     "al": [
+      "yttrium",
+      "y"
+     ]
+    },
+    {
+     "n": "Europium",
+     "p": 30,
+     "al": [
+      "europium",
+      "eu"
+     ]
+    },
+    {
+     "n": "Dysprosium",
+     "p": 35,
+     "al": [
+      "dysprosium",
+      "dy"
+     ]
+    },
+    {
+     "n": "Terbium",
+     "p": 40,
+     "al": [
+      "terbium",
+      "tb"
+     ]
+    },
+    {
+     "n": "Gadolinium",
+     "p": 50,
+     "al": [
+      "gadolinium",
+      "gd"
+     ]
+    },
+    {
+     "n": "Scandium",
+     "p": 60,
+     "al": [
+      "scandium",
+      "sc"
+     ]
+    },
+    {
+     "n": "Holmium",
+     "p": 75,
+     "al": [
+      "holmium",
+      "ho"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p57",
+   "q": "Name a type of landslide or mass movement.",
+   "themes": [
+    "geohazards"
+   ],
+   "a": [
+    {
+     "n": "Rockfall",
+     "p": 5,
+     "al": [
+      "rockfall",
+      "rock fall"
+     ]
+    },
+    {
+     "n": "Debris flow",
+     "p": 10,
+     "al": [
+      "debris flow"
+     ]
+    },
+    {
+     "n": "Rockslide",
+     "p": 15,
+     "al": [
+      "rockslide",
+      "rock slide"
+     ]
+    },
+    {
+     "n": "Mudflow",
+     "p": 15,
+     "al": [
+      "mudflow",
+      "mud flow"
+     ]
+    },
+    {
+     "n": "Lahar",
+     "p": 25,
+     "al": [
+      "lahar"
+     ]
+    },
+    {
+     "n": "Slump",
+     "p": 20,
+     "al": [
+      "slump",
+      "rotational slide"
+     ]
+    },
+    {
+     "n": "Earthflow",
+     "p": 35,
+     "al": [
+      "earthflow",
+      "earth flow"
+     ]
+    },
+    {
+     "n": "Creep",
+     "p": 40,
+     "al": [
+      "creep",
+      "soil creep"
+     ]
+    },
+    {
+     "n": "Toppling",
+     "p": 50,
+     "al": [
+      "toppling",
+      "topple"
+     ]
+    },
+    {
+     "n": "Sturzstrom",
+     "p": 85,
+     "al": [
+      "sturzstrom",
+      "long runout landslide"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p58",
+   "q": "Name a volcanic eruption style.",
+   "themes": [
+    "volcano"
+   ],
+   "a": [
+    {
+     "n": "Strombolian",
+     "p": 5,
+     "al": [
+      "strombolian"
+     ]
+    },
+    {
+     "n": "Hawaiian",
+     "p": 5,
+     "al": [
+      "hawaiian"
+     ]
+    },
+    {
+     "n": "Plinian",
+     "p": 10,
+     "al": [
+      "plinian"
+     ]
+    },
+    {
+     "n": "Vulcanian",
+     "p": 15,
+     "al": [
+      "vulcanian"
+     ]
+    },
+    {
+     "n": "Peléan",
+     "p": 25,
+     "al": [
+      "pelean",
+      "peleean",
+      "nuée ardente",
+      "nuee ardente"
+     ]
+    },
+    {
+     "n": "Phreatic",
+     "p": 35,
+     "al": [
+      "phreatic"
+     ]
+    },
+    {
+     "n": "Surtseyan",
+     "p": 35,
+     "al": [
+      "surtseyan"
+     ]
+    },
+    {
+     "n": "Phreatomagmatic",
+     "p": 40,
+     "al": [
+      "phreatomagmatic"
+     ]
+    },
+    {
+     "n": "Fissure eruption",
+     "p": 50,
+     "al": [
+      "fissure",
+      "icelandic",
+      "effusive"
+     ]
+    },
+    {
+     "n": "Ultra-Plinian",
+     "p": 80,
+     "al": [
+      "ultra plinian",
+      "ultraplinian"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p59",
+   "q": "Name a volcanic landform.",
+   "themes": [
+    "volcano"
+   ],
+   "a": [
+    {
+     "n": "Stratovolcano",
+     "p": 5,
+     "al": [
+      "stratovolcano",
+      "composite volcano"
+     ]
+    },
+    {
+     "n": "Shield volcano",
+     "p": 5,
+     "al": [
+      "shield volcano",
+      "shield"
+     ]
+    },
+    {
+     "n": "Caldera",
+     "p": 5,
+     "al": [
+      "caldera"
+     ]
+    },
+    {
+     "n": "Cinder cone",
+     "p": 10,
+     "al": [
+      "cinder cone",
+      "scoria cone"
+     ]
+    },
+    {
+     "n": "Lava dome",
+     "p": 15,
+     "al": [
+      "lava dome",
+      "dome"
+     ]
+    },
+    {
+     "n": "Maar",
+     "p": 25,
+     "al": [
+      "maar"
+     ]
+    },
+    {
+     "n": "Tuff ring",
+     "p": 30,
+     "al": [
+      "tuff ring"
+     ]
+    },
+    {
+     "n": "Spatter cone",
+     "p": 60,
+     "al": [
+      "spatter cone"
+     ]
+    },
+    {
+     "n": "Hornito",
+     "p": 70,
+     "al": [
+      "hornito"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p60",
+   "q": "Name a feature of the ocean floor.",
+   "themes": [
+    "oceans"
+   ],
+   "a": [
+    {
+     "n": "Mid-ocean ridge",
+     "p": 5,
+     "al": [
+      "mid ocean ridge",
+      "midocean ridge",
+      "ridge"
+     ]
+    },
+    {
+     "n": "Abyssal plain",
+     "p": 5,
+     "al": [
+      "abyssal plain"
+     ]
+    },
+    {
+     "n": "Trench",
+     "p": 10,
+     "al": [
+      "trench",
+      "ocean trench",
+      "oceanic trench"
+     ]
+    },
+    {
+     "n": "Seamount",
+     "p": 10,
+     "al": [
+      "seamount",
+      "seamounts"
+     ]
+    },
+    {
+     "n": "Abyssal hill",
+     "p": 30,
+     "al": [
+      "abyssal hill",
+      "abyssal hills"
+     ]
+    },
+    {
+     "n": "Fracture zone",
+     "p": 35,
+     "al": [
+      "fracture zone"
+     ]
+    },
+    {
+     "n": "Hydrothermal vent",
+     "p": 25,
+     "al": [
+      "hydrothermal vent",
+      "black smoker"
+     ]
+    },
+    {
+     "n": "Guyot",
+     "p": 40,
+     "al": [
+      "guyot",
+      "tablemount"
+     ]
+    },
+    {
+     "n": "Rift valley",
+     "p": 20,
+     "al": [
+      "rift valley",
+      "axial rift valley"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p61",
+   "q": "Name a crystal system.",
+   "themes": [
+    "crystallography"
+   ],
+   "a": [
+    {
+     "n": "Cubic",
+     "p": 5,
+     "al": [
+      "cubic",
+      "isometric"
+     ]
+    },
+    {
+     "n": "Hexagonal",
+     "p": 10,
+     "al": [
+      "hexagonal"
+     ]
+    },
+    {
+     "n": "Orthorhombic",
+     "p": 15,
+     "al": [
+      "orthorhombic"
+     ]
+    },
+    {
+     "n": "Monoclinic",
+     "p": 15,
+     "al": [
+      "monoclinic"
+     ]
+    },
+    {
+     "n": "Tetragonal",
+     "p": 25,
+     "al": [
+      "tetragonal"
+     ]
+    },
+    {
+     "n": "Trigonal",
+     "p": 25,
+     "al": [
+      "trigonal",
+      "rhombohedral"
+     ]
+    },
+    {
+     "n": "Triclinic",
+     "p": 35,
+     "al": [
+      "triclinic"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p62",
+   "q": "Name a geologist who worked on the Alps.",
+   "themes": [
+    "history",
+    "tectonics"
+   ],
+   "a": [
+    {
+     "n": "Horace-Bénédict de Saussure",
+     "p": 10,
+     "al": [
+      "de saussure",
+      "saussure",
+      "horace benedict de saussure"
+     ]
+    },
+    {
+     "n": "Albert Heim",
+     "p": 15,
+     "al": [
+      "heim",
+      "albert heim"
+     ]
+    },
+    {
+     "n": "Arnold Escher von der Linth",
+     "p": 20,
+     "al": [
+      "escher",
+      "arnold escher",
+      "escher von der linth"
+     ]
+    },
+    {
+     "n": "Émile Argand",
+     "p": 45,
+     "al": [
+      "argand",
+      "emile argand"
+     ]
+    },
+    {
+     "n": "Bernhard Studer",
+     "p": 50,
+     "al": [
+      "studer",
+      "bernhard studer"
+     ]
+    },
+    {
+     "n": "Otto Ampferer",
+     "p": 80,
+     "al": [
+      "ampferer",
+      "otto ampferer"
+     ]
+    },
+    {
+     "n": "Rudolf Staub",
+     "p": 85,
+     "al": [
+      "staub",
+      "rudolf staub"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p63",
+   "q": "Name a scientist linked to the theory of continental drift or plate tectonics.",
+   "themes": [
+    "history",
+    "tectonics"
+   ],
+   "a": [
+    {
+     "n": "Alfred Wegener",
+     "p": 5,
+     "al": [
+      "wegener",
+      "alfred wegener"
+     ]
+    },
+    {
+     "n": "Harry Hess",
+     "p": 25,
+     "al": [
+      "hess",
+      "harry hess"
+     ]
+    },
+    {
+     "n": "J. Tuzo Wilson",
+     "p": 20,
+     "al": [
+      "wilson",
+      "tuzo wilson",
+      "j tuzo wilson"
+     ]
+    },
+    {
+     "n": "Arthur Holmes",
+     "p": 30,
+     "al": [
+      "holmes",
+      "arthur holmes"
+     ]
+    },
+    {
+     "n": "Alexander du Toit",
+     "p": 50,
+     "al": [
+      "du toit",
+      "alexander du toit"
+     ]
+    },
+    {
+     "n": "Frank Bursley Taylor",
+     "p": 60,
+     "al": [
+      "taylor",
+      "frank bursley taylor"
+     ]
+    },
+    {
+     "n": "Fred Vine",
+     "p": 40,
+     "al": [
+      "vine",
+      "fred vine"
+     ]
+    },
+    {
+     "n": "Drummond Matthews",
+     "p": 55,
+     "al": [
+      "matthews",
+      "drummond matthews"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p64",
+   "q": "Name a pioneer of mineralogy or crystallography before 1900.",
+   "themes": [
+    "history",
+    "crystallography"
+   ],
+   "a": [
+    {
+     "n": "Mohs",
+     "p": 5,
+     "al": [
+      "mohs",
+      "friedrich mohs"
+     ]
+    },
+    {
+     "n": "Haüy",
+     "p": 10,
+     "al": [
+      "hauy",
+      "haüy",
+      "rene just hauy",
+      "abbé haüy"
+     ]
+    },
+    {
+     "n": "Dana",
+     "p": 25,
+     "al": [
+      "dana",
+      "james dwight dana"
+     ]
+    },
+    {
+     "n": "Sorby",
+     "p": 30,
+     "al": [
+      "sorby",
+      "henry clifton sorby"
+     ]
+    },
+    {
+     "n": "Brewster",
+     "p": 40,
+     "al": [
+      "brewster",
+      "david brewster"
+     ]
+    },
+    {
+     "n": "Nicol",
+     "p": 55,
+     "al": [
+      "nicol",
+      "william nicol"
+     ]
+    },
+    {
+     "n": "Rose",
+     "p": 65,
+     "al": [
+      "gustav rose"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p65",
+   "q": "Name a scientist who helped establish the ice ages.",
+   "themes": [
+    "glacial",
+    "history"
+   ],
+   "a": [
+    {
+     "n": "Louis Agassiz",
+     "p": 5,
+     "al": [
+      "agassiz",
+      "louis agassiz",
+      "jean louis agassiz"
+     ]
+    },
+    {
+     "n": "Ignaz Venetz",
+     "p": 40,
+     "al": [
+      "venetz",
+      "ignaz venetz"
+     ]
+    },
+    {
+     "n": "Jean de Charpentier",
+     "p": 45,
+     "al": [
+      "charpentier",
+      "jean de charpentier"
+     ]
+    },
+    {
+     "n": "James Croll",
+     "p": 55,
+     "al": [
+      "croll",
+      "james croll"
+     ]
+    },
+    {
+     "n": "Ernst Bernhardi",
+     "p": 75,
+     "al": [
+      "bernhardi",
+      "ernst bernhardi"
+     ]
+    }
+   ]
+  }
+ ],
+ "maps": [
+  {
+   "id": "m01",
+   "map": "europe",
+   "q": "Drop a pin on Mount Vesuvius.",
+   "ll": [
+    40.82,
+    14.43
+   ],
+   "name": "Mount Vesuvius, Italy",
+   "themes": [
+    "volcano",
+    "view:13.2;15.6;39.9;41.9"
+   ]
+  },
+  {
+   "id": "m02",
+   "map": "europe",
+   "q": "Drop a pin on Mount Etna.",
+   "ll": [
+    37.75,
+    15.0
+   ],
+   "name": "Mount Etna, Sicily",
+   "themes": [
+    "volcano",
+    "view:13.0;16.0;36.5;38.5"
+   ]
+  },
+  {
+   "id": "m03",
+   "map": "europe",
+   "q": "Drop a pin on Santorini, the drowned caldera of Thera.",
+   "ll": [
+    36.4,
+    25.4
+   ],
+   "name": "Santorini, Greece",
+   "themes": [
+    "volcano",
+    "view:24.0;27.0;34.5;37.5"
+   ]
+  },
+  {
+   "id": "m04",
+   "map": "europe",
+   "q": "Drop a pin on the Puy de Dôme, a dormant volcano in the Massif Central.",
+   "ll": [
+    45.77,
+    2.96
+   ],
+   "name": "Puy de Dôme, France",
+   "themes": [
+    "volcano",
+    "view:1.0;4.5;44.0;47.0"
+   ]
+  },
+  {
+   "id": "m05",
+   "map": "europe",
+   "q": "Drop a pin on Siccar Point, where James Hutton saw an unconformity.",
+   "ll": [
+    55.96,
+    -2.27
+   ],
+   "name": "Siccar Point, Scotland",
+   "themes": [
+    "outcrop",
+    "uk",
+    "history",
+    "view:-4.5;0.5;54.5;57.0"
+   ]
+  },
+  {
+   "id": "m06",
+   "map": "europe",
+   "q": "Drop a pin on the Giant’s Causeway of basalt columns.",
+   "ll": [
+    55.24,
+    -6.51
+   ],
+   "name": "Giant’s Causeway, Northern Ireland",
+   "themes": [
+    "outcrop",
+    "uk",
+    "view:-9.0;-4.0;53.5;56.5"
+   ]
+  },
+  {
+   "id": "m07",
+   "map": "europe",
+   "q": "Drop a pin on the Messel Pit, a Eocene fossil lake.",
+   "ll": [
+    49.87,
+    8.77
+   ],
+   "name": "Messel Pit, Germany",
+   "themes": [
+    "fossils",
+    "view:6.5;11.0;47.0;50.5"
+   ]
+  },
+  {
+   "id": "m08",
+   "map": "europe",
+   "q": "Drop a pin on Solnhofen, home of the famous Jurassic limestone plates.",
+   "ll": [
+    48.88,
+    10.99
+   ],
+   "name": "Solnhofen, Germany",
+   "themes": [
+    "fossils",
+    "view:7.0;13.0;47.0;50.0"
+   ]
+  },
+  {
+   "id": "m09",
+   "map": "europe",
+   "q": "Drop a pin on the Jura Mountains, the type locality of the Jurassic.",
+   "ll": [
+    46.8,
+    6.4
+   ],
+   "name": "Jura Mountains, Switzerland and France",
+   "themes": [
+    "typeloc",
+    "periods",
+    "view:4.0;8.5;45.5;48.0"
+   ]
+  },
+  {
+   "id": "m10",
+   "map": "europe",
+   "q": "Drop a pin on Devon, the type locality of the Devonian.",
+   "ll": [
+    50.52,
+    -3.9
+   ],
+   "name": "Devon, England",
+   "themes": [
+    "typeloc",
+    "periods",
+    "view:-6.0;-1.5;49.5;52.0"
+   ]
+  },
+  {
+   "id": "m11",
+   "map": "europe",
+   "q": "Drop a pin on Bala, in the Ordovician type area of North Wales.",
+   "ll": [
+    52.91,
+    -3.6
+   ],
+   "name": "Bala, Wales",
+   "themes": [
+    "typeloc",
+    "periods",
+    "view:-6.0;-2.0;51.5;54.0"
+   ]
+  },
+  {
+   "id": "m12",
+   "map": "americas",
+   "q": "Drop a pin on the Burgess Shale in the Canadian Rockies.",
+   "ll": [
+    51.41,
+    -116.44
+   ],
+   "name": "Burgess Shale, British Columbia",
+   "themes": [
+    "fossils",
+    "view:-122;-108;48;56"
+   ]
+  },
+  {
+   "id": "m13",
+   "map": "americas",
+   "q": "Drop a pin on Mount St Helens, which erupted in 1980.",
+   "ll": [
+    46.2,
+    -122.18
+   ],
+   "name": "Mount St Helens, Washington",
+   "themes": [
+    "volcano",
+    "view:-125;-118;44;49"
+   ]
+  },
+  {
+   "id": "m14",
+   "map": "americas",
+   "q": "Drop a pin on Popocatépetl, near Mexico City.",
+   "ll": [
+    19.02,
+    -98.62
+   ],
+   "name": "Popocatépetl, Mexico",
+   "themes": [
+    "volcano",
+    "view:-101;-95;17;22"
+   ]
+  },
+  {
+   "id": "m15",
+   "map": "americas",
+   "q": "Drop a pin on the Chicxulub crater, the end-Cretaceous impact site.",
+   "ll": [
+    21.4,
+    -89.52
+   ],
+   "name": "Chicxulub crater, Mexico",
+   "themes": [
+    "impact",
+    "view:-92;-86;18;24"
+   ]
+  },
+  {
+   "id": "m16",
+   "map": "world",
+   "q": "Drop a pin on Mount Fuji.",
+   "ll": [
+    35.36,
+    138.73
+   ],
+   "name": "Mount Fuji, Japan",
+   "themes": [
+    "volcano",
+    "view:125;150;25;45"
+   ]
+  },
+  {
+   "id": "m17",
+   "map": "world",
+   "q": "Drop a pin on Krakatoa.",
+   "ll": [
+    -6.1,
+    105.42
+   ],
+   "name": "Krakatoa, Indonesia",
+   "themes": [
+    "volcano",
+    "view:98;120;-12;2"
+   ]
+  },
+  {
+   "id": "m18",
+   "map": "world",
+   "q": "Drop a pin on Tambora, whose 1815 eruption cooled the world.",
+   "ll": [
+    -8.25,
+    117.99
+   ],
+   "name": "Tambora, Indonesia",
+   "themes": [
+    "volcano",
+    "view:112;124;-13;-3"
+   ]
+  },
+  {
+   "id": "m19",
+   "map": "world",
+   "q": "Drop a pin on Mount Pinatubo.",
+   "ll": [
+    15.13,
+    120.35
+   ],
+   "name": "Mount Pinatubo, Philippines",
+   "themes": [
+    "volcano",
+    "view:115;128;8;20"
+   ]
+  },
+  {
+   "id": "m20",
+   "map": "world",
+   "q": "Pin a country with a volcano that erupted in the last 100 years.",
+   "countries": {
+    "Indonesia": 5,
+    "Japan": 10,
+    "Italy": 10,
+    "Philippines": 15,
+    "United States": 15,
+    "Mexico": 20,
+    "Iceland": 35,
+    "Chile": 35,
+    "Colombia": 55,
+    "Ecuador": 40,
+    "Guatemala": 45,
+    "New Zealand": 40,
+    "Papua New Guinea": 60,
+    "Ethiopia": 85
+   },
+   "themes": [
+    "volcano"
+   ]
+  },
+  {
+   "id": "m21",
+   "map": "world",
+   "q": "Pin a country with a famous outcrop of Ediacaran or Cambrian fossils.",
+   "countries": {
+    "Canada": 5,
+    "Australia": 15,
+    "China": 35,
+    "Russia": 40,
+    "Namibia": 60,
+    "United Kingdom": 75
+   },
+   "themes": [
+    "fossils"
+   ]
+  },
+  {
+   "id": "m22",
+   "map": "europe",
+   "q": "Drop a pin on the Matterhorn, a classic glacial horn.",
+   "ll": [
+    45.976,
+    7.658
+   ],
+   "name": "Matterhorn, Switzerland and Italy",
+   "themes": [
+    "glacial",
+    "view:5;11;44;48"
+   ],
+   "countries": null
+  },
+  {
+   "id": "m23",
+   "map": "europe",
+   "q": "Drop a pin on the Ries crater in Bavaria, a 14.8-million-year-old impact.",
+   "ll": [
+    48.88,
+    10.57
+   ],
+   "name": "Ries crater, Germany",
+   "themes": [
+    "impact",
+    "view:8;13;46.5;50.5"
+   ],
+   "countries": null
+  },
+  {
+   "id": "m24",
+   "map": "americas",
+   "q": "Drop a pin on Mont Pelée, whose 1902 eruption destroyed Saint-Pierre.",
+   "ll": [
+    14.81,
+    -61.16
+   ],
+   "name": "Mont Pelée, Martinique",
+   "themes": [
+    "volcano",
+    "view:-63;-59;13;16"
+   ],
+   "countries": null
+  },
+  {
+   "id": "m25",
+   "map": "americas",
+   "q": "Drop a pin on the Sudbury Basin, a huge impact structure in Ontario.",
+   "ll": [
+    46.6,
+    -81.2
+   ],
+   "name": "Sudbury Basin, Ontario",
+   "themes": [
+    "impact",
+    "view:-83;-79;45;48"
+   ],
+   "countries": null
+  },
+  {
+   "id": "m26",
+   "map": "americas",
+   "q": "Drop a pin on the Yellowstone caldera.",
+   "ll": [
+    44.43,
+    -110.67
+   ],
+   "name": "Yellowstone, Wyoming",
+   "themes": [
+    "volcano",
+    "view:-113;-107;42;46"
+   ],
+   "countries": null
+  },
+  {
+   "id": "m27",
+   "map": "world",
+   "q": "Drop a pin on Kīlauea, one of the most active volcanoes on Earth.",
+   "ll": [
+    19.42,
+    -155.29
+   ],
+   "name": "Kīlauea, Hawaiʻi",
+   "themes": [
+    "volcano",
+    "view:-160;-150;17;23"
+   ],
+   "countries": null
+  },
+  {
+   "id": "m28",
+   "map": "world",
+   "q": "Drop a pin on the Dead Sea, the lowest exposed land on Earth.",
+   "ll": [
+    31.5,
+    35.5
+   ],
+   "name": "Dead Sea",
+   "themes": [
+    "structure",
+    "view:30;40;28;36"
+   ],
+   "countries": null
+  },
+  {
+   "id": "m29",
+   "map": "world",
+   "q": "Drop a pin on Lake Baikal, the deepest lake, in a continental rift.",
+   "ll": [
+    53.5,
+    108.0
+   ],
+   "name": "Lake Baikal, Siberia",
+   "themes": [
+    "structure",
+    "view:100;118;48;60"
+   ],
+   "countries": null
+  },
+  {
+   "id": "m30",
+   "map": "world",
+   "q": "Drop a pin on the Vredefort impact structure in South Africa.",
+   "ll": [
+    -27.0,
+    27.5
+   ],
+   "name": "Vredefort Dome, South Africa",
+   "themes": [
+    "impact",
+    "view:22;34;-32;-22"
+   ],
+   "countries": null
+  },
+  {
+   "id": "m31",
+   "map": "world",
+   "q": "Drop a pin on Kilimanjaro, Africa’s highest volcano.",
+   "ll": [
+    -3.07,
+    37.35
+   ],
+   "name": "Kilimanjaro, Tanzania",
+   "themes": [
+    "volcano",
+    "view:33;41;-7;1"
+   ],
+   "countries": null
+  },
+  {
+   "id": "m32",
+   "map": "world",
+   "q": "Pin a country with a major Zechstein salt basin, a Permian evaporite.",
+   "ll": null,
+   "name": null,
+   "themes": [
+    "sedimentology",
+    "economic"
+   ],
+   "countries": {
+    "Germany": 5,
+    "Poland": 10,
+    "United Kingdom": 40,
+    "Netherlands": 25,
+    "Denmark": 55
+   }
+  },
+  {
+   "id": "m33",
+   "map": "world",
+   "q": "Pin a country with a major lithium brine resource in the Andes or its salt flats.",
+   "ll": null,
+   "name": null,
+   "themes": [
+    "economic"
+   ],
+   "countries": {
+    "Chile": 5,
+    "Argentina": 10,
+    "Bolivia": 25,
+    "China": 45,
+    "United States": 60
+   }
+  }
+ ],
+ "riders": [
+  {
+   "id": "r01",
+   "name": "Mary Anning",
+   "al": [
+    "anning",
+    "mary anning"
+   ],
+   "clues": [
+    "Found a huge ichthyosaur skeleton on the Dorset coast in 1811.",
+    "Her finds helped establish that extinction was real.",
+    "Lyme Regis is on the Jurassic Coast.",
+    "Sold fossils to tourists to support her family.",
+    "Born in Lyme Regis in 1799."
+   ]
+  },
+  {
+   "id": "r02",
+   "name": "William Smith",
+   "al": [
+    "smith",
+    "william smith",
+    "strata smith"
+   ],
+   "clues": [
+    "Realised rock layers could be identified by their fossils.",
+    "Published a geological map of England and Wales in 1815.",
+    "Worked as a canal surveyor, cutting through rock layers.",
+    "Nicknamed Strata Smith.",
+    "Born in Oxfordshire in 1769."
+   ]
+  },
+  {
+   "id": "r03",
+   "name": "James Hutton",
+   "al": [
+    "hutton",
+    "james hutton"
+   ],
+   "clues": [
+    "Trained as a doctor before turning to farming and chemistry.",
+    "His 1788 paper Theory of the Earth argued for deep time.",
+    "His unconformity at Siccar Point is a famous example.",
+    "Often called the Father of Modern Geology.",
+    "Born in Edinburgh in 1726."
+   ]
+  },
+  {
+   "id": "r04",
+   "name": "Alfred Wegener",
+   "al": [
+    "wegener",
+    "alfred wegener"
+   ],
+   "clues": [
+    "Wrote The Origin of Continents and Oceans in 1915.",
+    "Proposed in 1912 that the continents had once been joined.",
+    "His idea of continental drift was rejected for decades.",
+    "Died on an expedition across the Greenland ice sheet in 1930.",
+    "Trained in astronomy and meteorology in Berlin."
+   ]
+  },
+  {
+   "id": "r05",
+   "name": "Inge Lehmann",
+   "al": [
+    "lehmann",
+    "inge lehmann"
+   ],
+   "clues": [
+    "Her 1936 paper overturned an old model of Earth’s core.",
+    "Her name is on a boundary inside the Earth.",
+    "Worked out from seismic waves that Earth has a solid inner core.",
+    "Lived to be over a hundred.",
+    "Danish seismologist, born in Copenhagen in 1888."
+   ]
+  },
+  {
+   "id": "r06",
+   "name": "Marie Tharp",
+   "al": [
+    "tharp",
+    "marie tharp"
+   ],
+   "clues": [
+    "Her 1950s maps showed a rift valley running down the Atlantic.",
+    "Worked with Bruce Heezen at Columbia University.",
+    "Her work helped support plate tectonics.",
+    "Mapped the ocean floor using soundings collected at sea.",
+    "Born in Michigan in 1920."
+   ]
+  },
+  {
+   "id": "r07",
+   "name": "Nicolas Steno",
+   "al": [
+    "steno",
+    "nicolas steno",
+    "niels stensen"
+   ],
+   "clues": [
+    "Beatified by the Catholic Church in 1988.",
+    "Later became a bishop.",
+    "Formulated the laws of superposition and original horizontality.",
+    "Studied shark teeth, which he called tongue stones.",
+    "Born in Copenhagen in 1638."
+   ]
+  },
+  {
+   "id": "r08",
+   "name": "Charles Lyell",
+   "al": [
+    "lyell",
+    "charles lyell"
+   ],
+   "clues": [
+    "Coined the terms Eocene, Miocene and Pliocene.",
+    "His Principles of Geology argued for slow, gradual change.",
+    "Trained as a lawyer before turning to geology.",
+    "Hugely influenced Charles Darwin.",
+    "Born in Angus, Scotland, in 1797."
+   ]
+  },
+  {
+   "id": "r09",
+   "name": "Diamond",
+   "al": [
+    "diamond",
+    "the diamond"
+   ],
+   "clues": [
+    "Forms roughly 150 km or more below the surface.",
+    "Carried up to the surface by kimberlite eruptions.",
+    "Scores 10 on Mohs’ scale.",
+    "Its name comes from the Greek for unconquerable.",
+    "Made of pure carbon."
+   ]
+  },
+  {
+   "id": "r10",
+   "name": "Obsidian",
+   "al": [
+    "obsidian",
+    "volcanic glass"
+   ],
+   "clues": [
+    "Forms when lava cools so fast that crystals cannot grow.",
+    "Sharp flakes of it were used as blades by early toolmakers.",
+    "Found in volcanic regions around the world.",
+    "Usually black and glassy.",
+    "Is a volcanic rock."
+   ]
+  },
+  {
+   "id": "r11",
+   "name": "Gypsum",
+   "al": [
+    "gypsum"
+   ],
+   "clues": [
+    "Forms when shallow seas evaporate.",
+    "Its clear variety is called selenite.",
+    "Heated, it becomes plaster of Paris.",
+    "Can be scratched with a fingernail.",
+    "Scores 2 on Mohs’ scale."
+   ]
+  },
+  {
+   "id": "r12",
+   "name": "Halite",
+   "al": [
+    "halite",
+    "rock salt"
+   ],
+   "clues": [
+    "Thick beds formed in the Mediterranean during the Messinian salinity crisis.",
+    "Dissolves easily in water.",
+    "Its crystals are cubes.",
+    "Is the mineral behind table salt.",
+    "Tastes salty."
+   ]
+  },
+  {
+   "id": "r13",
+   "name": "Clair Patterson",
+   "al": [
+    "patterson",
+    "clair patterson",
+    "claire patterson"
+   ],
+   "clues": [
+    "Used lead isotopes from the Canyon Diablo meteorite to date the Earth.",
+    "Set up a sterile, clean laboratory at Caltech in 1952 to beat lead contamination.",
+    "Campaigned against leaded petrol.",
+    "Found lead contamination everywhere, even in his own hair.",
+    "Born in Mitchellville, Iowa, in 1922."
+   ]
+  },
+  {
+   "id": "r14",
+   "name": "Florence Bascom",
+   "al": [
+    "bascom",
+    "florence bascom"
+   ],
+   "clues": [
+    "Was the second woman in the United States to earn a PhD in geology.",
+    "Was the first woman hired by the US Geological Survey, in 1896.",
+    "Was the first woman to earn a PhD from Johns Hopkins, in 1893.",
+    "Taught at Bryn Mawr College, where she founded the geology department.",
+    "Was the daughter of a University of Wisconsin professor."
+   ]
+  },
+  {
+   "id": "r15",
+   "name": "Harry Hess",
+   "al": [
+    "hess",
+    "harry hess"
+   ],
+   "clues": [
+    "Proposed that new ocean floor forms at mid-ocean ridges and spreads sideways.",
+    "Published his seafloor-spreading idea in 1962.",
+    "Used echo sounders on US Navy ships during the Second World War.",
+    "Worked as a geologist at Princeton University.",
+    "Was born in 1906."
+   ]
+  },
+  {
+   "id": "r16",
+   "name": "J. Tuzo Wilson",
+   "al": [
+    "wilson",
+    "tuzo wilson",
+    "j tuzo wilson"
+   ],
+   "clues": [
+    "Described the Wilson cycle, in which oceans open and later close.",
+    "In 1963 proposed hotspots to explain chains such as the Hawaiian islands.",
+    "Was Canadian and directed the Ontario Science Centre.",
+    "Was born in Ottawa in 1908.",
+    "Helped establish the plate tectonics framework in the 1960s."
+   ]
+  },
+  {
+   "id": "r17",
+   "name": "Eduard Suess",
+   "al": [
+    "suess",
+    "eduard suess",
+    "edward suess"
+   ],
+   "clues": [
+    "Named the supercontinent Gondwana in 1885.",
+    "Wrote the multi-volume Das Antlitz der Erde, The Face of the Earth.",
+    "Named the ancient Tethys Ocean.",
+    "Was a member of the Austrian parliament.",
+    "Was born in London in 1831 to Austrian parents."
+   ]
+  },
+  {
+   "id": "r18",
+   "name": "Gideon Mantell",
+   "al": [
+    "mantell",
+    "gideon mantell"
+   ],
+   "clues": [
+    "Found fossil teeth in a Sussex quarry in 1822 that led to Iguanodon.",
+    "Was a surgeon in the town of Lewes.",
+    "Wrote about fossil reptiles and the geology of the Weald.",
+    "Was born in Lewes in 1790.",
+    "Named Iguanodon in 1825."
+   ]
+  },
+  {
+   "id": "r19",
+   "name": "Arthur Holmes",
+   "al": [
+    "holmes",
+    "arthur holmes"
+   ],
+   "clues": [
+    "Used radioactive decay to estimate the age of the Earth.",
+    "Argued that convection in the mantle could drive continental drift.",
+    "Wrote the influential Principles of Physical Geology, in 1944.",
+    "Was a British geologist.",
+    "Was born in Gateshead in 1890."
+   ]
+  },
+  {
+   "id": "r20",
+   "name": "Hugh Miller",
+   "al": [
+    "miller",
+    "hugh miller"
+   ],
+   "clues": [
+    "Wrote The Old Red Sandstone, published in 1841.",
+    "Worked as a stonemason before becoming a geologist.",
+    "Later edited the Edinburgh newspaper The Witness.",
+    "Studied fossil fishes from the Scottish Highlands.",
+    "Was born in Cromarty in 1802."
+   ]
+  },
+  {
+   "id": "r21",
+   "name": "Quartz",
+   "al": [
+    "quartz",
+    "rock crystal"
+   ],
+   "clues": [
+    "Is the second most abundant mineral in Earth’s continental crust.",
+    "Has polymorphs such as coesite and stishovite formed under extreme pressure.",
+    "Scores 7 on Mohs’ scale.",
+    "Forms the sand grains of most beaches.",
+    "Smoky, rose and amethyst are all colour varieties."
+   ]
+  },
+  {
+   "id": "r22",
+   "name": "Feldspar",
+   "al": [
+    "feldspar",
+    "feldspars"
+   ],
+   "clues": [
+    "Makes up roughly half of Earth’s continental crust.",
+    "Plagioclase is its sodium-calcium series.",
+    "Orthoclase is its potassium member.",
+    "Breaks along two cleavages that meet at about 90 degrees.",
+    "Weathers to clay, such as kaolinite."
+   ]
+  },
+  {
+   "id": "r23",
+   "name": "Pyrite",
+   "al": [
+    "pyrite",
+    "fools gold",
+    "fool’s gold"
+   ],
+   "clues": [
+    "Its name comes from the Greek word for fire, because it can spark when struck.",
+    "Oxidises to release sulfuric acid, causing acid mine drainage.",
+    "Forms cubic crystals with a brassy yellow lustre.",
+    "Its formula is FeS2.",
+    "Scores 6 to 6.5 on Mohs’ scale."
+   ]
+  },
+  {
+   "id": "r24",
+   "name": "Kimberlite",
+   "al": [
+    "kimberlite"
+   ],
+   "clues": [
+    "Is a rare, deep-sourced igneous rock that erupts explosively.",
+    "Carries diamonds from the mantle up to the surface.",
+    "Is named after Kimberley in South Africa.",
+    "Forms pipe-shaped volcanic chimneys that can be mined.",
+    "Contains olivine and other mantle-derived minerals."
+   ]
+  },
+  {
+   "id": "r25",
+   "name": "Olivine",
+   "al": [
+    "olivine",
+    "peridot"
+   ],
+   "clues": [
+    "Makes up most of the upper mantle.",
+    "Its magnesium-rich end member is forsterite.",
+    "Its iron-rich end member is fayalite.",
+    "Its gem variety is peridot.",
+    "Is named after its olive-green colour."
+   ]
+  },
+  {
+   "id": "r26",
+   "name": "Galena",
+   "al": [
+    "galena"
+   ],
+   "clues": [
+    "Is the main ore of lead.",
+    "Often contains silver, making it an important silver ore.",
+    "Has perfect cubic cleavage.",
+    "Scores about 2.5 on Mohs’ scale.",
+    "Forms with sphalerite in many lead-zinc deposits."
+   ]
+  }
+ ]
 }</script>
 <script>
 // ---------- Maps ----------
@@ -697,12 +6335,14 @@ return '';
 
 // ---------- Map drawing ----------
 const PIN='M0 0C-4 -6 -10 -12 -10 -19A10 10 0 1 1 10 -19C10 -12 4 -6 0 0Z';
-function mapSVG(def){
+// The map's visible window: the whole map, or a zoomed box given as [lonMin,lonMax,latMin,latMax].
+function viewOf(def,view){if(!view)return {x:0,y:0,w:600,h:def.H};const [x0,y0]=proj(def,view[3],view[0]),[x1,y1]=proj(def,view[2],view[1]);return {x:x0,y:y0,w:x1-x0,h:y1-y0}}
+function mapSVG(def,vb){vb=vb||viewOf(def,null);
 const [cx,cy]=def.compass;
 const refs=def.refs.map(([n,la,lo])=>{const [x,y]=proj(def,la,lo);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="${INK}"/><text x="${(x+5).toFixed(1)}" y="${(y+3.5).toFixed(1)}" class="ref">${n}</text>`}).join('');
-return `<svg viewBox="0 0 600 ${def.H}" role="img" aria-label="Hand-drawn map of ${MAPNAME[Object.keys(MAPDEF).find(k=>MAPDEF[k]===def)]}">
+return `<svg viewBox="${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}" role="img" aria-label="Hand-drawn map of ${MAPNAME[Object.keys(MAPDEF).find(k=>MAPDEF[k]===def)]}">
 <defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#4a2d7a" stroke-width="1.2"/></pattern><clipPath id="mclip"><path id="mclipd" d=""/></clipPath></defs>
-<rect width="600" height="${def.H}" fill="#2a1447"/><rect width="600" height="${def.H}" fill="url(#hatch)"/>
+<rect x="${vb.x.toFixed(1)}" y="${vb.y.toFixed(1)}" width="${vb.w.toFixed(1)}" height="${vb.h.toFixed(1)}" fill="#2a1447"/><rect x="${vb.x.toFixed(1)}" y="${vb.y.toFixed(1)}" width="${vb.w.toFixed(1)}" height="${vb.h.toFixed(1)}" fill="url(#hatch)"/>
 <path d="${def.land}" fill="${CREAM}"/>
 <g id="mflag" clip-path="url(#mclip)"></g>
 <path d="${def.land}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>
@@ -758,7 +6398,7 @@ const API_ON=/^https:\/\/script\.google\.com\//.test(API_URL);
 let TEXT=[],MAPQS=[],RIDERS=[],SCHEDULE=[],PEOPLE=[];
 function apply(bank){
 TEXT=bank.prompts.map(p=>({q:p.q,themes:p.themes||[],a:p.a}));
-MAPQS=bank.maps.map(m=>({map:m.map,q:m.q,ll:m.ll||null,name:m.name||null,countries:m.countries||null,themes:m.themes||[]}));
+MAPQS=bank.maps.map(m=>{const v=(m.themes||[]).find(t=>/^view:/.test(t));return {map:m.map,q:m.q,ll:m.ll||null,name:m.name||null,countries:m.countries||null,themes:(m.themes||[]).filter(t=>!/^view:/.test(t)),view:v?v.slice(5).split(';').map(Number):null}});
 RIDERS=bank.riders.map(r=>({name:r.name,al:r.al||[],clues:r.clues}));
 // Every name a player might type for the mystery rider gets the full spelling back.
 const seen=new Map();
@@ -770,24 +6410,32 @@ buildSchedule();
 // Variety rules: a stage never repeats a theme, and its map round never shares a theme with that stage’s prompts.
 // The bank is dealt in its own order (sheet row order), so a stage that has been played never changes when rows are added at the end.
 function buildSchedule(){
-const pool=TEXT.slice(),maps=MAPQS.slice(),days=[];let prevMap=null;
-while(pool.length>=5){
-const picks=[],used=new Set();
+// One stage per map, so every map round is seen before any repeats. Prompts are dealt in sheet order and wrap round when used up.
+const PALAEO=new Set(['fossils','periods','extinction','dinosaurs','palaeoclimate']);
+const isPal=x=>x.themes.some(t=>PALAEO.has(t));
+const D=Math.max(MAPQS.length,Math.ceil(TEXT.length/5));
+let pool=TEXT.slice(),maps=MAPQS.slice(),days=[],prevMap=null;
+for(let d=0;d<D&&TEXT.length>=5;d++){
+if(pool.length<5){const left=pool.slice();pool=left.concat(TEXT.filter(q=>!left.includes(q)))}
+const picks=[],used=new Set();let pal=0;
 for(const strict of [true,false])for(let k=0;k<pool.length&&picks.length<5;k++){
 const q=pool[k];
 if(strict&&q.themes.some(t=>used.has(t)))continue;
-picks.push(q);q.themes.forEach(t=>used.add(t));pool.splice(k,1);k=-1;
+if(strict&&isPal(q)&&pal>=1)continue;
+picks.push(q);if(isPal(q))pal++;q.themes.forEach(t=>used.add(t));pool.splice(k,1);k=-1;
 }
-let mi=maps.findIndex(m=>!m.themes.some(t=>used.has(t))&&m.map!==prevMap);
-if(mi<0)mi=0;
-const m=maps.length?maps.splice(mi,1)[0]:(MAPQS.length?MAPQS[days.length%MAPQS.length]:null);
+if(!maps.length)maps=MAPQS.slice();
+const ok=m=>!m.themes.some(t=>used.has(t))&&m.map!==prevMap&&!(pal>=1&&m.themes.some(t=>PALAEO.has(t)));
+let mi=maps.findIndex(ok);if(mi<0)mi=maps.findIndex(m=>m.map!==prevMap);if(mi<0)mi=0;
+const m=maps.length?maps.splice(mi,1)[0]:null;
 if(m)prevMap=m.map;
-days.push({round:[picks[0],picks[1],picks[2],m,picks[3],picks[4]].filter(Boolean),rider:RIDERS.length?RIDERS[days.length%RIDERS.length]:null});
+days.push({round:[picks[0],picks[1],picks[2],m,picks[3],picks[4]].filter(Boolean),rider:RIDERS.length?RIDERS[d%RIDERS.length]:null});
 }
 SCHEDULE=days;
 }
 function stageFor(ds){const n=Math.max(0,dayIdx(ds));const s=SCHEDULE.length?SCHEDULE[n%SCHEDULE.length]:{round:[],rider:null};return {n,...s}}
 let ROUND,RIDER,STAGE_DAY,STAGE_N;
+let MAPVB=null;
 function setStage(ds){const s=stageFor(ds);ROUND=s.round;RIDER=s.rider;STAGE_DAY=ds;STAGE_N=s.n}
 
 // ---------- Matching ----------
@@ -914,7 +6562,7 @@ $('prompt').textContent=cur.q;
 $('fb').innerHTML='';
 $('clues').hidden=true;$('wrong').innerHTML='';$('giveup').hidden=true;$('next').hidden=true;
 $('mapwrap').hidden=!cur.map;$('answerrow').hidden=!!cur.map;
-if(cur.map){const def=MAPDEF[cur.map];$('mapbox').innerHTML=mapSVG(def);$('lockpin').disabled=true;$('mapbox').querySelector('svg').addEventListener('click',onMapTap)}
+if(cur.map){const def=MAPDEF[cur.map];MAPVB=viewOf(def,cur.view);$('mapbox').innerHTML=mapSVG(def,MAPVB);$('lockpin').disabled=true;$('mapbox').querySelector('svg').addEventListener('click',onMapTap)}
 else{$('ans').disabled=false;$('go').disabled=false;$('ans').value='';$('ans').placeholder='Your one answer';$('ans').focus()}
 tickUI();clearInterval(S.tid);S.tid=setInterval(tick,100);
 }
@@ -931,7 +6579,7 @@ S.ended=true;clearInterval(S.tid);
 S.log.push(entry);S.score+=entry.p;
 $('fb').innerHTML=html;
 $('ans').disabled=true;$('go').disabled=true;$('lockpin').disabled=true;
-$('next').hidden=false;$('next').textContent=S.i>=ROUND.length-1?(S.bonus?'See your score →':'Mystery rider →'):'Next →';
+$('next').hidden=false;$('next').textContent=S.i>=ROUND.length-1?(S.bonus?'See your score →':'Mystery round →'):'Next →';
 if(!S.bonus)drawClimb(hpOf(S.score));
 }
 const hpOf=s=>Math.min(21,Math.floor(s/PER));
@@ -955,8 +6603,8 @@ $('ans').select();
 function onMapTap(e){
 if(S.ended)return;
 const def=MAPDEF[ROUND[S.i].map];
-const r=e.currentTarget.getBoundingClientRect();
-const x=(e.clientX-r.left)/r.width*600,y=(e.clientY-r.top)/r.height*def.H;
+const r=e.currentTarget.getBoundingClientRect(),vb=MAPVB||{x:0,y:0,w:600,h:def.H};
+const x=vb.x+(e.clientX-r.left)/r.width*vb.w,y=vb.y+(e.clientY-r.top)/r.height*vb.h;
 S.guess=unproj(def,x,y);
 drawPins();$('lockpin').disabled=false;
 }

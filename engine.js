@@ -21,7 +21,7 @@ const API_ON=/^https:\/\/script\.google\.com\//.test(API_URL);
 let TEXT=[],MAPQS=[],RIDERS=[],SCHEDULE=[],PEOPLE=[];
 function apply(bank){
 TEXT=bank.prompts.map(p=>({q:p.q,themes:p.themes||[],a:p.a}));
-MAPQS=bank.maps.map(m=>({map:m.map,q:m.q,ll:m.ll||null,name:m.name||null,countries:m.countries||null,themes:m.themes||[]}));
+MAPQS=bank.maps.map(m=>{const v=(m.themes||[]).find(t=>/^view:/.test(t));return {map:m.map,q:m.q,ll:m.ll||null,name:m.name||null,countries:m.countries||null,themes:(m.themes||[]).filter(t=>!/^view:/.test(t)),view:v?v.slice(5).split(';').map(Number):null}});
 RIDERS=bank.riders.map(r=>({name:r.name,al:r.al||[],clues:r.clues}));
 // Every name a player might type for the mystery rider gets the full spelling back.
 const seen=new Map();
@@ -33,24 +33,32 @@ buildSchedule();
 // Variety rules: a stage never repeats a theme, and its map round never shares a theme with that stage’s prompts.
 // The bank is dealt in its own order (sheet row order), so a stage that has been played never changes when rows are added at the end.
 function buildSchedule(){
-const pool=TEXT.slice(),maps=MAPQS.slice(),days=[];let prevMap=null;
-while(pool.length>=5){
-const picks=[],used=new Set();
+// One stage per map, so every map round is seen before any repeats. Prompts are dealt in sheet order and wrap round when used up.
+const PALAEO=new Set(['fossils','periods','extinction','dinosaurs','palaeoclimate']);
+const isPal=x=>x.themes.some(t=>PALAEO.has(t));
+const D=Math.max(MAPQS.length,Math.ceil(TEXT.length/5));
+let pool=TEXT.slice(),maps=MAPQS.slice(),days=[],prevMap=null;
+for(let d=0;d<D&&TEXT.length>=5;d++){
+if(pool.length<5){const left=pool.slice();pool=left.concat(TEXT.filter(q=>!left.includes(q)))}
+const picks=[],used=new Set();let pal=0;
 for(const strict of [true,false])for(let k=0;k<pool.length&&picks.length<5;k++){
 const q=pool[k];
 if(strict&&q.themes.some(t=>used.has(t)))continue;
-picks.push(q);q.themes.forEach(t=>used.add(t));pool.splice(k,1);k=-1;
+if(strict&&isPal(q)&&pal>=1)continue;
+picks.push(q);if(isPal(q))pal++;q.themes.forEach(t=>used.add(t));pool.splice(k,1);k=-1;
 }
-let mi=maps.findIndex(m=>!m.themes.some(t=>used.has(t))&&m.map!==prevMap);
-if(mi<0)mi=0;
-const m=maps.length?maps.splice(mi,1)[0]:(MAPQS.length?MAPQS[days.length%MAPQS.length]:null);
+if(!maps.length)maps=MAPQS.slice();
+const ok=m=>!m.themes.some(t=>used.has(t))&&m.map!==prevMap&&!(pal>=1&&m.themes.some(t=>PALAEO.has(t)));
+let mi=maps.findIndex(ok);if(mi<0)mi=maps.findIndex(m=>m.map!==prevMap);if(mi<0)mi=0;
+const m=maps.length?maps.splice(mi,1)[0]:null;
 if(m)prevMap=m.map;
-days.push({round:[picks[0],picks[1],picks[2],m,picks[3],picks[4]].filter(Boolean),rider:RIDERS.length?RIDERS[days.length%RIDERS.length]:null});
+days.push({round:[picks[0],picks[1],picks[2],m,picks[3],picks[4]].filter(Boolean),rider:RIDERS.length?RIDERS[d%RIDERS.length]:null});
 }
 SCHEDULE=days;
 }
 function stageFor(ds){const n=Math.max(0,dayIdx(ds));const s=SCHEDULE.length?SCHEDULE[n%SCHEDULE.length]:{round:[],rider:null};return {n,...s}}
 let ROUND,RIDER,STAGE_DAY,STAGE_N;
+let MAPVB=null;
 function setStage(ds){const s=stageFor(ds);ROUND=s.round;RIDER=s.rider;STAGE_DAY=ds;STAGE_N=s.n}
 
 // ---------- Matching ----------
@@ -177,7 +185,7 @@ $('prompt').textContent=cur.q;
 $('fb').innerHTML='';
 $('clues').hidden=true;$('wrong').innerHTML='';$('giveup').hidden=true;$('next').hidden=true;
 $('mapwrap').hidden=!cur.map;$('answerrow').hidden=!!cur.map;
-if(cur.map){const def=MAPDEF[cur.map];$('mapbox').innerHTML=mapSVG(def);$('lockpin').disabled=true;$('mapbox').querySelector('svg').addEventListener('click',onMapTap)}
+if(cur.map){const def=MAPDEF[cur.map];MAPVB=viewOf(def,cur.view);$('mapbox').innerHTML=mapSVG(def,MAPVB);$('lockpin').disabled=true;$('mapbox').querySelector('svg').addEventListener('click',onMapTap)}
 else{$('ans').disabled=false;$('go').disabled=false;$('ans').value='';$('ans').placeholder='Your one answer';$('ans').focus()}
 tickUI();clearInterval(S.tid);S.tid=setInterval(tick,100);
 }
@@ -194,7 +202,7 @@ S.ended=true;clearInterval(S.tid);
 S.log.push(entry);S.score+=entry.p;
 $('fb').innerHTML=html;
 $('ans').disabled=true;$('go').disabled=true;$('lockpin').disabled=true;
-$('next').hidden=false;$('next').textContent=S.i>=ROUND.length-1?(S.bonus?'See your score →':'Mystery rider →'):'Next →';
+$('next').hidden=false;$('next').textContent=S.i>=ROUND.length-1?(S.bonus?'See your score →':'Mystery round →'):'Next →';
 if(!S.bonus)drawClimb(hpOf(S.score));
 }
 const hpOf=s=>Math.min(21,Math.floor(s/PER));
@@ -218,8 +226,8 @@ $('ans').select();
 function onMapTap(e){
 if(S.ended)return;
 const def=MAPDEF[ROUND[S.i].map];
-const r=e.currentTarget.getBoundingClientRect();
-const x=(e.clientX-r.left)/r.width*600,y=(e.clientY-r.top)/r.height*def.H;
+const r=e.currentTarget.getBoundingClientRect(),vb=MAPVB||{x:0,y:0,w:600,h:def.H};
+const x=vb.x+(e.clientX-r.left)/r.width*vb.w,y=vb.y+(e.clientY-r.top)/r.height*vb.h;
 S.guess=unproj(def,x,y);
 drawPins();$('lockpin').disabled=false;
 }

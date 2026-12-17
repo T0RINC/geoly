@@ -1,11 +1,13 @@
 // ---------- Map drawing ----------
 const PIN='M0 0C-4 -6 -10 -12 -10 -19A10 10 0 1 1 10 -19C10 -12 4 -6 0 0Z';
-function mapSVG(def){
+// The map's visible window: the whole map, or a zoomed box given as [lonMin,lonMax,latMin,latMax].
+function viewOf(def,view){if(!view)return {x:0,y:0,w:600,h:def.H};const [x0,y0]=proj(def,view[3],view[0]),[x1,y1]=proj(def,view[2],view[1]);return {x:x0,y:y0,w:x1-x0,h:y1-y0}}
+function mapSVG(def,vb){vb=vb||viewOf(def,null);
 const [cx,cy]=def.compass;
 const refs=def.refs.map(([n,la,lo])=>{const [x,y]=proj(def,la,lo);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="${INK}"/><text x="${(x+5).toFixed(1)}" y="${(y+3.5).toFixed(1)}" class="ref">${n}</text>`}).join('');
-return `<svg viewBox="0 0 600 ${def.H}" role="img" aria-label="Hand-drawn map of ${MAPNAME[Object.keys(MAPDEF).find(k=>MAPDEF[k]===def)]}">
+return `<svg viewBox="${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}" role="img" aria-label="Hand-drawn map of ${MAPNAME[Object.keys(MAPDEF).find(k=>MAPDEF[k]===def)]}">
 <defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#4a2d7a" stroke-width="1.2"/></pattern><clipPath id="mclip"><path id="mclipd" d=""/></clipPath></defs>
-<rect width="600" height="${def.H}" fill="#2a1447"/><rect width="600" height="${def.H}" fill="url(#hatch)"/>
+<rect x="${vb.x.toFixed(1)}" y="${vb.y.toFixed(1)}" width="${vb.w.toFixed(1)}" height="${vb.h.toFixed(1)}" fill="#2a1447"/><rect x="${vb.x.toFixed(1)}" y="${vb.y.toFixed(1)}" width="${vb.w.toFixed(1)}" height="${vb.h.toFixed(1)}" fill="url(#hatch)"/>
 <path d="${def.land}" fill="${CREAM}"/>
 <g id="mflag" clip-path="url(#mclip)"></g>
 <path d="${def.land}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>
