@@ -242,10 +242,12 @@ lock({qi:S.i,a:c?`Pinned ${c}`:'Pinned the sea',p,c},`<span class="tier">${t[2]}
 return revealMap(cur,def,c);
 }
 // Score falls away smoothly with distance; landing in the right country adds a small bonus.
-const d=Math.round(hav(S.guess,cur.ll)),same=!cur.noflag&&!dz&&!disputedAt(def,cur.ll)&&c&&c===(countryAt(def,cur.ll)||nearestCountry(def,...proj(def,cur.ll[0],cur.ll[1])));
+const d=Math.round(hav(S.guess,cur.ll)),tc=countryAt(def,cur.ll)||nearestCountry(def,...proj(def,cur.ll[0],cur.ll[1]));
+// A pin in the sea just off the right place still counts as the right country.
+const same=!cur.noflag&&!dz&&!disputedAt(def,cur.ll)&&tc&&(c===tc||(!c&&d<=Math.max(150,def.D*0.5)));
 const p=Math.round(80*Math.exp(-d/def.D)/5)*5+(same?5:0);const t=tierOf(p);
 lock({qi:S.i,a:`${d.toLocaleString('en-GB')} km off`,p},`<span class="tier">${t[2]} ${t[1]}</span> · ${d.toLocaleString('en-GB')} km off${same?' · right country +5':''} · +${p}`);
-revealMap(cur,def,same?c:null);
+revealMap(cur,def,same?tc:null);
 }
 
 function startMystery(k){
