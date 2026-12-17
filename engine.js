@@ -179,7 +179,7 @@ if(S.i>=ROUND.length){if(S.bonus)return finishBonus();startMystery(0);return}
 const cur=ROUND[S.i];
 Object.assign(S,{mode:'prompt',t:TIME,ended:false,guess:null});
 show('play');
-$('pnum').innerHTML=`${pad(S.i+1)}<span> / ${pad(ROUND.length+1)}</span>`;
+$('pnum').innerHTML=`${pad(S.i+1)}<span> / ${pad(ROUND.length+(S.bonus?0:1))}</span>`;
 $('pkind').textContent=S.bonus?`Where on Earth is Geoly? · ${MAPNAME[cur.map]}`:cur.map?`Map round · ${MAPNAME[cur.map]}`:(STAGE_DAY===TODAY?'Prompt':`Stage ${STAGE_N+1} · prompt`);
 $('barwrap').hidden=false;
 $('prompt').textContent=cur.q;
