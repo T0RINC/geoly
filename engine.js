@@ -95,7 +95,8 @@ const BANDS=[
 {n:'Ordovician',age:'485 to 444 Ma',c:'#7dffb2',ic:'trilobite',f:'Life spreads through the seas.'},
 {n:'Cambrian',age:'539 to 485 Ma',c:'#ffe066',ic:'trilobite',f:'The Burgess Shale and the explosion of animals.'},
 {n:'Proterozoic',age:'2.5 Ga to 539 Ma',c:'#c9b8ff',ic:'crystal',f:'Snowball Earth, then Ediacaran life.'},
-{n:'Hadean',age:'4.6 to 2.5 Ga',c:'#ff4fa3',ic:'geode',f:'Earth forms from dust and debris.'}
+{n:'Archean',age:'4.0 to 2.5 Ga',c:'#7dffb2',ic:'crystal',f:'The first life, in microbial mats.'},
+{n:'Hadean',age:'4.6 to 4.0 Ga',c:'#ff4fa3',ic:'geode',f:'Earth forms from dust and debris.'}
 ];
 const UNLOCK=BANDS.map((_,i)=>Math.round(i*21/(BANDS.length-1)));
 const SPR={
@@ -114,7 +115,7 @@ const rows=SPR[name];let out='';
 rows.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch!=='.'&&PXC[ch])out+=`<rect x="${x+i*s}" y="${y+j*s}" width="${s}" height="${s}" fill="${PXC[ch]}"/>`}));
 return out;
 }
-function bandAt(hp){const i=Math.min(BANDS.length-1,Math.max(0,Math.round((1-Math.min(hp,21)/21)*(BANDS.length-1))));return {...BANDS[i],i}}
+function bandAt(hp){let i=0;UNLOCK.forEach((u,j)=>{if(hp>=u)i=j});return {...BANDS[i],i}}
 function placeName(hp){if(hp<=0)return 'the surface, '+BANDS[0].n;if(hp>=21)return 'Earth’s origin';return bandAt(hp).n}
 function drawClimb(hp){
 const top=36,bh=30,W=600,H=top+BANDS.length*bh+28;
@@ -131,7 +132,7 @@ else s+=`<rect x="${W-40}" y="${y+6}" width="24" height="18" fill="#2a1447"/><te
 const band=bandAt(hp);
 const dy=top+Math.min(21,Math.max(0,hp))/21*(BANDS.length*bh);
 s+=`<g transform="translate(6 ${dy.toFixed(1)})"><rect x="0" y="-6" width="18" height="12" fill="${RED}" stroke="${INK}" stroke-width="2"/><rect x="18" y="-2" width="10" height="4" fill="#ffffff"/></g>`;
-$('climb').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Descent through Earth’s history, drill at ${placeName(hp)}"><rect width="${W}" height="${H}" fill="#0d0519"/>${s}<text x="16" y="22" font-family="Press Start 2P,monospace" font-size="10" fill="${YELLOW_T}">${hp>=21?'ORIGIN REACHED':'DEPTH '+Math.min(hp,21)+' / 21'}</text></svg><p class="muted" style="margin-top:8px">${hp>=21?'You have reached Earth’s origin.':'The drill is in the '+band.n+'. Icons appear as you reach each layer.'}</p>`;
+$('climb').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Descent through Earth’s history, drill at ${placeName(hp)}"><rect width="${W}" height="${H}" fill="#0d0519"/>${s}<text x="16" y="22" font-family="Press Start 2P,monospace" font-size="10" fill="${YELLOW_T}">${hp>=21?'ORIGIN REACHED':'DEPTH '+Math.min(hp,21)+' / 21'}</text></svg><p class="muted" style="margin-top:8px">${hp>=21?'You have reached Earth’s origin.':(hp<=0?'You are at the surface.':'You have drilled down to the '+band.n+'.')+' Every 25 points takes you one layer deeper.'}</p>`;
 }
 const YELLOW_T='#ffe066';
 
