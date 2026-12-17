@@ -14,7 +14,7 @@ const SEED=JSON.parse(document.getElementById('seed').textContent);
 
 // Leaderboard and question bank: a Google Sheet behind an Apps Script web app (see apps-script/README.md).
 // Until you paste the web app URL, Geoly uses the bank built into this page and has no leaderboard.
-const API_URL='PASTE_APPS_SCRIPT_WEB_APP_URL_HERE';
+const API_URL='https://script.google.com/macros/s/AKfycbzagnIpXhqLOQj5Ds8Xl4d1k1-_IH7iBPPp3AxWUEQH8RLEwvEghZgf7Y6jzhNgbREk6Q/exec';
 const API_ON=/^https:\/\/script\.google\.com\//.test(API_URL);
 
 // ---------- Bank: prompts, map rounds and riders, from the Sheet (or the built-in copy) ----------
