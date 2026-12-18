@@ -929,161 +929,300 @@
   },
   {
    "id": "p12",
-   "q": "Name a geologist who worked on stratigraphy before 1850.",
+   "q": "Name a mountain range.",
    "themes": [
     "history",
     "stratigraphy"
    ],
    "a": [
     {
-     "n": "William Smith",
+     "n": "Himalaya",
      "p": 5,
      "al": [
-      "smith",
-      "william smith",
-      "strata smith"
+      "himalayas",
+      "the himalayas"
      ]
     },
     {
-     "n": "Nicolas Steno",
-     "p": 10,
+     "n": "Alps",
+     "p": 5,
      "al": [
-      "steno",
-      "niels stensen",
-      "nicolas steno"
+      "the alps"
      ]
     },
     {
-     "n": "Charles Lyell",
-     "p": 10,
+     "n": "Andes",
+     "p": 5,
+     "al": []
+    },
+    {
+     "n": "Rocky Mountains",
+     "p": 8,
      "al": [
-      "lyell",
-      "charles lyell"
+      "rockies"
      ]
     },
     {
-     "n": "James Hutton",
-     "p": 15,
+     "n": "Appalachians",
+     "p": 20,
      "al": [
-      "hutton",
-      "james hutton"
+      "appalachian mountains"
      ]
     },
     {
-     "n": "Georges Cuvier",
+     "n": "Pyrenees",
+     "p": 25,
+     "al": []
+    },
+    {
+     "n": "Urals",
      "p": 25,
      "al": [
-      "cuvier",
-      "georges cuvier"
+      "ural mountains"
      ]
     },
     {
-     "n": "Abraham Werner",
+     "n": "Atlas Mountains",
      "p": 30,
      "al": [
-      "werner",
-      "abraham werner"
+      "atlas"
      ]
     },
     {
-     "n": "Adam Sedgwick",
-     "p": 40,
+     "n": "Carpathians",
+     "p": 35,
      "al": [
-      "sedgwick",
-      "adam sedgwick"
+      "carpathian mountains"
      ]
     },
     {
-     "n": "Roderick Murchison",
+     "n": "Caucasus",
+     "p": 35,
+     "al": []
+    },
+    {
+     "n": "Sierra Nevada",
      "p": 40,
-     "al": [
-      "murchison",
-      "roderick murchison"
-     ]
+     "al": []
     },
     {
-     "n": "Gideon Mantell",
+     "n": "Apennines",
      "p": 45,
+     "al": []
+    },
+    {
+     "n": "Karakoram",
+     "p": 50,
+     "al": []
+    },
+    {
+     "n": "Southern Alps",
+     "p": 50,
+     "al": []
+    },
+    {
+     "n": "Hindu Kush",
+     "p": 55,
+     "al": []
+    },
+    {
+     "n": "Great Dividing Range",
+     "p": 55,
+     "al": []
+    },
+    {
+     "n": "Zagros",
+     "p": 60,
      "al": [
-      "mantell",
-      "gideon mantell"
+      "zagros mountains"
      ]
     },
     {
-     "n": "Hugh Miller",
+     "n": "Drakensberg",
+     "p": 60,
+     "al": []
+    },
+    {
+     "n": "Tian Shan",
+     "p": 65,
+     "al": [
+      "tien shan"
+     ]
+    },
+    {
+     "n": "Pamirs",
      "p": 70,
      "al": [
-      "hugh miller"
+      "pamir",
+      "pamir mountains"
      ]
     },
     {
-     "n": "Giovanni Arduino",
-     "p": 90,
+     "n": "Dinarides",
+     "p": 70,
      "al": [
-      "arduino",
-      "giovanni arduino"
+      "dinaric alps"
      ]
+    },
+    {
+     "n": "Altai",
+     "p": 75,
+     "al": [
+      "altai mountains"
+     ]
+    },
+    {
+     "n": "Scandinavian Mountains",
+     "p": 75,
+     "al": [
+      "scandes"
+     ]
+    },
+    {
+     "n": "Transantarctic Mountains",
+     "p": 85,
+     "al": []
+    },
+    {
+     "n": "Brooks Range",
+     "p": 85,
+     "al": []
     }
    ]
   },
   {
    "id": "p13",
-   "q": "Name a famous geology book published before 1900.",
+   "q": "Name a gemstone.",
    "themes": [
     "history"
    ],
    "a": [
     {
-     "n": "Principles of Geology",
-     "p": 10,
-     "al": [
-      "principles of geology",
-      "lyell principles",
-      "principles"
-     ]
+     "n": "Diamond",
+     "p": 5,
+     "al": []
     },
     {
-     "n": "Theory of the Earth",
+     "n": "Ruby",
+     "p": 8,
+     "al": []
+    },
+    {
+     "n": "Sapphire",
+     "p": 8,
+     "al": []
+    },
+    {
+     "n": "Emerald",
+     "p": 8,
+     "al": []
+    },
+    {
+     "n": "Amethyst",
+     "p": 15,
+     "al": []
+    },
+    {
+     "n": "Opal",
+     "p": 20,
+     "al": []
+    },
+    {
+     "n": "Topaz",
      "p": 25,
+     "al": []
+    },
+    {
+     "n": "Garnet",
+     "p": 25,
+     "al": []
+    },
+    {
+     "n": "Aquamarine",
+     "p": 30,
+     "al": []
+    },
+    {
+     "n": "Jade",
+     "p": 35,
      "al": [
-      "theory of the earth",
-      "hutton theory"
+      "jadeite",
+      "nephrite"
      ]
     },
     {
-     "n": "Strata Identified by Organized Fossils",
+     "n": "Peridot",
+     "p": 35,
+     "al": []
+    },
+    {
+     "n": "Turquoise",
+     "p": 35,
+     "al": []
+    },
+    {
+     "n": "Lapis lazuli",
+     "p": 45,
+     "al": [
+      "lapis"
+     ]
+    },
+    {
+     "n": "Tourmaline",
+     "p": 50,
+     "al": []
+    },
+    {
+     "n": "Moonstone",
+     "p": 55,
+     "al": []
+    },
+    {
+     "n": "Zircon",
+     "p": 65,
+     "al": []
+    },
+    {
+     "n": "Tanzanite",
+     "p": 60,
+     "al": []
+    },
+    {
+     "n": "Spinel",
      "p": 70,
-     "al": [
-      "strata identified by organized fossils",
-      "strata identified",
-      "smith 1816"
-     ]
+     "al": []
     },
     {
-     "n": "Discours sur les révolutions de la surface du globe",
+     "n": "Alexandrite",
+     "p": 75,
+     "al": []
+    },
+    {
+     "n": "Morganite",
+     "p": 80,
+     "al": []
+    },
+    {
+     "n": "Kunzite",
+     "p": 85,
+     "al": []
+    },
+    {
+     "n": "Iolite",
      "p": 85,
      "al": [
-      "discours sur les revolutions",
-      "cuvier discours",
-      "revolutions of the surface of the globe"
+      "cordierite"
      ]
     },
     {
-     "n": "Geological Observations on South America",
+     "n": "Tsavorite",
      "p": 90,
-     "al": [
-      "geological observations on south america",
-      "darwin geology south america"
-     ]
+     "al": []
     },
     {
-     "n": "De Solido intra Solidum",
+     "n": "Benitoite",
      "p": 95,
-     "al": [
-      "de solido",
-      "prodromus",
-      "steno 1669"
-     ]
+     "al": []
     }
    ]
   },
@@ -1192,91 +1331,74 @@
   },
   {
    "id": "p15",
-   "q": "Name a seismologist or geophysicist who studied Earth’s interior before 1960.",
+   "q": "Name an element that makes up more than 1% of Earth’s crust by weight.",
    "themes": [
     "interior",
     "history"
    ],
    "a": [
     {
-     "n": "Charles Richter",
+     "n": "Oxygen",
+     "p": 5,
+     "al": [
+      "o"
+     ]
+    },
+    {
+     "n": "Silicon",
+     "p": 5,
+     "al": [
+      "si"
+     ]
+    },
+    {
+     "n": "Aluminium",
      "p": 10,
      "al": [
-      "richter",
-      "charles richter"
+      "aluminum",
+      "al"
      ]
     },
     {
-     "n": "Inge Lehmann",
-     "p": 20,
+     "n": "Iron",
+     "p": 10,
      "al": [
-      "lehmann",
-      "inge lehmann"
+      "fe"
      ]
     },
     {
-     "n": "Beno Gutenberg",
+     "n": "Calcium",
+     "p": 25,
+     "al": [
+      "ca"
+     ]
+    },
+    {
+     "n": "Sodium",
+     "p": 35,
+     "al": [
+      "na"
+     ]
+    },
+    {
+     "n": "Potassium",
+     "p": 35,
+     "al": [
+      "k"
+     ]
+    },
+    {
+     "n": "Magnesium",
      "p": 40,
      "al": [
-      "gutenberg",
-      "beno gutenberg"
-     ]
-    },
-    {
-     "n": "Harold Jeffreys",
-     "p": 45,
-     "al": [
-      "jeffreys",
-      "harold jeffreys"
-     ]
-    },
-    {
-     "n": "Andrija Mohorovičić",
-     "p": 60,
-     "al": [
-      "mohorovicic",
-      "andrija mohorovicic",
-      "mohorovicic"
-     ]
-    },
-    {
-     "n": "John Milne",
-     "p": 70,
-     "al": [
-      "milne",
-      "john milne"
-     ]
-    },
-    {
-     "n": "Richard Dixon Oldham",
-     "p": 85,
-     "al": [
-      "oldham",
-      "richard oldham",
-      "dixon oldham"
-     ]
-    },
-    {
-     "n": "Emil Wiechert",
-     "p": 85,
-     "al": [
-      "wiechert",
-      "emil wiechert"
-     ]
-    },
-    {
-     "n": "Robert Mallet",
-     "p": 92,
-     "al": [
-      "mallet",
-      "robert mallet"
+      "mg"
      ]
     }
    ]
   },
   {
    "id": "p16",
-   "q": "Name a major tectonic plate.",
+   "q": "Name a tectonic plate.",
    "themes": [
     "tectonics"
    ],
@@ -4759,69 +4881,116 @@
   },
   {
    "id": "p62",
-   "q": "Name a geologist who worked on the Alps.",
+   "q": "Name a mineral used in everyday products.",
    "themes": [
     "history",
     "tectonics"
    ],
    "a": [
     {
-     "n": "Horace-Bénédict de Saussure",
+     "n": "Quartz",
+     "p": 5,
+     "al": []
+    },
+    {
+     "n": "Halite",
      "p": 10,
      "al": [
-      "de saussure",
-      "saussure",
-      "horace benedict de saussure"
+      "rock salt"
      ]
     },
     {
-     "n": "Albert Heim",
+     "n": "Gypsum",
      "p": 15,
-     "al": [
-      "heim",
-      "albert heim"
-     ]
+     "al": []
     },
     {
-     "n": "Arnold Escher von der Linth",
+     "n": "Talc",
+     "p": 15,
+     "al": []
+    },
+    {
+     "n": "Graphite",
      "p": 20,
+     "al": []
+    },
+    {
+     "n": "Calcite",
+     "p": 25,
+     "al": []
+    },
+    {
+     "n": "Kaolinite",
+     "p": 35,
      "al": [
-      "escher",
-      "arnold escher",
-      "escher von der linth"
+      "kaolin",
+      "china clay"
      ]
     },
     {
-     "n": "Émile Argand",
+     "n": "Fluorite",
      "p": 45,
      "al": [
-      "argand",
-      "emile argand"
+      "fluorspar"
      ]
     },
     {
-     "n": "Bernhard Studer",
+     "n": "Muscovite",
      "p": 50,
      "al": [
-      "studer",
-      "bernhard studer"
+      "mica"
      ]
     },
     {
-     "n": "Otto Ampferer",
+     "n": "Hematite",
+     "p": 55,
+     "al": [
+      "haematite"
+     ]
+    },
+    {
+     "n": "Barite",
+     "p": 60,
+     "al": [
+      "baryte"
+     ]
+    },
+    {
+     "n": "Chromite",
+     "p": 70,
+     "al": []
+    },
+    {
+     "n": "Ilmenite",
+     "p": 70,
+     "al": []
+    },
+    {
+     "n": "Borax",
+     "p": 75,
+     "al": []
+    },
+    {
+     "n": "Sylvite",
      "p": 80,
      "al": [
-      "ampferer",
-      "otto ampferer"
+      "potash"
      ]
     },
     {
-     "n": "Rudolf Staub",
+     "n": "Cassiterite",
+     "p": 80,
+     "al": []
+    },
+    {
+     "n": "Trona",
      "p": 85,
-     "al": [
-      "staub",
-      "rudolf staub"
-     ]
+     "al": []
+    },
+    {
+     "n": "Wollastonite",
+     "p": 90,
+     "al": []
     }
    ]
   },
@@ -4902,67 +5071,66 @@
   },
   {
    "id": "p64",
-   "q": "Name a pioneer of mineralogy or crystallography before 1900.",
+   "q": "Name one of the ten minerals on Mohs’ hardness scale.",
    "themes": [
     "history",
     "crystallography"
    ],
    "a": [
     {
-     "n": "Mohs",
+     "n": "Diamond",
      "p": 5,
-     "al": [
-      "mohs",
-      "friedrich mohs"
-     ]
+     "al": []
     },
     {
-     "n": "Haüy",
+     "n": "Quartz",
+     "p": 5,
+     "al": []
+    },
+    {
+     "n": "Talc",
      "p": 10,
-     "al": [
-      "hauy",
-      "haüy",
-      "rene just hauy",
-      "abbé haüy"
-     ]
+     "al": []
     },
     {
-     "n": "Dana",
-     "p": 25,
-     "al": [
-      "dana",
-      "james dwight dana"
-     ]
+     "n": "Calcite",
+     "p": 15,
+     "al": []
     },
     {
-     "n": "Sorby",
+     "n": "Gypsum",
+     "p": 20,
+     "al": []
+    },
+    {
+     "n": "Topaz",
      "p": 30,
-     "al": [
-      "sorby",
-      "henry clifton sorby"
-     ]
+     "al": []
     },
     {
-     "n": "Brewster",
+     "n": "Corundum",
      "p": 40,
+     "al": []
+    },
+    {
+     "n": "Fluorite",
+     "p": 45,
      "al": [
-      "brewster",
-      "david brewster"
+      "fluorspar"
      ]
     },
     {
-     "n": "Nicol",
+     "n": "Apatite",
      "p": 55,
-     "al": [
-      "nicol",
-      "william nicol"
-     ]
+     "al": []
     },
     {
-     "n": "Rose",
-     "p": 65,
+     "n": "Orthoclase",
+     "p": 70,
      "al": [
-      "gustav rose"
+      "orthoclase feldspar",
+      "feldspar",
+      "k-feldspar"
      ]
     }
    ]
