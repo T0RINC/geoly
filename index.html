@@ -63,7 +63,10 @@ header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .ptext{font:26px VT323,monospace;line-height:1.1;margin:8px 0 16px;color:var(--ink)}
 .field{display:flex;gap:10px}
 #mapbox{border:3px solid var(--lav);overflow:hidden;line-height:0}
-#mapbox svg{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+#mapbox svg{display:block;width:100%;height:auto;cursor:crosshair;touch-action:pan-y}
+.mapz{position:relative}
+.zbtns{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:6px}
+.zbtns button{width:34px;height:34px;padding:0;font:16px "Press Start 2P",monospace;line-height:1;background:var(--space);color:var(--ink);border:2px solid var(--lav);box-shadow:none;min-width:0}
 #mapbox svg path,#mapbox svg line{vector-effect:non-scaling-stroke}
 .maprow{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap}
 .fb{min-height:28px;margin:16px 0 0;font-size:24px}
@@ -140,8 +143,8 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
 <p class="label kind" id="pkind"></p>
 <p id="prompt" class="ptext"></p>
 <div id="mapwrap" hidden>
-<div id="mapbox"></div>
-<div class="maprow"><span class="muted">Tap to drop your pin. Tap again to move it.</span><button id="lockpin" disabled>Lock pin</button></div>
+<div class="mapz"><div id="mapbox"></div><div class="zbtns"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zreset" aria-label="Reset zoom">⟲</button></div></div>
+<div class="maprow"><span class="muted">Tap to drop your pin. Pinch, scroll or use + to zoom.</span><button id="lockpin" disabled>Lock pin</button></div>
 </div>
 <ol id="clues" class="clues" hidden></ol>
 <p id="wrong" class="wrong"></p>
@@ -13731,6 +13734,7 @@ function pinSVG(x,y,col){return `<g transform="translate(${x.toFixed(1)} ${y.toF
 function drawPins(){const g=document.getElementById('mpins');if(!g)return;const def=MAPDEF[ROUND[S.i].map];g.innerHTML=S.guess?pinSVG(...proj(def,...S.guess),RED):''}
 // After locking: flag-fill the pinned country, and for a place, show where it really is.
 function revealMap(cur,def,country){
+S.rv=[cur,def,country];
 if(country){const reg=regionOf(def,country);if(reg){$('mclipd').setAttribute('d',reg.d);$('mflag').innerHTML=flagSVG(country,reg.box)}}
 if(cur.ll){
 const [tx,ty]=proj(def,...cur.ll);let s='';
@@ -13985,7 +13989,7 @@ $('prompt').textContent=cur.q;
 $('fb').innerHTML='';
 $('clues').hidden=true;$('wrong').innerHTML='';$('giveup').hidden=true;$('next').hidden=true;
 $('mapwrap').hidden=!cur.map;$('answerrow').hidden=!!cur.map;
-if(cur.map){const def=MAPDEF[cur.map];MAPVB=viewOf(def,cur.view);$('mapbox').innerHTML=mapSVG(def,MAPVB);$('lockpin').disabled=true;$('mapbox').querySelector('svg').addEventListener('click',onMapTap)}
+if(cur.map){const def=MAPDEF[cur.map];MAPVB=viewOf(def,cur.view);MAPBASE={...MAPVB};S.rv=null;$('mapbox').innerHTML=mapSVG(def,MAPVB);$('lockpin').disabled=true;initZoom();setTouch()}
 else{$('ans').disabled=false;$('go').disabled=false;$('ans').value='';$('ans').placeholder='Your one answer';$('ans').focus()}
 tickUI();clearInterval(S.tid);S.tid=setInterval(tick,100);
 }
@@ -14023,11 +14027,39 @@ $('fb').querySelectorAll('.picks button').forEach(b=>b.onclick=()=>lockText(c[+b
 }else $('fb').textContent='Not in the bank. Your answer is still open.';
 $('ans').select();
 }
+// ---------- Map zoom: pinch or scroll to zoom, drag to pan when zoomed, buttons for + / − / reset ----------
+let MAPBASE=null,ZT=0;
+const curMapDef=()=>{const c=ROUND&&ROUND[S.i];return c&&c.map?MAPDEF[c.map]:null};
+function mapRender(){const def=curMapDef();if(!def||!MAPVB)return;$('mapbox').innerHTML=mapSVG(def,MAPVB);drawPins();if(S.rv)revealMap(...S.rv);setTouch()}
+function setTouch(){const svg=$('mapbox').querySelector('svg');if(svg&&MAPBASE)svg.style.touchAction=MAPVB.w<MAPBASE.w-0.5?'none':'pan-y'}
+function clampVB(){const def=curMapDef();if(!def)return;const v=MAPVB,b=MAPBASE;
+const ex0=Math.min(0,b.x),ex1=Math.max(600,b.x+b.w),ey0=Math.min(0,b.y),ey1=Math.max(def.H,b.y+b.h);
+v.x=v.w>=ex1-ex0?(ex0+ex1-v.w)/2:Math.min(Math.max(v.x,ex0),ex1-v.w);
+v.y=v.h>=ey1-ey0?(ey0+ey1-v.h)/2:Math.min(Math.max(v.y,ey0),ey1-v.h)}
+function zoomTo(cx,cy,f){const def=curMapDef();if(!def||!MAPVB)return;const a=MAPBASE.h/MAPBASE.w;
+const w=Math.min(Math.max(MAPVB.w/f,MAPBASE.w/8),Math.max(MAPBASE.w,600)),h=w*a;
+MAPVB={x:cx-(cx-MAPVB.x)*w/MAPVB.w,y:cy-(cy-MAPVB.y)*h/MAPVB.h,w,h};clampVB()}
+function applyVB(live){const svg=$('mapbox').querySelector('svg');if(svg)svg.setAttribute('viewBox',`${MAPVB.x} ${MAPVB.y} ${MAPVB.w} ${MAPVB.h}`);setTouch();clearTimeout(ZT);ZT=setTimeout(mapRender,live?160:0)}
+function toMap(e){const svg=$('mapbox').querySelector('svg'),r=svg.getBoundingClientRect();return [MAPVB.x+(e.clientX-r.left)/r.width*MAPVB.w,MAPVB.y+(e.clientY-r.top)/r.height*MAPVB.h]}
+function zoomBtn(f){if(!MAPVB)return;if(f===0)MAPVB={...MAPBASE};else zoomTo(MAPVB.x+MAPVB.w/2,MAPVB.y+MAPVB.h/2,f);applyVB(false)}
+function initZoom(){const box=$('mapbox');if(box.dataset.z)return;box.dataset.z='1';
+const P=new Map();let moved=false,last=null,pd=0;
+box.addEventListener('pointerdown',e=>{if(!curMapDef())return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(P.size===1){moved=false;last={x:e.clientX,y:e.clientY}}else{moved=true;const [a,b]=[...P.values()];pd=Math.hypot(a.x-b.x,a.y-b.y)}});
+box.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!box.querySelector('svg'))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(P.size>=2){const [a,b]=[...P.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pd>0&&d>0){const [cx,cy]=toMap({clientX:(a.x+b.x)/2,clientY:(a.y+b.y)/2});zoomTo(cx,cy,d/pd);applyVB(true)}pd=d;return}
+if(!last)return;const dx=e.clientX-last.x,dy=e.clientY-last.y;if(!moved&&Math.hypot(dx,dy)<7)return;moved=true;
+if(MAPVB.w>=MAPBASE.w-0.5)return;const r=box.querySelector('svg').getBoundingClientRect();
+MAPVB.x-=dx/r.width*MAPVB.w;MAPVB.y-=dy/r.height*MAPVB.h;clampVB();last={x:e.clientX,y:e.clientY};applyVB(true)});
+const end=e=>{const tap=e.type==='pointerup'&&P.size===1&&!moved&&P.has(e.pointerId);P.delete(e.pointerId);
+if(P.size===1){const v=[...P.values()][0];last={x:v.x,y:v.y}}if(tap)onMapTap(e)};
+box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
+box.addEventListener('wheel',e=>{if(!curMapDef()||!MAPVB)return;e.preventDefault();const [cx,cy]=toMap(e);zoomTo(cx,cy,Math.exp(-e.deltaY*0.0015));applyVB(true)},{passive:false});
+$('zin').onclick=()=>zoomBtn(1.6);$('zout').onclick=()=>zoomBtn(1/1.6);$('zreset').onclick=()=>zoomBtn(0)}
 function onMapTap(e){
 if(S.ended)return;
 const def=MAPDEF[ROUND[S.i].map];
-const r=e.currentTarget.getBoundingClientRect(),vb=MAPVB||{x:0,y:0,w:600,h:def.H};
-const x=vb.x+(e.clientX-r.left)/r.width*vb.w,y=vb.y+(e.clientY-r.top)/r.height*vb.h;
+const [x,y]=toMap(e);
 S.guess=unproj(def,x,y);
 drawPins();$('lockpin').disabled=false;
 }

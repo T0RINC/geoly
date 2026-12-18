@@ -31,6 +31,7 @@ function pinSVG(x,y,col){return `<g transform="translate(${x.toFixed(1)} ${y.toF
 function drawPins(){const g=document.getElementById('mpins');if(!g)return;const def=MAPDEF[ROUND[S.i].map];g.innerHTML=S.guess?pinSVG(...proj(def,...S.guess),RED):''}
 // After locking: flag-fill the pinned country, and for a place, show where it really is.
 function revealMap(cur,def,country){
+S.rv=[cur,def,country];
 if(country){const reg=regionOf(def,country);if(reg){$('mclipd').setAttribute('d',reg.d);$('mflag').innerHTML=flagSVG(country,reg.box)}}
 if(cur.ll){
 const [tx,ty]=proj(def,...cur.ll);let s='';

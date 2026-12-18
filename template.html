@@ -63,7 +63,10 @@ header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .ptext{font:26px VT323,monospace;line-height:1.1;margin:8px 0 16px;color:var(--ink)}
 .field{display:flex;gap:10px}
 #mapbox{border:3px solid var(--lav);overflow:hidden;line-height:0}
-#mapbox svg{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+#mapbox svg{display:block;width:100%;height:auto;cursor:crosshair;touch-action:pan-y}
+.mapz{position:relative}
+.zbtns{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:6px}
+.zbtns button{width:34px;height:34px;padding:0;font:16px "Press Start 2P",monospace;line-height:1;background:var(--space);color:var(--ink);border:2px solid var(--lav);box-shadow:none;min-width:0}
 #mapbox svg path,#mapbox svg line{vector-effect:non-scaling-stroke}
 .maprow{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap}
 .fb{min-height:28px;margin:16px 0 0;font-size:24px}
@@ -140,8 +143,8 @@ pre.share{background:#0d0519;border:3px solid var(--lav);padding:12px 14px;font:
 <p class="label kind" id="pkind"></p>
 <p id="prompt" class="ptext"></p>
 <div id="mapwrap" hidden>
-<div id="mapbox"></div>
-<div class="maprow"><span class="muted">Tap to drop your pin. Tap again to move it.</span><button id="lockpin" disabled>Lock pin</button></div>
+<div class="mapz"><div id="mapbox"></div><div class="zbtns"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zreset" aria-label="Reset zoom">⟲</button></div></div>
+<div class="maprow"><span class="muted">Tap to drop your pin. Pinch, scroll or use + to zoom.</span><button id="lockpin" disabled>Lock pin</button></div>
 </div>
 <ol id="clues" class="clues" hidden></ol>
 <p id="wrong" class="wrong"></p>
