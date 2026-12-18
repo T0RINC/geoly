@@ -207,6 +207,11 @@ rows.push(`<li><span class="d">Stage ${n+1}<small>${labelOf(ds)}</small></span>$
 $('past').innerHTML=rows.join('')||'<li class="muted">No past stages yet.</li>';
 $('past').querySelectorAll('button').forEach(b=>b.onclick=()=>openStage(b.dataset.day));
 }
+// ---------- Streak: days in a row you've dug that day's stage (catching up on old stages doesn't count) ----------
+function onDay(n){const ds=dateOf(n),v=saved(ds);return !!v&&(!v.on||v.on===ds)}
+function streak(){let n=onDay(TODAY_N)?TODAY_N:TODAY_N-1,c=0;while(n>=0&&onDay(n)){c++;n--}let best=0,run=0;for(let i=0;i<=TODAY_N;i++){run=onDay(i)?run+1:0;best=Math.max(best,run)}return {cur:c,best,today:onDay(TODAY_N)}}
+function streakLine(){const s=streak();if(!s.cur)return s.best>1?`Best streak: ${s.best} days`:'';const d=s.cur===1?'1 day':`${s.cur} days`;
+return s.today?`🔥 ${d} in a row${s.best>s.cur?` · best ${s.best}`:''}`:`🔥 ${d} in a row. Dig today’s stage to keep it going.`}
 function home(){
 setStage(TODAY);
 show('home');
@@ -215,6 +220,7 @@ $('homeLabel').textContent=`Today · Stage ${TODAY_N+1}`;
 const v=saved(TODAY);
 $('homemsg').textContent=v?`You dug today’s stage: ${v.score} points, ${placeName(v.hp)}.`:'';
 $('start').textContent=v?'See your stage':'Start the dig';
+$('streak').textContent=streakLine();
 drawClimb(v?v.hp:0);
 renderPast();bonusBest();
 $('homelb').hidden=!API_ON;if(API_ON)loadBoard(TODAY_N+1,'homeboard',5);
@@ -425,13 +431,14 @@ loadBoard(dayIdx(rec.day)+1,'board');
 }
 
 function complete(){
-const rec={day:STAGE_DAY,score:S.score,hp:hpOf(S.score),log:S.log,mys:S.mys};
+const rec={day:STAGE_DAY,score:S.score,hp:hpOf(S.score),log:S.log,mys:S.mys,on:TODAY};
 save(rec);S.mode='done';showResult(rec);try{window.scrollTo(0,0)}catch(e){}
 }
 function shareText(rec){
 const dots=rec.log.filter(e=>e.qi>=0).map(e=>tierOf(e.p)[2]).join('');
 const m=rec.mys?(rec.mys.won?`🔎 ${rec.mys.k+1} clue${rec.mys.k?'s':''}`:'🔎 ✗'):'';
-return `Geoly · Stage ${dayIdx(rec.day)+1} · ${labelOf(rec.day)}\n${dots}  ${m}\n${rec.score} pts · ${placeName(rec.hp)} ⛏️`;
+const st=rec.day===TODAY?streak().cur:0;
+return `Geoly · Stage ${dayIdx(rec.day)+1} · ${labelOf(rec.day)}\n${dots}  ${m}\n${rec.score} pts · ${placeName(rec.hp)} ⛏️${st>1?` · 🔥${st}`:''}`;
 }
 function answersFor(q,e){
 if(q.a)return q.a.slice().sort((x,y)=>x.p-y.p).map(a=>`<span class="${a.n===e.a?'on':''}">${a.n}<b>${a.p}</b></span>`).join('');
@@ -450,6 +457,7 @@ if(e.qi<0)return `<li><p class="rq">Mystery</p><p class="ra"><span>${t} ${e.a}</
 const q=ROUND[e.qi];
 return `<li><p class="rq">${q.q}</p><p class="ra"><span>${t} ${e.a}</span><span>+${e.p}</span></p><div class="chips">${answersFor(q,e)}</div></li>`;
 }).join('');
+$('resstreak').textContent=rec.day===TODAY?streakLine():'';
 $('sharebox').textContent=shareText(rec);$('sharemsg').textContent='';
 showBoard(rec);
 drawClimb(rec.hp);
