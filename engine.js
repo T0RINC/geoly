@@ -140,6 +140,58 @@ const YELLOW_T='#ffe066';
 // ---------- Maps ----------
 // (Map outlines and flags are the Huez map engine; see src/maps-data.js.)
 
+
+// ---------- Dig animation between questions ----------
+// A little miner drills down the column; layers light up as he passes them.
+const MINER=["....yyyy....","...yyyyyw...","...ssssss...","...skssks...","...ssssss...","..bbbbbbbb..",".sbbbbbbbbs.",".spppppppps.","..pppppppp..","....gggg....","....gGgG....",".....gg.....",".....Gg.....","......g....."];
+const MC={y:'#ffe066',w:'#ffffff',s:'#f2c79a',k:'#140a24',b:'#7dffb2',p:'#ff4fa3',g:'#c9c3d6',G:'#6f6585'};
+function minerSVG(x,y,f){let o='';MINER.forEach((r,j)=>{for(let i=0;i<r.length;i++){let c=r[i];if(c==='.')continue;if(f&&(c==='g'||c==='G'))c=c==='g'?'G':'g';o+=`<rect x="${x+i*5}" y="${y+j*5}" width="5.2" height="5.2" fill="${MC[c]}"/>`}});return o}
+let DIG=null;
+function stopDig(){if(DIG){cancelAnimationFrame(DIG.raf);DIG=null}const el=$('dig');if(el)el.innerHTML=''}
+function digAnim(fromScore,toScore){
+const el=$('dig');if(!el)return;stopDig();
+const a=hpOf(fromScore),b=hpOf(toScore),N=BANDS.length,bh=34,W=600,H=168,VY=112;
+const tipY=hp=>hp/21*((N-1)*bh)+bh/2;
+let bands='';
+BANDS.forEach((bd,i)=>{const y=i*bh;
+bands+=`<g id="dg${i}"><rect x="0" y="${y}" width="${W}" height="${bh}" fill="#0d0519"/><rect class="lit" x="0" y="${y}" width="${W}" height="${bh}" fill="${bd.c}" opacity="0"/>`+
+`<rect x="0" y="${y+bh-2}" width="${W}" height="2" fill="${INK}"/>`+
+`<text class="nm" x="16" y="${y+15}" font-family="Press Start 2P,monospace" font-size="10" fill="#4a2d7a">? ? ?</text>`+
+`<text class="ag" x="16" y="${y+29}" font-family="VT323,monospace" font-size="16" fill="#2a1447">locked</text>`+
+`<g class="ic" opacity="0">${spriteSVG(bd.ic,W-46,y+4,3)}</g></g>`});
+el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Drilling down through Earth’s history"><rect width="${W}" height="${H}" fill="#1a0b2e"/><g id="dgw">`+
+`<rect x="0" y="-400" width="${W}" height="400" fill="#1a0b2e"/><rect x="0" y="-6" width="${W}" height="6" fill="#7dffb2"/>${bands}`+
+`<rect id="dgshaft" x="${W/2-10}" y="-6" width="20" height="0" fill="#0d0519" opacity=".75"/><g id="dgdust"></g><g id="dgminer"></g></g></svg><p id="dgcap" class="muted"></p>`;
+const w=$('dgw'),sh=$('dgshaft'),mn=$('dgminer'),du=$('dgdust');
+const lit=new Array(N).fill(false);
+const light=(i,flash)=>{if(lit[i])return;lit[i]=true;const g=$('dg'+i);const bd=BANDS[i];
+g.querySelector('.lit').setAttribute('opacity',flash?'.9':'.24');g.querySelector('.nm').textContent=bd.n;g.querySelector('.nm').setAttribute('fill','#f1e9ff');
+g.querySelector('.ag').textContent=bd.age;g.querySelector('.ag').setAttribute('fill','#c9b8ff');g.querySelector('.ic').setAttribute('opacity','1');
+if(flash)setTimeout(()=>{try{g.querySelector('.lit').setAttribute('opacity','.24')}catch(e){}},260)};
+UNLOCK.forEach((u,i)=>{if(a>=u)light(i,false)});
+const nextU=UNLOCK.find(u=>u>b),toNext=nextU==null?0:nextU*PER-toScore;
+const gained=UNLOCK.filter(u=>u>a&&u<=b).length;
+const cap=()=>{$('dgcap').innerHTML=b>=21?'Origin reached. You drilled all the way to the start of the Earth.':
+(gained?`Broke into the <b>${bandAt(b).n}</b>${gained>1?` (${gained} new layers)`:''}. `:a===b&&fromScore===toScore?'No progress this time. ':'Drilling… ')+(nextU!=null?`${toNext} pts to the next layer.`:'')};
+const draw=(hp,t)=>{const ty=tipY(hp),f=Math.floor(t/70)%2;
+w.setAttribute('transform',`translate(0 ${(VY-ty).toFixed(1)})`);
+sh.setAttribute('height',Math.max(0,ty-12+6).toFixed(1));
+const jit=drilling?(f?1:-1):0;
+mn.innerHTML=minerSVG(W/2-30+jit,ty-68,drilling&&f);
+if(drilling){let d='';for(let k=0;k<6;k++){const r=(t/90+k*1.7)%1,ang=k%2?1:-1;d+=`<rect x="${W/2+ang*(6+r*34)}" y="${ty-4-r*18+((k*7)%5)}" width="4" height="4" fill="${BANDS[bandAt(hp).i].c}" opacity="${(1-r).toFixed(2)}"/>`}du.innerHTML=d}else du.innerHTML='';
+UNLOCK.forEach((u,i)=>{if(hp>=u)light(i,true)})};
+const reduce=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
+const sa=fromScore/PER,sb=toScore/PER;
+const cl=v=>Math.min(21,v);
+const dur=reduce?0:Math.min(2600,700+380*Math.max(0,cl(sb)-cl(sa)));
+let drilling=!reduce,t0=null;
+const st={raf:0};DIG=st;
+const step=ts=>{if(DIG!==st)return;if(t0==null)t0=ts;const t=ts-t0,k=dur?Math.min(1,t/dur):1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+drilling=k<1&&sb>sa;draw(cl(sa+(sb-sa)*e),t);
+if(k<1)st.raf=requestAnimationFrame(step);else{drilling=false;draw(cl(sb),t);cap();}};
+cap();if(reduce){drilling=false;draw(cl(sb),0)}else st.raf=requestAnimationFrame(step);
+}
+
 // ---------- Game flow ----------
 let S={};
 const fresh=()=>({mode:'prompt',i:0,score:0,log:[],k:0,mys:null,wrong:[]});
@@ -176,6 +228,7 @@ try{window.scrollTo(0,0)}catch(e){}
 }
 
 function nextPrompt(){
+stopDig();
 if(S.i>=ROUND.length){if(S.bonus)return finishBonus();startMystery(0);return}
 const cur=ROUND[S.i];
 Object.assign(S,{mode:'prompt',t:TIME,ended:false,guess:null});
@@ -201,7 +254,7 @@ if(cur.map)revealMap(cur,MAPDEF[cur.map],null);
 }
 function lock(entry,html){
 S.ended=true;clearInterval(S.tid);
-S.log.push(entry);S.score+=entry.p;
+S.log.push(entry);S.score+=entry.p;if(!S.bonus)digAnim(S.score-entry.p,S.score);
 $('fb').innerHTML=html;
 $('ans').disabled=true;$('go').disabled=true;$('lockpin').disabled=true;
 $('next').hidden=false;$('next').textContent=S.i>=ROUND.length-1?(S.bonus?'See your score →':'Mystery round →'):'Next →';
@@ -252,6 +305,7 @@ revealMap(cur,def,same?tc:null);
 }
 
 function startMystery(k){
+stopDig();
 if(!RIDER){finishMystery(false);return}
 Object.assign(S,{mode:'mystery',k:k||0,ended:false});clearInterval(S.tid);
 show('play');
@@ -279,7 +333,7 @@ function finishMystery(won){
 if(S.ended)return;S.ended=true;
 const name=RIDER?RIDER.name:'the mystery';
 const p=won?Math.max(25,100-15*S.k):0;
-S.mys={won,k:S.k,p,name};S.score+=p;
+S.mys={won,k:S.k,p,name};S.score+=p;digAnim(S.score-p,S.score);
 S.log.push({qi:-1,a:won?`${name} in ${S.k+1} clue${S.k?'s':''}`:`It was ${name}`,p,wrong:S.wrong||[]});
 $('clues').innerHTML=RIDER?RIDER.clues.map(c=>`<li>${c}</li>`).join(''):'';
 $('fb').innerHTML=won?`<span class="tier">Identified</span> · ${name} · +${p}`:`<span class="tier">Unlucky</span> · it was ${name}.`;
