@@ -178,6 +178,148 @@
       "siderite",
       "chalybite"
      ]
+    },
+    {
+     "n": "Dolomite",
+     "p": 15,
+     "al": []
+    },
+    {
+     "n": "Barite",
+     "p": 30,
+     "al": [
+      "baryte"
+     ]
+    },
+    {
+     "n": "Anhydrite",
+     "p": 40,
+     "al": []
+    },
+    {
+     "n": "Magnesite",
+     "p": 45,
+     "al": []
+    },
+    {
+     "n": "Cerussite",
+     "p": 55,
+     "al": []
+    },
+    {
+     "n": "Celestine",
+     "p": 60,
+     "al": [
+      "celestite"
+     ]
+    },
+    {
+     "n": "Smithsonite",
+     "p": 60,
+     "al": []
+    },
+    {
+     "n": "Bornite",
+     "p": 55,
+     "al": [
+      "peacock ore"
+     ]
+    },
+    {
+     "n": "Cuprite",
+     "p": 60,
+     "al": []
+    },
+    {
+     "n": "Native copper",
+     "p": 60,
+     "al": [
+      "copper"
+     ]
+    },
+    {
+     "n": "Strontianite",
+     "p": 75,
+     "al": []
+    },
+    {
+     "n": "Witherite",
+     "p": 75,
+     "al": []
+    },
+    {
+     "n": "Ankerite",
+     "p": 75,
+     "al": []
+    },
+    {
+     "n": "Pyromorphite",
+     "p": 70,
+     "al": []
+    },
+    {
+     "n": "Vanadinite",
+     "p": 65,
+     "al": []
+    },
+    {
+     "n": "Wulfenite",
+     "p": 65,
+     "al": []
+    },
+    {
+     "n": "Tetrahedrite",
+     "p": 70,
+     "al": []
+    },
+    {
+     "n": "Pentlandite",
+     "p": 75,
+     "al": []
+    },
+    {
+     "n": "Pyrrhotite",
+     "p": 70,
+     "al": []
+    },
+    {
+     "n": "Stilbite",
+     "p": 80,
+     "al": []
+    },
+    {
+     "n": "Heulandite",
+     "p": 80,
+     "al": []
+    },
+    {
+     "n": "Alunite",
+     "p": 85,
+     "al": []
+    },
+    {
+     "n": "Millerite",
+     "p": 85,
+     "al": []
+    },
+    {
+     "n": "Enargite",
+     "p": 80,
+     "al": []
+    },
+    {
+     "n": "Antigorite",
+     "p": 85,
+     "al": [
+      "serpentine"
+     ]
+    },
+    {
+     "n": "Platinum",
+     "p": 90,
+     "al": [
+      "native platinum"
+     ]
     }
    ]
   },
@@ -735,14 +877,18 @@
      "n": "Limestone",
      "p": 3,
      "al": [
-      "limestone"
+      "limestone",
+      "fossiliferous limestone",
+      "reef limestone",
+      "lime mudstone"
      ]
     },
     {
      "n": "Sandstone",
      "p": 5,
      "al": [
-      "sandstone"
+      "sandstone",
+      "arenite"
      ]
     },
     {
@@ -756,7 +902,8 @@
      "n": "Conglomerate",
      "p": 10,
      "al": [
-      "conglomerate"
+      "conglomerate",
+      "puddingstone"
      ]
     },
     {
@@ -771,7 +918,9 @@
      "p": 25,
      "al": [
       "coal",
-      "lignite"
+      "lignite",
+      "anthracite",
+      "bituminous coal"
      ]
     },
     {
@@ -813,7 +962,7 @@
      "al": [
       "banded iron formation",
       "bif",
-      "ironstone"
+      "banded iron"
      ]
     },
     {
@@ -822,6 +971,258 @@
      "al": [
       "diatomite",
       "diatomaceous earth"
+     ]
+    },
+    {
+     "n": "Mudstone",
+     "p": 10,
+     "al": [
+      "mudrock"
+     ]
+    },
+    {
+     "n": "Siltstone",
+     "p": 15,
+     "al": []
+    },
+    {
+     "n": "Claystone",
+     "p": 20,
+     "al": []
+    },
+    {
+     "n": "Dolostone",
+     "p": 30,
+     "al": [
+      "dolomite",
+      "dolomite rock"
+     ]
+    },
+    {
+     "n": "Chert",
+     "p": 30,
+     "al": [
+      "jasper",
+      "novaculite"
+     ]
+    },
+    {
+     "n": "Flint",
+     "p": 30,
+     "al": []
+    },
+    {
+     "n": "Greywacke",
+     "p": 35,
+     "al": [
+      "graywacke",
+      "wacke"
+     ]
+    },
+    {
+     "n": "Arkose",
+     "p": 40,
+     "al": []
+    },
+    {
+     "n": "Evaporite",
+     "p": 40,
+     "al": []
+    },
+    {
+     "n": "Marl",
+     "p": 45,
+     "al": [
+      "marlstone"
+     ]
+    },
+    {
+     "n": "Ironstone",
+     "p": 45,
+     "al": []
+    },
+    {
+     "n": "Oil shale",
+     "p": 50,
+     "al": []
+    },
+    {
+     "n": "Rock gypsum",
+     "p": 50,
+     "al": [
+      "gypsum",
+      "gypsum rock"
+     ]
+    },
+    {
+     "n": "Loess",
+     "p": 55,
+     "al": []
+    },
+    {
+     "n": "Coquina",
+     "p": 55,
+     "al": []
+    },
+    {
+     "n": "Turbidite",
+     "p": 55,
+     "al": []
+    },
+    {
+     "n": "Quartz arenite",
+     "p": 60,
+     "al": [
+      "orthoquartzite",
+      "quartz sandstone"
+     ]
+    },
+    {
+     "n": "Micrite",
+     "p": 65,
+     "al": [
+      "micritic limestone"
+     ]
+    },
+    {
+     "n": "Tillite",
+     "p": 65,
+     "al": []
+    },
+    {
+     "n": "Grainstone",
+     "p": 70,
+     "al": []
+    },
+    {
+     "n": "Packstone",
+     "p": 70,
+     "al": []
+    },
+    {
+     "n": "Wackestone",
+     "p": 70,
+     "al": []
+    },
+    {
+     "n": "Calcarenite",
+     "p": 70,
+     "al": []
+    },
+    {
+     "n": "Anhydrite",
+     "p": 70,
+     "al": [
+      "anhydrite rock"
+     ]
+    },
+    {
+     "n": "Laterite",
+     "p": 70,
+     "al": []
+    },
+    {
+     "n": "Bauxite",
+     "p": 70,
+     "al": []
+    },
+    {
+     "n": "Boundstone",
+     "p": 75,
+     "al": []
+    },
+    {
+     "n": "Phosphorite",
+     "p": 75,
+     "al": [
+      "phosphate rock"
+     ]
+    },
+    {
+     "n": "Diamictite",
+     "p": 75,
+     "al": []
+    },
+    {
+     "n": "Calcrete",
+     "p": 75,
+     "al": [
+      "caliche"
+     ]
+    },
+    {
+     "n": "Stromatolite",
+     "p": 75,
+     "al": [
+      "stromatolitic limestone"
+     ]
+    },
+    {
+     "n": "Litharenite",
+     "p": 80,
+     "al": [
+      "lithic sandstone",
+      "lithic arenite"
+     ]
+    },
+    {
+     "n": "Calcirudite",
+     "p": 80,
+     "al": []
+    },
+    {
+     "n": "Pisolite",
+     "p": 80,
+     "al": []
+    },
+    {
+     "n": "Floatstone",
+     "p": 85,
+     "al": []
+    },
+    {
+     "n": "Rudstone",
+     "p": 85,
+     "al": []
+    },
+    {
+     "n": "Radiolarite",
+     "p": 85,
+     "al": []
+    },
+    {
+     "n": "Silcrete",
+     "p": 85,
+     "al": []
+    },
+    {
+     "n": "Ferricrete",
+     "p": 85,
+     "al": []
+    },
+    {
+     "n": "Siliceous sinter",
+     "p": 85,
+     "al": [
+      "sinter",
+      "geyserite"
+     ]
+    },
+    {
+     "n": "Varvite",
+     "p": 90,
+     "al": []
+    },
+    {
+     "n": "Tempestite",
+     "p": 90,
+     "al": []
+    },
+    {
+     "n": "Sylvinite",
+     "p": 90,
+     "al": [
+      "potash rock"
      ]
     }
    ]
@@ -1153,7 +1554,10 @@
     {
      "n": "Peridot",
      "p": 35,
-     "al": []
+     "al": [
+      "olivine",
+      "chrysolite"
+     ]
     },
     {
      "n": "Turquoise",
@@ -1185,7 +1589,9 @@
     {
      "n": "Tanzanite",
      "p": 60,
-     "al": []
+     "al": [
+      "zoisite"
+     ]
     },
     {
      "n": "Spinel",
@@ -1221,6 +1627,285 @@
     },
     {
      "n": "Benitoite",
+     "p": 95,
+     "al": []
+    },
+    {
+     "n": "Citrine",
+     "p": 25,
+     "al": []
+    },
+    {
+     "n": "Agate",
+     "p": 25,
+     "al": []
+    },
+    {
+     "n": "Pearl",
+     "p": 30,
+     "al": []
+    },
+    {
+     "n": "Amber",
+     "p": 30,
+     "al": []
+    },
+    {
+     "n": "Onyx",
+     "p": 30,
+     "al": []
+    },
+    {
+     "n": "Rose quartz",
+     "p": 30,
+     "al": []
+    },
+    {
+     "n": "Tiger’s eye",
+     "p": 35,
+     "al": [
+      "tigers eye",
+      "tiger eye"
+     ]
+    },
+    {
+     "n": "Smoky quartz",
+     "p": 40,
+     "al": []
+    },
+    {
+     "n": "Jasper",
+     "p": 40,
+     "al": []
+    },
+    {
+     "n": "Beryl",
+     "p": 40,
+     "al": []
+    },
+    {
+     "n": "Malachite",
+     "p": 40,
+     "al": []
+    },
+    {
+     "n": "Carnelian",
+     "p": 45,
+     "al": [
+      "cornelian"
+     ]
+    },
+    {
+     "n": "Corundum",
+     "p": 45,
+     "al": []
+    },
+    {
+     "n": "Coral",
+     "p": 50,
+     "al": []
+    },
+    {
+     "n": "Chalcedony",
+     "p": 50,
+     "al": []
+    },
+    {
+     "n": "Bloodstone",
+     "p": 55,
+     "al": [
+      "heliotrope"
+     ]
+    },
+    {
+     "n": "Labradorite",
+     "p": 55,
+     "al": []
+    },
+    {
+     "n": "Jet",
+     "p": 60,
+     "al": []
+    },
+    {
+     "n": "Aventurine",
+     "p": 60,
+     "al": []
+    },
+    {
+     "n": "Amazonite",
+     "p": 60,
+     "al": []
+    },
+    {
+     "n": "Chrysoprase",
+     "p": 65,
+     "al": []
+    },
+    {
+     "n": "Sunstone",
+     "p": 70,
+     "al": []
+    },
+    {
+     "n": "Ametrine",
+     "p": 70,
+     "al": []
+    },
+    {
+     "n": "Sodalite",
+     "p": 70,
+     "al": []
+    },
+    {
+     "n": "Pyrope",
+     "p": 70,
+     "al": []
+    },
+    {
+     "n": "Almandine",
+     "p": 70,
+     "al": []
+    },
+    {
+     "n": "Fluorite",
+     "p": 70,
+     "al": []
+    },
+    {
+     "n": "Chrysoberyl",
+     "p": 75,
+     "al": [
+      "cats eye",
+      "cat’s eye"
+     ]
+    },
+    {
+     "n": "Chrysocolla",
+     "p": 75,
+     "al": []
+    },
+    {
+     "n": "Moldavite",
+     "p": 75,
+     "al": []
+    },
+    {
+     "n": "Rhodochrosite",
+     "p": 75,
+     "al": []
+    },
+    {
+     "n": "Heliodor",
+     "p": 80,
+     "al": []
+    },
+    {
+     "n": "Rubellite",
+     "p": 80,
+     "al": []
+    },
+    {
+     "n": "Prasiolite",
+     "p": 80,
+     "al": []
+    },
+    {
+     "n": "Spessartine",
+     "p": 80,
+     "al": []
+    },
+    {
+     "n": "Diopside",
+     "p": 80,
+     "al": []
+    },
+    {
+     "n": "Demantoid",
+     "p": 85,
+     "al": []
+    },
+    {
+     "n": "Rhodolite",
+     "p": 85,
+     "al": []
+    },
+    {
+     "n": "Hessonite",
+     "p": 85,
+     "al": []
+    },
+    {
+     "n": "Indicolite",
+     "p": 85,
+     "al": []
+    },
+    {
+     "n": "Kyanite",
+     "p": 85,
+     "al": []
+    },
+    {
+     "n": "Andalusite",
+     "p": 85,
+     "al": []
+    },
+    {
+     "n": "Titanite",
+     "p": 85,
+     "al": [
+      "sphene"
+     ]
+    },
+    {
+     "n": "Charoite",
+     "p": 85,
+     "al": []
+    },
+    {
+     "n": "Sugilite",
+     "p": 85,
+     "al": []
+    },
+    {
+     "n": "Larimar",
+     "p": 85,
+     "al": []
+    },
+    {
+     "n": "Red beryl",
+     "p": 90,
+     "al": [
+      "bixbite"
+     ]
+    },
+    {
+     "n": "Danburite",
+     "p": 90,
+     "al": []
+    },
+    {
+     "n": "Variscite",
+     "p": 90,
+     "al": []
+    },
+    {
+     "n": "Sinhalite",
+     "p": 95,
+     "al": []
+    },
+    {
+     "n": "Taaffeite",
+     "p": 95,
+     "al": []
+    },
+    {
+     "n": "Grandidierite",
+     "p": 95,
+     "al": []
+    },
+    {
+     "n": "Painite",
      "p": 95,
      "al": []
     }
@@ -1448,8 +2133,7 @@
      "p": 10,
      "al": [
       "indo australian",
-      "australian plate",
-      "indian plate"
+      "indo-australian plate"
      ]
     },
     {
@@ -1516,6 +2200,336 @@
      "al": [
       "juan de fuca plate",
       "juan de fuca"
+     ]
+    },
+    {
+     "n": "Indian",
+     "p": 15,
+     "al": [
+      "indian plate",
+      "india"
+     ]
+    },
+    {
+     "n": "Australian",
+     "p": 15,
+     "al": [
+      "australian plate",
+      "australia"
+     ]
+    },
+    {
+     "n": "Anatolian",
+     "p": 50,
+     "al": [
+      "anatolian plate",
+      "turkish plate",
+      "anatolia"
+     ]
+    },
+    {
+     "n": "Nubian",
+     "p": 60,
+     "al": [
+      "nubian plate",
+      "nubia"
+     ]
+    },
+    {
+     "n": "Sunda",
+     "p": 60,
+     "al": [
+      "sunda plate",
+      "sundaland"
+     ]
+    },
+    {
+     "n": "Adriatic",
+     "p": 70,
+     "al": [
+      "apulian",
+      "adria",
+      "adriatic plate"
+     ]
+    },
+    {
+     "n": "Okhotsk",
+     "p": 70,
+     "al": [
+      "okhotsk plate",
+      "sea of okhotsk"
+     ]
+    },
+    {
+     "n": "Amur",
+     "p": 75,
+     "al": [
+      "amurian",
+      "amur plate"
+     ]
+    },
+    {
+     "n": "Tonga",
+     "p": 75,
+     "al": [
+      "tonga plate"
+     ]
+    },
+    {
+     "n": "Aegean Sea",
+     "p": 80,
+     "al": [
+      "aegean",
+      "hellenic",
+      "aegean plate"
+     ]
+    },
+    {
+     "n": "Burma",
+     "p": 80,
+     "al": [
+      "burma plate",
+      "burmese"
+     ]
+    },
+    {
+     "n": "Mariana",
+     "p": 80,
+     "al": [
+      "mariana plate"
+     ]
+    },
+    {
+     "n": "Caroline",
+     "p": 80,
+     "al": [
+      "caroline plate"
+     ]
+    },
+    {
+     "n": "Iranian",
+     "p": 85,
+     "al": [
+      "iranian plate"
+     ]
+    },
+    {
+     "n": "Yangtze",
+     "p": 85,
+     "al": [
+      "south china",
+      "yangtze plate"
+     ]
+    },
+    {
+     "n": "Bismarck",
+     "p": 85,
+     "al": [
+      "north bismarck",
+      "south bismarck"
+     ]
+    },
+    {
+     "n": "Solomon Sea",
+     "p": 85,
+     "al": [
+      "solomon sea plate"
+     ]
+    },
+    {
+     "n": "Kermadec",
+     "p": 85,
+     "al": [
+      "kermadec plate"
+     ]
+    },
+    {
+     "n": "Rivera",
+     "p": 85,
+     "al": [
+      "rivera plate"
+     ]
+    },
+    {
+     "n": "Panama",
+     "p": 85,
+     "al": [
+      "panama plate"
+     ]
+    },
+    {
+     "n": "North Andes",
+     "p": 85,
+     "al": [
+      "north andean",
+      "north andes plate"
+     ]
+    },
+    {
+     "n": "Sandwich",
+     "p": 85,
+     "al": [
+      "south sandwich",
+      "sandwich plate"
+     ]
+    },
+    {
+     "n": "Okinawa",
+     "p": 90,
+     "al": [
+      "okinawa plate"
+     ]
+    },
+    {
+     "n": "Woodlark",
+     "p": 90,
+     "al": [
+      "woodlark plate"
+     ]
+    },
+    {
+     "n": "New Hebrides",
+     "p": 90,
+     "al": [
+      "new hebrides plate"
+     ]
+    },
+    {
+     "n": "Gorda",
+     "p": 90,
+     "al": [
+      "gorda plate"
+     ]
+    },
+    {
+     "n": "Explorer",
+     "p": 90,
+     "al": [
+      "explorer plate"
+     ]
+    },
+    {
+     "n": "Galapagos",
+     "p": 90,
+     "al": [
+      "galápagos",
+      "galapagos microplate"
+     ]
+    },
+    {
+     "n": "Easter",
+     "p": 90,
+     "al": [
+      "easter microplate",
+      "easter plate"
+     ]
+    },
+    {
+     "n": "Juan Fernandez",
+     "p": 90,
+     "al": [
+      "juan fernández"
+     ]
+    },
+    {
+     "n": "Shetland",
+     "p": 90,
+     "al": [
+      "south shetland",
+      "shetland plate"
+     ]
+    },
+    {
+     "n": "Timor",
+     "p": 90,
+     "al": [
+      "timor plate"
+     ]
+    },
+    {
+     "n": "Banda Sea",
+     "p": 90,
+     "al": [
+      "banda sea plate"
+     ]
+    },
+    {
+     "n": "Molucca Sea",
+     "p": 90,
+     "al": [
+      "molucca sea plate"
+     ]
+    },
+    {
+     "n": "Bird's Head",
+     "p": 90,
+     "al": [
+      "birds head",
+      "bird s head plate"
+     ]
+    },
+    {
+     "n": "Manus",
+     "p": 95,
+     "al": [
+      "manus plate"
+     ]
+    },
+    {
+     "n": "Maoke",
+     "p": 95,
+     "al": [
+      "maoke plate"
+     ]
+    },
+    {
+     "n": "Altiplano",
+     "p": 95,
+     "al": [
+      "altiplano plate"
+     ]
+    },
+    {
+     "n": "Conway Reef",
+     "p": 95,
+     "al": [
+      "conway reef plate"
+     ]
+    },
+    {
+     "n": "Balmoral Reef",
+     "p": 95,
+     "al": [
+      "balmoral reef plate"
+     ]
+    },
+    {
+     "n": "Futuna",
+     "p": 98,
+     "al": [
+      "futuna plate"
+     ]
+    },
+    {
+     "n": "Niuafo'ou",
+     "p": 98,
+     "al": [
+      "niuafoou",
+      "niuafo ou"
+     ]
+    },
+    {
+     "n": "Capricorn",
+     "p": 95,
+     "al": [
+      "capricorn plate"
+     ]
+    },
+    {
+     "n": "Macquarie",
+     "p": 95,
+     "al": [
+      "macquarie plate"
      ]
     }
    ]
