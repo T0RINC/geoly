@@ -42,6 +42,15 @@ button:disabled{opacity:.35;cursor:default;transform:none;box-shadow:none}
 .bonuslink:active{transform:none}
 input{flex:1;min-width:0;font:24px VT323,monospace;padding:10px 14px;border:3px solid var(--lav);background:#0d0519;color:var(--ink);outline:none;border-radius:0}
 input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(125,255,178,.25)}
+/* Festive season (21 Dec – 1 Jan, or ?xmas to preview): Santa hat on the logo, snow in the side margins only. */
+html.xmas .word{position:relative}
+html.xmas .word::before{content:"";position:absolute;left:59px;top:-38px;width:52px;height:42px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 48'><path d='M6 38 C10 20 22 6 38 5 C46 5 52 10 55 18 L50 22 C47 16 43 14 39 15 C33 18 34 30 36 38 Z' fill='%23c8412b' stroke='%2316213a' stroke-width='2' stroke-linejoin='round'/><rect x='2' y='34' width='38' height='11' rx='5.5' fill='%23fffcf6' stroke='%2316213a' stroke-width='2'/><circle cx='52' cy='23' r='6' fill='%23fffcf6' stroke='%2316213a' stroke-width='2'/></svg>") no-repeat center/contain;transform:rotate(-8deg);pointer-events:none}
+html.xmas::before,html.xmas::after{content:"";position:fixed;top:0;bottom:0;width:calc((100vw - 680px)/2);pointer-events:none;z-index:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='260'><path d='M73.4 43.4l6.0 0.0M73.4 43.4l-6.0 0.0M73.4 43.4l3.0 5.2M73.4 43.4l-3.0 -5.2M73.4 43.4l3.0 -5.2M73.4 43.4l-3.0 5.2' stroke='%237f97bb' stroke-width='1.2' stroke-linecap='round' opacity='0.55'/><circle cx='117.5' cy='96.7' r='1.6' fill='%237f97bb' opacity='0.55'/><path d='M13.8 113.5l4.2 0.0M13.8 113.5l-4.2 0.0M13.8 113.5l2.1 3.6M13.8 113.5l-2.1 -3.6M13.8 113.5l2.1 -3.6M13.8 113.5l-2.1 3.6' stroke='%237f97bb' stroke-width='1.2' stroke-linecap='round' opacity='0.55'/><path d='M94.3 211.1l4.4 0.0M94.3 211.1l-4.4 0.0M94.3 211.1l2.2 3.8M94.3 211.1l-2.2 -3.8M94.3 211.1l2.2 -3.8M94.3 211.1l-2.2 3.8' stroke='%237f97bb' stroke-width='1.2' stroke-linecap='round' opacity='0.55'/><path d='M136.5 241.0l5.7 0.0M136.5 241.0l-5.7 0.0M136.5 241.0l2.9 5.0M136.5 241.0l-2.9 -5.0M136.5 241.0l2.9 -5.0M136.5 241.0l-2.9 5.0' stroke='%237f97bb' stroke-width='1.2' stroke-linecap='round' opacity='0.55'/><path d='M209.1 17.6l6.6 0.0M209.1 17.6l-6.6 0.0M209.1 17.6l3.3 5.7M209.1 17.6l-3.3 -5.7M209.1 17.6l3.3 -5.7M209.1 17.6l-3.3 5.7' stroke='%237f97bb' stroke-width='1.2' stroke-linecap='round' opacity='0.55'/><circle cx='36.0' cy='35.2' r='1.9' fill='%237f97bb' opacity='0.55'/><path d='M43.6 150.2l5.9 0.0M43.6 150.2l-5.9 0.0M43.6 150.2l3.0 5.1M43.6 150.2l-3.0 -5.1M43.6 150.2l3.0 -5.1M43.6 150.2l-3.0 5.1' stroke='%237f97bb' stroke-width='1.2' stroke-linecap='round' opacity='0.55'/><path d='M119.9 21.6l4.2 0.0M119.9 21.6l-4.2 0.0M119.9 21.6l2.1 3.6M119.9 21.6l-2.1 -3.6M119.9 21.6l2.1 -3.6M119.9 21.6l-2.1 3.6' stroke='%237f97bb' stroke-width='1.2' stroke-linecap='round' opacity='0.55'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='200'><circle cx='106.7' cy='86.4' r='1.2' fill='%237f97bb' opacity='0.35'/><circle cx='73.1' cy='62.4' r='1.6' fill='%237f97bb' opacity='0.35'/><circle cx='42.1' cy='114.0' r='1.4' fill='%237f97bb' opacity='0.35'/><path d='M114.0 60.1l4.5 0.0M114.0 60.1l-4.5 0.0M114.0 60.1l2.2 3.9M114.0 60.1l-2.2 -3.9M114.0 60.1l2.2 -3.9M114.0 60.1l-2.2 3.9' stroke='%237f97bb' stroke-width='1.2' stroke-linecap='round' opacity='0.35'/><circle cx='67.9' cy='148.3' r='1.1' fill='%237f97bb' opacity='0.35'/><circle cx='11.8' cy='131.6' r='1.5' fill='%237f97bb' opacity='0.35'/><circle cx='135.6' cy='65.0' r='1.5' fill='%237f97bb' opacity='0.35'/><circle cx='91.8' cy='91.8' r='1.6' fill='%237f97bb' opacity='0.35'/><circle cx='76.2' cy='130.9' r='1.0' fill='%237f97bb' opacity='0.35'/><path d='M101.8 192.7l4.1 0.0M101.8 192.7l-4.1 0.0M101.8 192.7l2.1 3.6M101.8 192.7l-2.1 -3.6M101.8 192.7l2.1 -3.6M101.8 192.7l-2.1 3.6' stroke='%237f97bb' stroke-width='1.2' stroke-linecap='round' opacity='0.35'/><circle cx='63.1' cy='131.7' r='1.0' fill='%237f97bb' opacity='0.35'/><circle cx='30.9' cy='28.0' r='1.0' fill='%237f97bb' opacity='0.35'/><circle cx='25.1' cy='52.6' r='1.3' fill='%237f97bb' opacity='0.35'/><circle cx='17.9' cy='90.4' r='1.4' fill='%237f97bb' opacity='0.35'/></svg>");animation:huezSnow 60s linear infinite;-webkit-mask-image:linear-gradient(to var(--fade),transparent,#000 55%);mask-image:linear-gradient(to var(--fade),transparent,#000 55%)}
+html.xmas::before{left:0;--fade:left}
+html.xmas::after{right:0;--fade:right;background-position:110px 40px,60px 90px;animation-duration:75s}
+html.xmas main{position:relative;z-index:1}
+@keyframes huezSnow{from{background-position:0 0,0 0}to{background-position:40px 1040px,-30px 1000px}}
+@media (max-width:760px){html.xmas::before{width:auto;right:0;opacity:.7;-webkit-mask-image:none;mask-image:none}html.xmas::after{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .word{font:34px "Press Start 2P",monospace;color:var(--pink);text-shadow:3px 3px 0 var(--green);margin:0;line-height:1.2;display:flex;align-items:center;gap:12px}
@@ -13757,11 +13766,13 @@ const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 const NOW=new Date();
 const TODAY=`${NOW.getFullYear()}-${pad(NOW.getMonth()+1)}-${pad(NOW.getDate())}`;
+const XMAS=TODAY.slice(5)>='12-21'||TODAY.slice(5)<='01-01'||/[?&]xmas\b/.test(location.search),XMAS_DAY=d=>d.slice(5)==='12-25';
+if(XMAS)document.documentElement.classList.add('xmas');
 const EPOCH=Date.UTC(2026,11,17); // launch: stage 1 is the day the game goes live
 const dayIdx=ds=>{const [y,m,d]=ds.split('-').map(Number);return Math.round((Date.UTC(y,m-1,d)-EPOCH)/864e5)};
 const dateOf=i=>{const t=new Date(EPOCH+i*864e5);return `${t.getUTCFullYear()}-${pad(t.getUTCMonth()+1)}-${pad(t.getUTCDate())}`};
 const labelOf=ds=>{const [y,m,d]=ds.split('-').map(Number);return new Date(Date.UTC(y,m-1,d)).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})};
-const PER=25, TIME=25;
+const PER=25, TIME=30;
 const INK='#140a24',NAVY='#ffe066',RED='#ff4fa3',CREAM='#7dffb2';
 const TODAY_N=Math.max(0,dayIdx(TODAY));
 const SEED=JSON.parse(document.getElementById('seed').textContent);
@@ -13970,7 +13981,7 @@ function home(){
 setStage(TODAY);
 show('home');
 $('hdrStage').innerHTML=`Stage ${TODAY_N+1}<br>${labelOf(TODAY)}`;
-$('homeLabel').textContent=`Today · Stage ${TODAY_N+1}`;
+$('homeLabel').textContent=XMAS_DAY(TODAY)?`Christmas Day · Stage ${TODAY_N+1} 🎄`:`Today · Stage ${TODAY_N+1}`;
 const v=saved(TODAY);
 $('homemsg').textContent=v?`You dug today’s stage: ${v.score} points, ${placeName(v.hp)}.`:'';
 $('start').textContent=v?'See your stage':'Start the dig';
@@ -14192,7 +14203,7 @@ function shareText(rec){
 const dots=rec.log.filter(e=>e.qi>=0).map(e=>tierOf(e.p)[2]).join('');
 const m=rec.mys?(rec.mys.won?`🔎 ${rec.mys.k+1} clue${rec.mys.k?'s':''}`:'🔎 ✗'):'';
 const st=rec.day===TODAY?streak().cur:0;
-return `Geoly · Stage ${dayIdx(rec.day)+1} · ${labelOf(rec.day)}\n${dots}  ${m}\n${rec.score} pts · ${placeName(rec.hp)} ⛏️${st>1?` · 🔥${st}`:''}`;
+return `Geoly · Stage ${dayIdx(rec.day)+1} · ${labelOf(rec.day)}${XMAS_DAY(rec.day)?' 🎄':''}\n${dots}  ${m}\n${rec.score} pts · ${placeName(rec.hp)} ⛏️${st>1?` · 🔥${st}`:''}`;
 }
 function answersFor(q,e){
 if(q.a)return q.a.slice().sort((x,y)=>x.p-y.p).map(a=>`<span class="${a.n===e.a?'on':''}">${a.n}<b>${a.p}</b></span>`).join('');

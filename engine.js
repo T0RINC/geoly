@@ -3,11 +3,13 @@ const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 const NOW=new Date();
 const TODAY=`${NOW.getFullYear()}-${pad(NOW.getMonth()+1)}-${pad(NOW.getDate())}`;
+const XMAS=TODAY.slice(5)>='12-21'||TODAY.slice(5)<='01-01'||/[?&]xmas\b/.test(location.search),XMAS_DAY=d=>d.slice(5)==='12-25';
+if(XMAS)document.documentElement.classList.add('xmas');
 const EPOCH=Date.UTC(2026,11,17); // launch: stage 1 is the day the game goes live
 const dayIdx=ds=>{const [y,m,d]=ds.split('-').map(Number);return Math.round((Date.UTC(y,m-1,d)-EPOCH)/864e5)};
 const dateOf=i=>{const t=new Date(EPOCH+i*864e5);return `${t.getUTCFullYear()}-${pad(t.getUTCMonth()+1)}-${pad(t.getUTCDate())}`};
 const labelOf=ds=>{const [y,m,d]=ds.split('-').map(Number);return new Date(Date.UTC(y,m-1,d)).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})};
-const PER=25, TIME=25;
+const PER=25, TIME=30;
 const INK='#140a24',NAVY='#ffe066',RED='#ff4fa3',CREAM='#7dffb2';
 const TODAY_N=Math.max(0,dayIdx(TODAY));
 const SEED=JSON.parse(document.getElementById('seed').textContent);
@@ -216,7 +218,7 @@ function home(){
 setStage(TODAY);
 show('home');
 $('hdrStage').innerHTML=`Stage ${TODAY_N+1}<br>${labelOf(TODAY)}`;
-$('homeLabel').textContent=`Today · Stage ${TODAY_N+1}`;
+$('homeLabel').textContent=XMAS_DAY(TODAY)?`Christmas Day · Stage ${TODAY_N+1} 🎄`:`Today · Stage ${TODAY_N+1}`;
 const v=saved(TODAY);
 $('homemsg').textContent=v?`You dug today’s stage: ${v.score} points, ${placeName(v.hp)}.`:'';
 $('start').textContent=v?'See your stage':'Start the dig';
@@ -438,7 +440,7 @@ function shareText(rec){
 const dots=rec.log.filter(e=>e.qi>=0).map(e=>tierOf(e.p)[2]).join('');
 const m=rec.mys?(rec.mys.won?`🔎 ${rec.mys.k+1} clue${rec.mys.k?'s':''}`:'🔎 ✗'):'';
 const st=rec.day===TODAY?streak().cur:0;
-return `Geoly · Stage ${dayIdx(rec.day)+1} · ${labelOf(rec.day)}\n${dots}  ${m}\n${rec.score} pts · ${placeName(rec.hp)} ⛏️${st>1?` · 🔥${st}`:''}`;
+return `Geoly · Stage ${dayIdx(rec.day)+1} · ${labelOf(rec.day)}${XMAS_DAY(rec.day)?' 🎄':''}\n${dots}  ${m}\n${rec.score} pts · ${placeName(rec.hp)} ⛏️${st>1?` · 🔥${st}`:''}`;
 }
 function answersFor(q,e){
 if(q.a)return q.a.slice().sort((x,y)=>x.p-y.p).map(a=>`<span class="${a.n===e.a?'on':''}">${a.n}<b>${a.p}</b></span>`).join('');
